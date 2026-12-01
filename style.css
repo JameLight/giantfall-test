@@ -3364,7 +3364,7 @@ body:has(#townui.tb18on) #ui > :not(.modal) { visibility: hidden !important; }
 .card .g18.bk18 .crow .crew { display: inline-flex; align-items: center; gap: 0.25em; white-space: nowrap; font-size: max(12px, calc(3.4 * var(--h1))); font-weight: 700; color: #f2d48a; }
 .card .g18.bk18 .crow .crew .ic { width: max(16px, calc(4.4 * var(--h1))); height: max(16px, calc(4.4 * var(--h1))); }
 /* a Songbook page's picture (art/ui/book/<id>.webp) and its weak spot once known */
-.card .g18.bk18 .bread .bpic { display: block; width: 100%; max-height: calc(30 * var(--h1)); object-fit: cover; border-radius: 10px; margin: 0 0 0.5em; border: 1px solid #34437e; }
+.card .g18.bk18 .bread .bpic { float: left; height: calc(36 * var(--h1)); width: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; margin: 0 0.8em 0.4em 0; border: 1px solid #34437e; }   /* the whole painted plate (4:3), the words beside it: a strip cut the subject's head off */
 .card .g18.bk18 .bread .blore { margin: 0.3em 0; color: #8fe08a; font-weight: 700; }
 
 /* a chest card's name too long for one line even at 12 px (src/main.js fit17 marks it .two): two lines with room for the
@@ -3398,3 +3398,7 @@ body:has(#townui.tb18on) #ui > :not(.modal) { visibility: hidden !important; }
 .tb18 .mkshop .mkb b { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 .tb18 .mkshop .mkb small { font-size: 12px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tb18 .tbcost { gap: 4px; } .tb18 .tbcost span { min-width: 0; }
+/* the market's trophies, one picture per foe kind with how many (rules.economy) */
+.tb18 .mkshop .mkb .mktro { display: flex; flex-wrap: nowrap; gap: 0 6px; white-space: nowrap; overflow: hidden; }
+.tb18 .mkshop .mkb .mktro span { display: inline-flex; flex-direction: row; align-items: center; gap: 1px; font-weight: 800; }
+.tb18 .mkshop .mkb .mktro .ic { width: 1.5em; height: 1.5em; object-fit: contain; }
