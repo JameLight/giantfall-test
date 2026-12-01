@@ -3343,3 +3343,58 @@ body:has(#townui.tb18on) #ui > :not(.modal) { visibility: hidden !important; }
 .adwait { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: rgba(10, 14, 30, 0.72); color: #fff3dc; font: 700 16px var(--font, sans-serif); }
 /* the fall screen's video ad offer: in the free space left of Back to town (the original leaves it empty) */
 .card .g17.e17 #eadretry, .card .g18.ef18 #eadretry { left: 2vw; width: 21.5vw; }
+/* the forge heat (data/items.json forge.heat) where the two stone cards were: a failed strike heats it, full heat cannot fail */
+.card .g17r .fslot.fheat { position: absolute; left: 5vw; top: calc(26 * var(--h1)); width: 27.3vw; box-sizing: border-box; padding: calc(1.6 * var(--h1)) 1.2vw; border: 1.5px solid #6b4a2a; border-radius: 10px; background: linear-gradient(#2a1a10, #170e08); color: var(--txt); text-align: left; }
+.card .g17r .fheat p { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 calc(1 * var(--h1)); font-size: max(13px, calc(3.6 * var(--h1))); }
+.card .g17r .fheat p b { color: #ffb36a; } .card .g17r .fheat p em { font-style: normal; font-weight: 800; color: #ffd27a; }
+.card .g17r .fheat .fhbar { display: block; height: max(8px, calc(2.2 * var(--h1))); border-radius: 99px; background: #3a2416; overflow: hidden; }
+.card .g17r .fheat .fhbar i { display: block; height: 100%; background: linear-gradient(90deg, #ff7a2a, #ffd36a); box-shadow: 0 0 10px #ff8a3a; }
+.card .g17r .fheat small { display: block; margin-top: calc(1 * var(--h1)); font-size: max(12px, calc(3 * var(--h1))); color: #e8d6c0; white-space: normal; }
+/* what the chosen chest card does, in words under the cards (a phone has no hover to show it) */
+.card .g17.chest .chdet { flex: none; width: min(92%, 64vw); margin: calc(1 * var(--h1)) auto 0; font-size: max(12px, calc(3.2 * var(--h1))); line-height: 1.35; color: #d9d3bf; white-space: nowrap; overflow: hidden; }   /* one line (fit17 shrinks it), so the odds line under it stays inside the frame */
+.card .g17.chest .chdet b { color: var(--gold); margin-right: 0.4em; }
+.card .g17.chest .chdet + .odds { margin-top: calc(0.6 * var(--h1)); }
+.card .g17.chest .ccard .dupe.up { color: #8fe08a; }
+/* the land an item's strength comes from (data/items.json tiers) beside its name */
+/* the land an item came from: a dark chip in its land's colour, so the dark sheets stay dark (tools/sheet-pop-shots.mjs) */
+.tierb { --tc: #9fb3d8; display: inline-block; margin-left: 0.4em; padding: 0 0.45em; border-radius: 6px; font-style: normal; font-size: 0.62em; font-weight: 800; vertical-align: middle; color: var(--tc); background: rgba(8, 10, 20, 0.55); border: 1px solid var(--tc); }
+.tierb.t2 { --tc: #8fd0a0; } .tierb.t3 { --tc: #8fd0e8; } .tierb.t4 { --tc: #f0b070; } .tierb.t5 { --tc: #f0d878; }
+/* a contract's reward on its row, before the work (src/sim/story.js contractReward) */
+.card .g18.bk18 .crow { grid-template-columns: minmax(0, 1fr) auto 18vw 6vw; }
+.card .g18.bk18 .crow .crew { display: inline-flex; align-items: center; gap: 0.25em; white-space: nowrap; font-size: max(12px, calc(3.4 * var(--h1))); font-weight: 700; color: #f2d48a; }
+.card .g18.bk18 .crow .crew .ic { width: max(16px, calc(4.4 * var(--h1))); height: max(16px, calc(4.4 * var(--h1))); }
+/* a Songbook page's picture (art/ui/book/<id>.webp) and its weak spot once known */
+.card .g18.bk18 .bread .bpic { display: block; width: 100%; max-height: calc(30 * var(--h1)); object-fit: cover; border-radius: 10px; margin: 0 0 0.5em; border: 1px solid #34437e; }
+.card .g18.bk18 .bread .blore { margin: 0.3em 0; color: #8fe08a; font-weight: 700; }
+
+/* a chest card's name too long for one line even at 12 px (src/main.js fit17 marks it .two): two lines with room for the
+   Thai marks above and below (never clipped), standing on the rarity line, the picture a little shorter to make room */
+.card .g17.chest .ccard b.two { top: calc(28.3 * var(--h1)); height: auto; transform: translateY(-100%); line-height: 1.3; font-size: 12px; white-space: normal; overflow: visible; padding-top: 1px; padding-bottom: 1px; }
+.card .g17.chest .ccard:has(b.two) .cpic { height: calc(13.5 * var(--h1)); }
+/* the bag's Sell beside Refine (rules.economy): two narrower buttons, Sell with its price under the word */
+.cwb.mA.g7 .g7bag .iacts.sell #iforge { left: calc(22 * var(--U)); width: calc(92 * var(--U)); }
+.cwb.mA.g7 .g7bag #isell { left: calc(118 * var(--U)); top: calc(536 * var(--V)); width: calc(92 * var(--U)); height: max(44px, calc(84 * var(--V))); min-width: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; font-size: max(13px, calc(28 * var(--VT))); }
+.cwb.mA.g7 .g7bag #isell small { display: inline-flex; align-items: center; gap: 2px; font-size: max(12px, calc(24 * var(--VT))); color: #f2d48a; }
+.coinic { display: inline-block; vertical-align: middle; } .ic.s.coinic { width: 1.1em; height: 1.1em; }
+.rschip.co .coinic { width: 1.3em; height: 1.3em; }
+/* the market's counter in its sheet and a one-button row in a bag detail (rules.economy) */
+.tb18 .mkshop, .tsheet .mkshop { display: grid; gap: 6px; margin: 6px 0; }
+.tsheet .mkrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 4px 8px; border: 1px solid #3a4374; border-radius: 10px; background: rgba(12, 18, 46, .7); color: #f3ecd8; font-size: max(12px, 0.85em); }
+.tsheet .mkrow .ic { width: 28px; height: 28px; } .tsheet .mkrow button { min-height: 40px; padding: 0 10px; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+.iacts1 { display: flex; justify-content: flex-end; margin-top: 8px; } .iacts1 button { min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px; }
+/* a coin or pouch drawn in the page at the sizes of the pictures it stands beside */
+.rdet .rout svg.ic.big { width: 3.2em; height: 3.2em; }
+.forgew .fhit .pill { white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+.forgew .fhit .pill .coinic { width: 1.1em; height: 1.1em; }
+.forgew .fheld svg.ic { width: 1.6em; height: 1.6em; }
+/* the market's counter where its description goes (rules.economy) */
+.tb18 .tbdesc.mkdesc { display: block; }
+.tb18 .tbdesc.mkdesc .mkshop { margin: 0; }
+.tb18 .tbdesc.mkdesc .mkrow { padding: 2px 6px; }
+.tb18 .tbdesc.mkdesc .mkshop { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tb18 .mkshop .mkb { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 2px 8px; text-align: left; }
+.tb18 .mkshop .mkb > .ic, .tb18 .mkshop .mkb > svg { flex: none; width: 26px; height: 26px; }
+.tb18 .mkshop .mkb span { display: flex; flex-direction: column; min-width: 0; line-height: 1.1; }
+.tb18 .mkshop .mkb b { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.tb18 .mkshop .mkb small { font-size: 12px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb18 .tbcost { gap: 4px; } .tb18 .tbcost span { min-width: 0; }
