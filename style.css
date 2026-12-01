@@ -2053,7 +2053,9 @@ html.g17-btn-attack #ui .tbtns.v3 .tb-light { background: url(ui/g17/btn-attack.
 #ui .tbtns.v3 .tb-light b { font-size: max(18px, 6.4vh); font-weight: 700; } #ui .tbtns.v3 .tb-dodge b { height: 3.125vh; line-height: 3.125vh; font-size: max(13px, 3.6vh); font-weight: 700; overflow: visible; }
 #ui .tbtns.v3 .tb-light.fin b { color: #ffe08a; }
 #ui .tbtns.v3 .tb-s .sk, #ui .tbtns.v3 .tb-potion .sk { position: absolute; inset: 7%; width: 86%; height: 86%; border-radius: 50%; object-fit: cover; }
-#ui .tbtns.v3 .tb-s b, #ui .tbtns.v3 .tb-s .skv, #ui .tbtns.v3 .tb-s kbd { display: none; }
+#ui .tbtns.v3 .tb-s .skv, #ui .tbtns.v3 .tb-s kbd { display: none; }
+#ui .tbtns.v3 .tb-s b { display: none; }
+#ui .tbtns.v3 .tb-page.off { display: none; }
 #ui .tbtns.v3 .tb-s.none { display: none; }
 #ui .tbtns.v3 .tb-s.wpn, #ui .tbtns.v3 .tb-s.nomp, #ui .tbtns.v3 .tb-s.lock { background: var(--g17navy); }
 #ui .tbtns.v3 .tb-s.wpn .sk, #ui .tbtns.v3 .tb-s.nomp .sk, #ui .tbtns.v3 .tb-s.lock .sk { filter: grayscale(.6) brightness(.42); }
@@ -3092,7 +3094,11 @@ body:has(#ui > .modal .rs18) #ui > :not(.modal) { visibility: hidden !important;
 .card .g18.rs18 .rsp.evoready { gap: 0.6vw; padding-right: 0.6vw; }
 .card .g18.rs18 .rsp.evoready .evrow { flex: none; display: flex; align-items: center; gap: 2px; padding-left: 0.6vw; }
 .card .g18.rs18 .rsp.evoready .evrow :is(.ic, .cpic) { width: calc(7 * var(--h1)); height: calc(7 * var(--h1)); min-width: 22px; min-height: 22px; }
-.card .g18.rs18 .rsp.evoready > p { padding-left: 0.4vw; } .card .g18.rs18 .rsp.evoready .go { flex: none; min-height: 44px; padding: 0 1.4vw; border-radius: 999px; }
+/* the evolution row: the pictures, the words (they wrap, never pushed out) and Evolve sized to its own word (a wide gold
+   button from the general .go rule once covered the words and pushed Elara's line under the round buttons) */
+.card .g18.rs18 .rsp.evoready > p { flex: 1 1 0; min-width: 0; padding-left: 0.4vw; }
+.card .g18.rs18 .rsp.evoready > p b, .card .g18.rs18 .rsp.evoready > p span { overflow-wrap: anywhere; }
+.card .g18.rs18 .rsp.evoready .go { flex: none; width: auto; max-width: 34%; min-width: 44px; min-height: 44px; margin: 0 0.4vw 0 0; padding: 0 1.4vw; border-radius: 999px; white-space: nowrap; }
 /* the four round buttons and the town line */
 .card .g18.rs18 .hub { position: absolute; left: 0; top: 0; width: 0; height: 0; margin: 0; padding: 0; display: block; }
 .card .g18.rs18 .hub .hubb { position: absolute; top: calc(69.14 * var(--h1)); width: 8.8vw; height: max(44px, calc(15 * var(--h1))); min-height: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; display: block; color: #fff; }
