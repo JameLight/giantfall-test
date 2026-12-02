@@ -1988,6 +1988,23 @@ html.g17-portrait-ring #ui .hbar .pic::after { inset: -4%; box-shadow: none; bor
 #ui .hbar .hrow .bless { position: absolute; left: calc(15.4vw); top: 50%; transform: translateY(-50%); }
 #ui .hbar .powers { position: absolute; left: 1.3vw; top: calc(100% + 0.6vh); }
 #ui .hbar .party { position: absolute; left: 1.3vw; top: calc(100% + 0.6vh + 2.4em); }
+/* the class gauge (data/rules.json classGauge): a third bar under the hero panel, lined up with the HP and MP bars, in the
+   class's two colours (--cg, --cg2 from src/ui/hud.js); a diamond in that colour stands where HP and MP have their letters.
+   It pulses while full and flashes once as it fills; the power cards and the party sit lower while it shows. */
+.hbar .cgrow { display: none; }
+#ui .hbar .cgrow { position: absolute; left: 2.907vw; top: 14.2vh; width: 15.5vw; height: max(9px, 2.734vh); margin: 0; display: block; }
+#ui .hbar .cgrow.off, body.intown #ui .hbar .cgrow { display: none; }
+#ui .hbar .cgrow .bl { position: absolute; left: 0.55vw; top: 50%; width: max(8px, 2vh); height: max(8px, 2vh); transform: translateY(-50%) rotate(45deg); border-radius: 18%; background: linear-gradient(135deg, var(--cg, #ffd36b), var(--cg2, #c9a24a)); box-shadow: 0 0 0 1px #000c, 0 1px 3px #000a; }
+#ui .hbar .cgrow .bar.cgbar { position: absolute; left: 2.907vw; top: 50%; transform: translateY(-50%); width: 12.137vw; height: max(7px, 2.214vh); margin: 0; border: 0; border-radius: 1.2vh; background: #070b1ce6; box-shadow: 0 0 0 max(1px, 0.25vh) var(--g17gold), 0 1px 4px #000a; overflow: hidden; }
+#ui .hbar .cgrow .bar.cgbar .fill { display: block; position: absolute; inset: 0 auto 0 0; width: 0; height: 100%; border-radius: 1.2vh; background: linear-gradient(var(--cg, #ffd36b), var(--cg2, #c9a24a)); transition: width .15s; }
+#ui .hbar .cgrow.cgfull .bar.cgbar { animation: cgpulse 0.9s ease-in-out infinite; box-shadow: 0 0 0 max(1px, 0.25vh) #fff3c4, 0 0 1.6vh var(--cg, #ffd36b); }
+#ui .hbar .cgrow.cgspark .bar.cgbar .fill { animation: cgspark 0.5s ease-out; }
+@keyframes cgpulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.45); } }
+@keyframes cgspark { 0% { filter: brightness(3); } 100% { filter: brightness(1); } }
+@media (prefers-reduced-motion: reduce) { #ui .hbar .cgrow.cgfull .bar.cgbar, #ui .hbar .cgrow.cgspark .bar.cgbar .fill { animation: none; } }
+#ui .hbar.cgon .powers { top: calc(100% + 3.4vh); } #ui .hbar.cgon .party { top: calc(100% + 3.4vh + 2.4em); }
+body.intown #ui .hbar.cgon .powers { top: calc(100% + 0.6vh); } body.intown #ui .hbar.cgon .party { top: calc(100% + 0.6vh + 2.4em); }
+.num.gauge { color: #fff3c4; font-size: 1.2em; text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 0.5em #ffb347; }
 /* the giant's frame: his name, the red HP bar marked HP, the scales beside the gold Balance bar (no word on it) */
 #ui .gbar { position: absolute; left: 32.34vw; top: 2.214vh; width: 35.247vw; height: 13.802vh; transform: none; text-align: center; }
 #ui .gbar .gname { position: absolute; left: 12.718vw; top: 0; width: 9.811vw; height: 4.036vh; margin: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; color: var(--g17cream); text-shadow: 0 1px 2px #000, 0 0 6px #0009; letter-spacing: 0.02em; }
@@ -3402,3 +3419,37 @@ body:has(#townui.tb18on) #ui > :not(.modal) { visibility: hidden !important; }
 .tb18 .mkshop .mkb .mktro { display: flex; flex-wrap: nowrap; gap: 0 6px; white-space: nowrap; overflow: hidden; }
 .tb18 .mkshop .mkb .mktro span { display: inline-flex; flex-direction: row; align-items: center; gap: 1px; font-weight: 800; }
 .tb18 .mkshop .mkb .mktro .ic { width: 1.5em; height: 1.5em; object-fit: contain; }
+
+/* Momentum (data/rules.json momentum; src/ui/hud.js .mom): a compact meter over the combo counter: the step's name, a bar
+   with a mark where each step begins; while a Surge runs the word Surge beside it, the bar white-gold and running down */
+.mom { position: absolute; right: calc(var(--sr) + 1em); top: calc(38% - 1.75em); display: flex; align-items: center; justify-content: flex-end; gap: 0.35em; color: #fff; pointer-events: none; text-shadow: 0 0.1em 0 var(--ink); --mc: #9fb2cf; --mc2: #66799a; }
+.mom.none, .mom.off { display: none; }
+.mom .mstep { box-sizing: border-box; min-width: 1.9em; height: 1.35em; line-height: 1.35em; padding: 0 0.3em; border-radius: 0.35em; font-style: normal; font-weight: 900; font-size: 0.95em; text-align: center; letter-spacing: .04em; background: #070b1ce6; color: var(--mc); box-shadow: 0 0 0 max(1px, 0.1em) var(--mc); }
+.mom .mstep:empty { display: none; }
+.mom .mbar { position: relative; width: 6.6em; height: 0.66em; border-radius: 0.33em; background: #070b1ce6; box-shadow: 0 0 0 max(1px, 0.12em) #c9a24a, 0 1px 3px #000a; overflow: hidden; }
+.mom .mbar .fill { position: absolute; inset: 0 auto 0 0; width: 0; height: 100%; border-radius: 0.33em; background: linear-gradient(var(--mc), var(--mc2)); transition: width .12s linear; }
+.mom .mbar .tk { position: absolute; top: 0; bottom: 0; width: max(1px, 0.09em); margin-left: -0.5px; background: #fff; opacity: .75; }
+.mom .mword { display: none; font-weight: 900; font-size: 0.95em; letter-spacing: .06em; color: #fff3c4; text-shadow: 0 0.1em 0 var(--ink), 0 0 0.6em #ff9a1a; }
+.mom[data-step="1"] { --mc: #8fe4ff; --mc2: #2f9fd6; }
+.mom[data-step="2"] { --mc: #ffe07a; --mc2: #dc9a1e; }
+.mom[data-step="3"] { --mc: #ffae6a; --mc2: #e2531c; }
+.mom.surge { --mc: #fff6d0; --mc2: #ffc23a; }
+.mom.surge .mword { display: block; }
+.mom.surge .mbar { box-shadow: 0 0 0 max(1px, 0.12em) #fff3c4, 0 0 0.9em #ffb02a; animation: mompulse .5s ease-in-out infinite; }
+.mom.surge .mstep { background: #ffc23a; color: #3a1c00; box-shadow: 0 0 0 max(1px, 0.1em) #fff3c4, 0 0 0.7em #ffb02a; text-shadow: none; }
+.mom.up .mstep { animation: mompop .4s; }
+@keyframes mompop { from { transform: scale(1.35); filter: brightness(1.8); } to { transform: scale(1); filter: brightness(1); } }
+@keyframes mompulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.5); } }
+@media (max-aspect-ratio: 1/1) { .mom { top: calc(30% - 1.75em); } }
+.touch-ui #ui .mom { top: calc(27vh - 1.7em); right: calc(20vw + var(--pr)); font-size: max(12px, 2.6vh); }
+html[lang="th"] .mom .mword { letter-spacing: 0; }
+body.modal-on .mom, body.prestart .mom, body:has(.modal:not(.hide) .g17) .mom, body:has(.modal:not(.hide) .g17r) .mom { visibility: hidden !important; }
+body.townview .mom, body.intown .mom { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .mom.surge .mbar, .mom.up .mstep { animation: none; } }
+/* the words Momentum says over the hero: a step reached (in the step's colour), a Surge */
+.num.tag.mom1, .num.tag.mom2, .num.tag.mom3 { color: #fff; font-size: max(13px, 1.1em); text-shadow: 0 0.1em 0 var(--ink), 0 0 0.25em var(--mw), 0 0 0.6em var(--mw); }
+.num.tag.mom1 { --mw: #1f9fe0; } .num.tag.mom2 { --mw: #e09a10; } .num.tag.mom3 { --mw: #f0531c; }
+.num.tag.momsurge { color: #fff3c4; font-size: 1.35em; text-shadow: 0 0.1em 0 var(--ink), 0 0 0.6em #ff9a1a; }
+/* a card of the power deck on its picture: its level from the second on, and the mark of a duo */
+.cpic { position: relative; } .cpic .clv, .cpic .cduo { position: absolute; right: -0.25em; bottom: -0.2em; padding: 0 0.3em; border-radius: 0.5em; font-style: normal; font-weight: 900; font-size: max(9px, 0.42em); line-height: 1.5; background: #070b1cf2; color: #ffe07a; box-shadow: 0 0 0 1px #c9a24a; white-space: nowrap; }
+.cpic .cduo { left: -0.25em; right: auto; bottom: auto; top: -0.2em; color: #9ff0ff; box-shadow: 0 0 0 1px #4fb8d8; }
