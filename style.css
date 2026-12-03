@@ -4063,3 +4063,216 @@ html[lang="th"] .cwb.mA.g7 .g7arow span { line-height: 1.4; overflow: hidden !im
 #ui .tcancel i::after { transform: rotate(-45deg); }
 #ui .tcancel b { font: 700 max(12px, 2.8vh)/1.25 var(--font); padding-top: 0.1em; }
 #ui .tcancel.over { background: #b3261ee6; box-shadow: inset 0 0 0 max(3px, 0.6vh) #ffb3a8, 0 0 1em #ff5a4a; transform: scale(1.12); }
+/* ---- the town and its windows against the picked boards (design/g21/ui-art/*-pick.jpg, design/ref-match/*.png) ----
+   the corner's words sit in small navy pills under their round buttons (p1, p2); a computer shows each button's key under
+   its word; the chests waiting are a red count on the chest; the stick in town is the board's faint glass one */
+body.intown.days #wbar .wbtns .hubb .hl, body.intown.days.touch-ui #wbar .wbtns .hubb .hl, body.intown.days #wbar .wtownb .hl { top: calc(100% + 0.2vh); padding: 0.15em 0.6em; border-radius: 0.55em; background: rgba(22,31,62,.88); box-shadow: 0 0 0 1px rgba(233,196,106,.35); color: var(--dcream); text-shadow: none; line-height: 1.25; }
+body.intown.days #wbar .hubb .hk { position: absolute; left: 50%; top: calc(100% + 0.2vh + max(12px, 2.4vh) * 1.25 + 0.45em); transform: translateX(-50%); padding: 0 0.35em; border-radius: 0.3em; background: rgba(22,31,62,.75); color: #c9c2a8; font: 800 max(11px, 1.7vh)/1.4 sans-serif; pointer-events: none; }
+body.intown.days #wbar .wbtns .hubb .badge { position: absolute; top: -0.2vh; right: -0.2vw; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #e0412b; color: #fff; font: 800 12px/20px sans-serif; text-align: center; font-style: normal; box-shadow: 0 0 0 2px #fff; }
+body.intown.days #ui .tbase, html.g17-stick-base body.intown.days #ui .tbase { background: radial-gradient(circle, rgba(255,255,255,.16) 0 58%, rgba(255,255,255,.26) 59% 64%, rgba(255,255,255,.1) 65%); border: 2px solid rgba(255,255,255,.35); box-shadow: none; opacity: .85; }
+body.intown.days #ui .tknob, html.g17-stick-knob body.intown.days #ui .tknob { background: radial-gradient(circle at 42% 36%, rgba(255,236,160,.92), rgba(224,169,46,.85) 60%, rgba(168,116,24,.8)); box-shadow: 0 0.3vh 0.8vh rgba(0,0,0,.25); }
+body.intown.days .xpline { display: none; }
+/* the small system line sits at the top middle, a navy strip with a gold rim, between the hero's card and the corner buttons */
+body.intown.days #ui .sys { left: 50% !important; right: auto !important; top: 2vh !important; bottom: auto !important; transform: translateX(-50%); align-items: center; max-width: calc(74vw - 29vw - 2em); }
+body.intown.days #ui .sys .sysmsg { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 0.35em 1.4em; background: var(--dnavy); border: 1.5px solid var(--dgold); border-radius: 0.3em; color: var(--dcream); font-size: max(12px, 2.6vh); }
+body.intown.days #ui .sys .sysmsg b { color: var(--dcream); }
+/* ENTER carries only the tower mark before its word (the Weekly card opens from that mark) */
+body.intown.days #wbar .wenterd .wgate span { display: none; }
+body.intown.days #wbar .wenterd .wgate .towerk { width: max(22px, 5vh); height: max(26px, 6vh); }
+/* the Weekly Tower card over ENTER (p16): its words centred, the best with the week's five squares, the two buttons */
+#wkmenu.wkcard { right: calc(1.6vw + var(--pr, 0px)); bottom: calc(2.6vh + max(48px, 11.5vh) + 1.6vh + var(--sb, 0px)); z-index: 30; min-width: 0; width: max(200px, 21vw); align-items: stretch; gap: 0.5em; padding: 0.3em 0.4em 0.4em; text-align: center; border: 18px solid transparent; border-radius: 0; background: none; border-image: url(ui/g21/window.webp) 46 fill / 18px stretch; box-shadow: 0 0.6em 1.6em rgba(0,0,0,.5); font-size: max(13px, 2.6vh); }
+#wkmenu .wkt { color: var(--dcream); font: 900 1.3em/1.1 Georgia, serif; } html[lang="th"] #wkmenu .wkt { font-family: var(--font-th, sans-serif); }
+#wkmenu .wkw { margin: -0.2em 0 0; color: #c9c2a8; font-size: max(12px, 0.85em); opacity: 1; }
+#wkmenu .wkrule { display: block; height: 1px; margin: 0.15em 0.6em; background: linear-gradient(90deg, transparent, var(--dgold), transparent); }
+#wkmenu .wkbest { justify-content: center; gap: 0.45em; margin: 0.2em 0 0.3em; color: var(--dcream); } #wkmenu .wkbest b { font-size: 1.25em; color: var(--dcream); }
+#wkmenu .wktro { width: 1.4em; height: 1.4em; object-fit: contain; }
+#wkmenu .wsqs { gap: 0.25em; } #wkmenu .wsq { width: 0.85em; height: 0.85em; border-radius: 0.15em; }
+#wkmenu .go, #wkmenu .ghost { min-height: 44px; font-size: 1em; font-weight: 800; }
+#wkmenu .ghost { border: 1.5px solid var(--dgold); border-radius: 99px; background: var(--dnavy); color: var(--dcream); }
+#wkmenu .wkvow { min-height: 44px; border-color: transparent; background: none; color: #c9c2a8; font-size: 0.85em; text-decoration: underline dotted; text-underline-offset: 0.25em; }
+#wkmenu .wknote { color: #c9c2a8; }
+/* the Quests window (p4, p5, p15): the middle of the screen, the town blurred behind it, three short tabs centred under
+   the title in the board's title case, the Lantern Card's stamps from its left with the chest at its right end */
+#qwrap, #gatewin, #syswin, #lotw { background: rgba(8,10,20,.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.questwin:not(.gatew) { width: min(64vw, 720px); }
+.questwin:not(.gatew) .qtabs { grid-template-columns: repeat(3, minmax(0, 8.6em)); justify-content: center; }
+html[lang="en"] .questwin .qtab { text-transform: none; letter-spacing: 0.01em; font-size: 1.12em; }
+.qcard { justify-content: space-between; padding: 0.6em 1.6em 0.75em; }
+.qcard .qstamps { flex: 0 1 auto; grid-template-columns: repeat(7, minmax(0, 3em)); justify-content: start; }
+.qcard .qnext { margin-left: auto; align-items: center; } .qcard .qnext .qchest { width: 3.2em; } .qcard .qnext small { white-space: nowrap; font-size: max(12px, 0.72em); line-height: 1.2; }
+@media (max-height: 460px) { .qcard .qstamps { grid-template-columns: repeat(7, minmax(0, 2.5em)); } .qcard { padding: 0.45em 1.4em 0.55em; } }
+/* Allies: the six medallions large across the row (the board's size), each a 44 px tap at least; the chapter pips a
+   finger's width apart, their gold coins drawn smaller inside the tap area */
+.qallies { gap: 0.5em; } .qally { flex: 0 1 6.2em; min-width: 44px; min-height: 44px; } .qally .aface { width: 5.4em; height: 5.4em; }
+@media (max-width: 700px), (max-height: 460px) { .qally .aface { width: 4.3em; height: 4.3em; } }
+.qpip, .qpip.on { width: 44px; height: 44px; min-width: 44px; background-size: 26px 26px; }
+.qpips { gap: 0; }
+/* a new ally (p7): the face large on the left, the name, role and words on the right, Welcome on the window's foot */
+#syswin .swin.ally { width: min(70vw, 680px); padding-bottom: 2.2em; }
+#syswin .swin.ally .swally { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.4em 1.4em; padding: 0.2em 0.6em 0; text-align: center; }
+#syswin .swin.ally .swface { grid-row: span 2; margin: 0; } #syswin .swin.ally .swface .aface.big { width: 9em; height: 9em; }
+#syswin .swin.ally h3 { margin: 0; color: var(--dcream); font: 900 2.1em/1.05 Georgia, serif; } html[lang="th"] #syswin .swin.ally h3 { font-family: var(--font-th, sans-serif); }
+#syswin .swin.ally .swsub { font-size: 1.15em; color: #d9d3e8; } #syswin .swin.ally .swq { font-size: 1.15em; }
+#syswin .swin.ally .swhome { display: flex; justify-content: center; align-items: center; gap: 1.2em; margin: 0.5em auto 0; padding: 0.4em 1.4em; border: 1.5px solid #35426e; border-radius: 0.6em; background: linear-gradient(#141c38, #101731); }
+#syswin .swin.ally .swhome .ic { width: 2.6em; height: 2.6em; object-fit: contain; }
+#syswin .swin.ally .swok { position: absolute; left: 50%; bottom: -1.7em; transform: translateX(-50%); margin: 0; min-width: 9em; height: 3.1em; font-size: 1.2em; }
+#syswin .swin.ally hr { display: none; }
+@media (max-height: 460px) { #syswin .swin.ally .swface .aface.big { width: 7em; height: 7em; } #syswin .swin.ally h3 { font-size: 1.7em; } }
+/* the titles' list: the ones held first, the locked ones greyed (p6); the line under the portrait breaks between words */
+.tpage .tleft .small { overflow-wrap: normal; word-break: normal; hyphens: none; }
+.ttl.lk { background: linear-gradient(#2a3048, #232838); border-color: #3a4058; } .ttl.lk .temb { opacity: .7; }
+/* the Town sheet while walking (p13 fields, p14 market): a navy sheet down the right half in the days kit, TOWN centred
+   over four tabs with their pictures above their words, the gold close in its corner; the beds as raised wooden squares,
+   three a row, READY on a ripe one; the seeds as chips beside Harvest all; the orders as two cards, the stall's shelves
+   as three wooden boxes */
+#tsheetw .tsheet.tsw { right: 0; top: 0; bottom: 0; width: 50vw; max-width: none; padding: 0.4em 1em 1em; border: 18px solid transparent; border-image: url(ui/g21/window.webp) 46 fill / 18px stretch; border-radius: 0; background: none; color: var(--dcream); box-shadow: -0.6em 0 1.6em rgba(0,0,0,.45); font-size: clamp(13px, 0.7vw + 1.3vh, 18px); }
+#tsheetw .tsw .tswhead { position: relative; justify-content: center; min-height: 44px; margin: -0.2em 0 0.25em; }
+#tsheetw .tsw .tswhead b { color: var(--dgold); font: 900 1.35em/1 Georgia, serif; letter-spacing: 0.06em; text-transform: uppercase; } html[lang="th"] #tsheetw .tsw .tswhead b { font-family: var(--font-th, sans-serif); letter-spacing: 0; }
+#tsheetw .tsw .tswhead .tx { position: absolute; right: -0.4em; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; min-height: 44px; margin: 0; border: 0; border-radius: 50%; background: url(ui/g21/close.webp) center / 36px 36px no-repeat; color: transparent; font-size: 0; }
+#tsheetw .tsw .tswhead .tlcollect { position: absolute; left: 0; top: 50%; transform: translateY(-50%); margin: 0; font-size: 0.85em; }
+#tsheetw .tsw .tswtabs { gap: 0.35em; margin: 0 0 0.5em; padding-bottom: 0; border-bottom: 2px solid var(--dgold); }
+#tsheetw .tsw .tswt { min-height: 52px; margin-bottom: -2px; border: 0; border-radius: 0; background: url(ui/g21/tab-off.webp) center bottom / 100% 100% no-repeat; color: var(--dcream); font-size: max(12px, 0.85em); letter-spacing: 0.03em; text-transform: uppercase; }
+html[lang="th"] #tsheetw .tsw .tswt { letter-spacing: 0; text-transform: none; }
+#tsheetw .tsw .tswt.on { background: url(ui/g21/tab-on.webp) center bottom / 100% 100% no-repeat; color: #2a1d06; }
+#tsheetw .tsw .tswt .ic { width: 1.7em; height: 1.7em; object-fit: contain; }
+#tsheetw .tsw h3 { display: none; }
+#tsheetw .tsw h4 { color: var(--dgold); } #tsheetw .tsw .small { color: #c8c3d6; }
+#tsheetw .tsw .go { border: 0; border-radius: 0; background: url(ui/g21/pill.webp) center / 100% 100% no-repeat; color: #2a1d06; font-weight: 900; box-shadow: none; }
+#tsheetw .tsw .ghost { border: 1.5px solid var(--dgold); border-radius: 99px; background: var(--dnavy); color: var(--dcream); }
+#tsheetw .tsw .tlfields { grid-template-columns: repeat(3, 1fr); gap: 0.7em 0.9em; padding: 0.4em 0.6em 0.6em; border: 1.5px solid #35426e; border-radius: 0.7em; background: linear-gradient(#141c38, #101731); }
+#tsheetw .tsw .tlfield { position: relative; aspect-ratio: 1.25; min-height: 64px; padding: 0.3em; background: radial-gradient(ellipse at 50% 45%, #6b4426 0 52%, #4e3019 70%) padding-box, linear-gradient(#b07a45, #7a4f28) border-box; border: 0.42em solid transparent; border-radius: 0.5em; box-shadow: 0 0.25em 0 #3e2612, 0 0.4em 0.6em rgba(0,0,0,.4); color: var(--dcream); }
+#tsheetw .tsw .tlfield .ic { width: 58%; height: 58%; }
+#tsheetw .tsw .tlfield .tlt { position: absolute; bottom: -1.35em; left: 50%; transform: translateX(-50%); white-space: nowrap; color: var(--dcream); font-weight: 800; }
+#tsheetw .tsw .tlfield.ripe { box-shadow: 0 0.25em 0 #3e2612, 0 0 0.9em rgba(255,214,120,.75); background: radial-gradient(ellipse at 50% 45%, #7a5a2c 0 52%, #5a3a1d 70%) padding-box, linear-gradient(#f2cf7c, #b57e2c) border-box; }
+#tsheetw .tsw .tlfield .rdy { position: absolute; bottom: -0.9em; left: 50%; transform: translateX(-50%); padding: 0.05em 0.8em; background: url(ui/g21/ribbon.webp) center / 100% 100% no-repeat; color: #3a2408; font-size: max(12px, 0.78em); font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; } html[lang="th"] #tsheetw .tsw .tlfield .rdy { letter-spacing: 0; text-transform: none; }
+#tsheetw .tsw .tlfield.empty { color: #f2d58a; } #tsheetw .tsw .tlfield.empty i { font-size: 2.2em; opacity: 1; font-weight: 900; } #tsheetw .tsw .tlfield.empty small { display: none; }
+#tsheetw .tsw .tlfields { row-gap: 1.6em; padding-bottom: 1.4em; }
+#tsheetw .tsw .tlbar { display: flex; align-items: center; gap: 0.5em; margin: 0.6em 0 0.3em; padding: 0.45em 0.5em; border-top: 1.5px solid #35426e; }
+#tsheetw .tsw .tlbar .tlseeds { flex: 1; flex-direction: row; flex-wrap: wrap; gap: 0.35em; min-width: 0; }
+#tsheetw .tsw .tlbar .tlseed { min-height: 44px; padding: 0 0.7em 0 0.35em; border: 1.5px solid #35426e; border-radius: 99px; background: #0f1630; color: var(--dcream); }
+#tsheetw .tsw .tlbar .tlseed.sel { border-color: var(--dgold); background: #1e2a4e; } #tsheetw .tsw .tlbar .tlseed .tlsn, #tsheetw .tsw .tlbar .tlseed small { display: none; }
+#tsheetw .tsw .tlbar #tlharv { flex: none; width: auto; min-width: 8.5em; min-height: 48px; margin: 0; padding: 0 1.3em; text-transform: uppercase; } html[lang="th"] #tsheetw .tsw .tlbar #tlharv { text-transform: none; }
+#tsheetw .tsw .tlseed, #tsheetw .tsw .tlsend, #tsheetw .tsw .tlpack, #tsheetw .tsw .tbcost span { background: #141c38; border-color: #35426e; color: var(--dcream); }
+#tsheetw .tsw .tlorders { display: grid; grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)); gap: 0.6em; }
+#tsheetw .tsw .tlorder { position: relative; grid-template-columns: 1fr auto; grid-template-areas: "who x" "want pay" "go go"; gap: 0.35em 0.5em; padding: 0.5em 0.6em; border: 1.5px solid #4a5684; border-radius: 0.6em; background: linear-gradient(#1c2850, #141c38); color: var(--dcream); }
+#tsheetw .tsw .tlorder.ok { border-color: var(--dgold); } #tsheetw .tsw .tlorder .who { grid-area: who; color: var(--dgold); align-self: center; } #tsheetw .tsw .tlorder .tlwant { grid-area: want; } #tsheetw .tsw .tlorder .tlpay { grid-area: pay; align-self: center; }
+#tsheetw .tsw .tlorder .go { grid-area: go; width: 100%; } #tsheetw .tsw .tlorder .tlx { grid-area: x; width: 44px; height: 44px; margin: -0.4em -0.4em -0.4em 0; border: 0; background: none; color: #c8c3d6; font-size: 1.3em; }
+#tsheetw .tsw .tlshelves { grid-template-columns: repeat(3, 1fr); gap: 0.6em; }
+#tsheetw .tsw .tlshelf { flex-direction: column; justify-content: center; min-height: 5.2em; text-align: center; border: 0; border-radius: 0.3em; background: linear-gradient(#7a5230, #5a3a20); box-shadow: inset 0 -0.5em 0 #46301b, 0 0.25em 0.5em rgba(0,0,0,.4); color: var(--dcream); }
+#tsheetw .tsw .tlshelf.sold { background: radial-gradient(circle, #a0742e, #6a4a22); box-shadow: inset 0 -0.5em 0 #46301b, 0 0 0.9em rgba(255,214,120,.7); } #tsheetw .tsw .tlshelf.sold b { color: #ffe9a8; }
+#tsheetw .tsw .tlshelf.empty { background: linear-gradient(#5a3e24, #46301b); box-shadow: inset 0 0 0 2px rgba(242,213,138,.75); color: #f2d58a; }
+@media (max-height: 460px) { #tsheetw .tsheet.tsw { width: 52vw; padding: 0.2em 0.6em 0.6em; } #tsheetw .tsw .tswt { min-height: 46px; } }
+/* the settings (pause and the start page) on a short screen: each control its own 44 px band so a thumb never lands on
+   its neighbour: a sound's slider rides on the row of its name and switch, every other row is a whole band */
+@media (max-height: 460px) {
+  .card .g17.pausew .pright { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; grid-auto-flow: row dense; grid-auto-rows: minmax(44px, auto); column-gap: 10px; align-content: start; }
+  .card .g17.pausew .pright .psnd { display: contents; }
+  .card .g17.pausew .pright .psnd .plab { grid-column: 1; } .card .g17.pausew .pright .psnd .ptgl { grid-column: 3; margin: 0; }
+  .card .g17.pausew .pright .pslide { grid-column: 2; height: 44px; margin: 0; }
+  .card .g17.pausew .pright .pslide input { height: 44px; }
+  .card .g17.pausew .psnd + .pslide + .psnd { margin-top: 0; }
+  .card .g17.pausew .pright > :not(.psnd):not(.pslide) { grid-column: 1 / -1; }
+  .card .g17.pausew .pright .popt, .card .g17.pausew .pright .plang, .card .g17.pausew .pright .psave { min-height: 44px; margin: 0; }
+  .card .g17.pausew .pright .chip { margin: 0; } .card .g17.pausew .pright .plng { margin: 0 0 0 auto; }
+  .card .g17.pausew .pright .pmore { margin-top: 6px; }
+  .card .g17.pausew .pmore .popt { min-height: 44px; } .card .g17.pausew .pmore .popts { row-gap: 0; }
+}
+/* the hero's six stats on a phone on its side: a 44 px pitch so each + is a whole thumb (the points line stays over them);
+   a shorter screen (Safari with its bars) keeps the drawn pitch, as six thumb rows no longer fit */
+@media (max-height: 460px) and (min-height: 380px) {
+  .cwb.mA.g7 .g7pts { height: 30px; top: calc(96 * var(--V) - 10px); }
+  .cwb.mA.g7 .g7st { height: 36px; }
+  .cwb.mA.g7 .g7st-str { top: calc(96 * var(--V) + 24px); } .cwb.mA.g7 .g7st-agi { top: calc(96 * var(--V) + 68px); } .cwb.mA.g7 .g7st-vit { top: calc(96 * var(--V) + 112px); }
+  .cwb.mA.g7 .g7st-int { top: calc(96 * var(--V) + 156px); } .cwb.mA.g7 .g7st-wis { top: calc(96 * var(--V) + 200px); } .cwb.mA.g7 .g7st-luk { top: calc(96 * var(--V) + 244px); }
+}
+/* a thumb's 44 px on every typing field (the name, the save codes, the host's link) and on the forge's back (it sat under
+   the forge's side panel) */
+body.touch-ui .modal #cnm, body.touch-ui .modal #scode, body.touch-ui .modal #sin, body.touch-ui .modal .cin { min-height: 44px; box-sizing: border-box; }
+.forgew .fhead .fback { position: relative; z-index: 3; }
+/* the forge's three side buttons (hidden power, lock, salvage) a thumb apart: 44 px between their centres, the lock where
+   it was drawn */
+.card .g17r .fpotb { top: calc(44.15 * var(--h1) - 66px); } .card .g17r #flock { top: calc(44.15 * var(--h1) - 22px); } .card .g17r #fsalv { top: calc(44.15 * var(--h1) + 22px); }
+/* a window's close sits on its own corner and never past the screen's edge (the Tower Gate's went off the top on a phone) */
+#qwrap, #gatewin { padding-top: 30px; }
+.questwin { max-height: calc(100vh - 40px); }
+.questwin .qx { right: -24px; top: -24px; }
+/* the Map button: the board's folded map on a navy disc with the gold rim the other corner buttons have painted in */
+body.intown #wbar .wdays #wmapb.wmapr { background: radial-gradient(circle, var(--dnavy2) 60%, var(--dnavy) 100%); border: 0.22em solid var(--dgold); border-radius: 50%; box-shadow: 0 0 0 0.08em var(--dgold2), 0 0.2em 0.4em rgba(0,0,0,.35); }
+body.intown #wbar .wdays #wmapb.wmapr .g17m { width: 72%; height: 72%; margin: 14%; object-fit: contain; }
+#syswin .swin.ally .swface { width: 10em; } #syswin .swin.ally .swface .aface.big { max-width: none; width: 10em; height: 10em; }
+#syswin .swin.ally .swhead b { font-size: 1.45em; min-width: 7em; }
+#syswin .swin.ally .swhome { width: fit-content; min-width: 8em; }
+@media (max-height: 460px) { #syswin .swin.ally .swface { width: 7.4em; } #syswin .swin.ally .swface .aface.big { width: 7.4em; height: 7.4em; } #syswin .swin.ally .swhead b { font-size: 1.25em; } }
+.qcard .qnext small { display: none; }
+.qcard .qstamps { grid-template-columns: repeat(7, minmax(0, 3.3em)); }
+.qjob .qjic { width: 2.6em; height: 2.6em; }
+#qwrap, #gatewin, #syswin, #lotw { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+#tsheetw .tsw .tlfield { overflow: visible; }
+#tsheetw .tsw .tlfield .rdy { bottom: -1em; min-width: 5.4em; padding: 0.2em 1em 0.25em; line-height: 1.3; text-align: center; background-size: 100% 100%; z-index: 1; }
+body:has(#tsheetw .tsw) #ui .sys { visibility: hidden; }
+/* an order card (p14): what is wanted and what it pays as two small navy tiles with large pictures, Deliver under them */
+#tsheetw .tsw .tlorder .tlwant { display: flex; gap: 0.35em; flex-wrap: wrap; }
+#tsheetw .tsw .tlorder .tlw, #tsheetw .tsw .tlorder .tlpay { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1em; min-width: 3.2em; padding: 0.3em 0.45em; border: 1px solid #35426e; border-radius: 0.45em; background: #0f1630; }
+#tsheetw .tsw .tlorder .tlw .ic, #tsheetw .tsw .tlorder .tlpay .ic { width: 2.1em; height: 2.1em; object-fit: contain; }
+#tsheetw .tsw .tlorder .tlw em { font-style: normal; font-weight: 800; color: #ff8a7a; } #tsheetw .tsw .tlorder .tlw.ok em { color: var(--dcream); }
+#tsheetw .tsw .tlorder .tlpay b { color: var(--dcream); }
+#tsheetw .tsw .tlorder .tlpay b::before { content: '+'; }
+#wkmenu .wkrow { display: flex; flex-direction: column; gap: 0.5em; }
+/* a short screen: the card stays between the corner buttons' names and ENTER; Choose a floor and Vows share a row */
+@media (max-height: 460px) {
+  #wkmenu.wkcard { gap: 4px; padding: 0 0.2em 0.1em; border-width: 14px; border-image-width: 14px; width: max(230px, 27vw); font-size: 13px; }
+  #wkmenu .wkt { font-size: 1.15em; } #wkmenu .wkbest { margin: 0; } #wkmenu .wkrule { margin: 0 0.6em; }
+  #wkmenu .wkrow { flex-direction: row; } #wkmenu .wkrow > * { flex: 1 1 0; min-width: 0; }
+}
+/* [New quest!] (p3b): the window on the right half, the town left clear; the rank on a white card beside the title; each
+   job a numbered row with its count at the right and a slim gold bar; what each pays; "No limit" in its corner */
+#syswin:has(.swin.quest) { place-items: center end; padding-right: max(2vw, env(safe-area-inset-right)); background: rgba(8,10,20,.2); -webkit-backdrop-filter: none; backdrop-filter: none; }
+#syswin .swin.quest { width: min(44vw, 460px); text-align: left; }
+#syswin .swin.quest .swhead { text-align: center; }
+#syswin .swin.quest .sqcard { display: flex; align-items: center; gap: 0.6em; padding: 0.35em 0.7em; background: linear-gradient(#fbf6e8, #ece0c2); border-radius: 0.3em; color: #2a1d06; }
+#syswin .swin.quest .sqcard .rkcard { flex: none; display: grid; place-items: center; width: 1.9em; height: 2.2em; background: #fff; border: 1.5px solid #8a7440; border-radius: 0.2em; font: 900 1.2em/1 Georgia, serif; color: #2a1d06; }
+#syswin .swin.quest .sqcard b { font-size: 1.1em; }
+#syswin .swin.quest .sqrows { list-style: none; margin: 0.5em 0; padding: 0; display: flex; flex-direction: column; gap: 0.45em; }
+#syswin .swin.quest .sqrows li { display: grid; grid-template-columns: 1fr auto; gap: 0.25em 0.6em; padding: 0.35em 0.6em; border: 1px solid #35426e; border-radius: 0.4em; background: #101731; }
+#syswin .swin.quest .sqrows em { font-style: normal; font-weight: 800; color: var(--dcream); }
+#syswin .swin.quest .sqbar { grid-column: 1 / -1; display: block; height: 0.45em; border: 1px solid #6a5a2e; border-radius: 99px; background: #0a0f22; overflow: hidden; } #syswin .swin.quest .sqbar i { display: block; height: 100%; background: linear-gradient(90deg, #f6d57a, #d9a63a); }
+#syswin .swin.quest .sqrew { display: flex; align-items: center; gap: 0.8em; padding: 0.35em 0.6em; border: 1px solid #35426e; border-radius: 0.4em; background: #101731; } #syswin .swin.quest .sqrew span { flex: 1; color: var(--dgold); font-weight: 800; }
+#syswin .swin.quest .sqrew b { display: inline-flex; align-items: center; gap: 0.15em; } #syswin .swin.quest .sqrew .ic { width: 1.7em; height: 1.7em; object-fit: contain; }
+#syswin .swin.quest .sqlimit { margin: 0.3em 0 0; text-align: right; color: #c8c3d6; font-size: max(12px, 0.8em); }
+@media (max-height: 460px) { #syswin .swin.quest { width: min(50vw, 460px); } #syswin .swin.quest .sqrows { gap: 0.3em; } }
+/* the town's stick: the painted base kept (its four arrows) as pale glass, the gold knob a little see-through (p1) */
+html.g17-stick-base body.intown.days #ui .tbase { background: none; border: 0; box-shadow: none; opacity: 1; }
+html.g17-stick-base body.intown.days #ui .tbase::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: url(ui/g17/stick-base.webp) center / 100% 100% no-repeat; filter: grayscale(1) brightness(2.1) contrast(.8); opacity: .42; pointer-events: none; }
+html.g17-stick-base body.intown.days #ui .tbase.on::before { opacity: .6; }
+html.g17-stick-knob body.intown.days #ui .tknob { background: url(ui/g17/stick-knob.webp) center / 100% 100% no-repeat; filter: brightness(1.1); opacity: .92; }
+/* the kitchen's herb and part tiles stay a thumb wide; their names under them in the walking sheet's colours */
+#tsheetw .tsw .tlherb { width: max(44px, 3.2em); height: max(44px, 3.2em); background: #141c38; border-color: #35426e; }
+#tsheetw .tsw .tlherb.sel { border-color: var(--dgold); background: #1e2a4e; } #tsheetw .tsw .tlherb em { color: var(--dcream); text-shadow: 0 0 0.2em #000, 0 0 0.2em #000; }
+/* the Map's list on a short screen: two columns, so its last row (Settings) stays above the screen's foot */
+@media (max-height: 460px) { #mapmenu.mapm { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; min-width: 0; width: max(300px, 36vw); max-height: calc(100vh - 3.8515vw - 6.901vh - 6vh - 8px); overflow-y: auto; } #mapmenu.mapm > b { grid-column: 1 / -1; } }
+#syswin .swin.ally h3 { font-size: 2.7em; } #syswin .swin.ally .swsub, #syswin .swin.ally .swq { font-size: 1.3em; }
+#syswin .swin.ally .swok { min-width: 8em; height: 2.7em; font-size: 1.45em; bottom: -1.45em; }
+@media (max-height: 460px) { #syswin .swin.ally h3 { font-size: 1.9em; } #syswin .swin.ally .swsub, #syswin .swin.ally .swq { font-size: 1.1em; } #syswin .swin.ally .swok { font-size: 1.2em; } }
+/* the Pot & kitchen columns in the walking sheet: navy cards with cream words (a locked one dimmer), their slots dark */
+#tsheetw .tsw .tlcol { background: #141c38; border: 1.5px solid #35426e; color: var(--dcream); }
+#tsheetw .tsw .tlcol.lk { background: #121830; border-color: #2a3358; } #tsheetw .tsw .tlcol.lk h4 { color: #b9b2c9; } #tsheetw .tsw .tlcol .small { color: #c8c3d6; }
+#tsheetw .tsw .tlslot { background: #0f1630; border-color: #35426e; }
+#tsheetw .tsw .tlherb .tlnm { color: #d9d3e8; }
+#tsheetw .tsw .tlslot.ripe { background: #3a2e10; border-color: var(--dgold); } #tsheetw .tsw .tlslot small { color: var(--dcream); }
+/* the rest of the walking sheet's light cards on navy (the Hall's facts and builders' notes, the packed meals, the stall
+   picker and its price buttons, the Hall's level bar and costs) */
+#tsheetw .tsw .tlfacts span, #tsheetw .tsw .tlbusy, #tsheetw .tsw .tlboost, #tsheetw .tsw .tlpack, #tsheetw .tsw .tlput { background: #141c38; color: var(--dcream); }
+#tsheetw .tsw .tbbar { background: #0f1630; border-color: #6a5a2e; } #tsheetw .tsw .tbbar i { color: #b9b2c9; border-left-color: #35426e; }
+#tsheetw .tsw .tbcost span { background: #141c38; color: var(--dcream); }
+#tsheetw .tsw .tlherb em, #tsheetw .tsw .tlpack small, #tsheetw .tsw .tlfacts span b { color: var(--dcream); }
+#tsheetw .tsw .tbbar i.on { color: #3a2600; }
+/* the town view's "+ Build" chips on a plot and a building's name in the Lantern Hall's list: a whole thumb each */
+:is(#townui, #lotw) .tchip { min-height: 44px; min-width: 44px; }
+.lotrow .lotname { min-width: 44px; }
+
+/* a very short phone screen (a browser bar open, 320 px or less): no room for the combo count above the target
+   buttons (.tb-tg) beside the skill pad, so it is not shown there */
+@media (max-height: 320px) { .touch-ui .combo { display: none; } }
+/* on a phone the combo count keeps to two lines (number and word): its extra lines would reach down onto the target
+   buttons (.tb-tg) above the skill pad */
+.touch-ui .combo em { display: none; }
