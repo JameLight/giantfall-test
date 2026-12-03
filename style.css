@@ -2209,6 +2209,13 @@ body:has(.modal:not(.hide) .g17) :is(.hbar, .gbar, .prog, .pausebtn, .sys, .xpli
 .card .g17.pausew .pmore { margin-top: calc(7 * var(--h1) + 4px); padding: 4px 0 8px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); }
 .card .g17.pausew .pmore .popt { height: auto; margin-top: 0; }
 .card .g17.pausew .pmore .chip { width: auto; min-width: 44px; margin: 0; } .card .g17.pausew .pmore .chip i { padding: 0 8px; }
+/* the Play style rows at the head of the other settings (src/main.js playRows): a gold title and one line on the three aims;
+   a row of chips too wide for the column wraps under its label */
+.card .g17.pausew .phead { display: flex; flex-direction: column; gap: 2px; margin: 4px 0 2px; }
+.card .g17.pausew .phead b { font-size: max(13px, calc(3.9 * var(--h1))); font-weight: 700; color: var(--gold); }
+.card .g17.pausew .phead small { font-size: 12px; line-height: 1.4; color: var(--dim); }
+.card .g17.pausew .pmore .popt, .card .g17.stsets .pright .popt { flex-wrap: wrap; row-gap: 0; }
+.card .g17.pausew .pmore .popts, .card .g17.stsets .pright .popts { flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
 @media (max-height: 380px) { .card .g17.pausew .pleft { gap: 3px; padding-top: 4px; padding-bottom: 0; } }
 
 /* the end of a climb won (originals/end): no panel; the result 8.8-16.8% down, the floor and time, the band between two
@@ -3406,6 +3413,14 @@ body:has(:is(#townui, #lotw).tb18on) #ui > :not(.modal) { visibility: hidden !im
    Thai marks above and below (never clipped), standing on the rarity line, the picture a little shorter to make room */
 .card .g17.chest .ccard b.two { top: calc(28.3 * var(--h1)); height: auto; transform: translateY(-100%); line-height: 1.3; font-size: 12px; white-space: normal; overflow: visible; padding-top: 1px; padding-bottom: 1px; }
 .card .g17.chest .ccard:has(b.two) .cpic { height: calc(13.5 * var(--h1)); }
+/* a chest card's main number too long for one line even at 12 px (fit17 marks it .two; "Running speed +10%" on a phone):
+   two lines standing on the card's foot, the name, the rarity and the picture moved up by the extra line (17 px: the line and the frame)  */
+.card .g17.chest .ccard .cnum.two { top: auto; bottom: calc(1.2 * var(--h1)); height: auto; line-height: 14px; font-size: 12px; white-space: normal; overflow: visible; }
+.card .g17.chest .ccard:has(.cnum.two) small { top: calc(28.5 * var(--h1) - 17px); }
+.card .g17.chest .ccard:has(.cnum.two) b:not(.two) { top: calc(23.9 * var(--h1) - 17px); }
+.card .g17.chest .ccard:has(.cnum.two) b.two { top: calc(28.3 * var(--h1) - 17px); }
+.card .g17.chest .ccard:has(.cnum.two) .cpic { height: calc(17 * var(--h1) - 17px); }
+.card .g17.chest .ccard:has(.cnum.two):has(b.two) .cpic { height: calc(13.5 * var(--h1) - 17px); }
 /* the bag's Sell beside Refine (rules.economy): two narrower buttons, Sell with its price under the word */
 .cwb.mA.g7 .g7bag .iacts.sell #iforge { left: calc(22 * var(--U)); width: calc(92 * var(--U)); }
 .cwb.mA.g7 .g7bag #isell { left: calc(118 * var(--U)); top: calc(536 * var(--V)); width: calc(92 * var(--U)); height: max(44px, calc(84 * var(--V))); min-width: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; font-size: max(13px, calc(28 * var(--VT))); }
@@ -3772,6 +3787,10 @@ body.intown.days #wbar .wenterd .wenter { padding: 0 1.4em 0 0.5em; }
 body.intown.days #ui .hbar .dayrow { padding-left: calc(6.9vh - 1.2vw + 6px); } body.intown.days #ui .hbar .lab { left: calc(6.9vh - 1.2vw + 10px); }
 /* the small system lines in town sit at the top middle, as on the board ("[Objective updated!] 3/5") */
 body.intown.days #ui .sys { left: 50% !important; right: auto !important; top: 1.6vh !important; bottom: auto !important; transform: translateX(-50%); align-items: center; max-width: 44vw; }
+/* the round buttons start at the Quests button (61.5vw, #wquest): the line sits between the hero's card and it, wrapping
+   rather than running under the buttons */
+body.intown.days #ui .sys { left: 29.5vw !important; transform: none; align-items: flex-start; max-width: calc(61.5vw - (1.7625vw + 3.1575vh) - var(--pr, 0px) - 29.5vw - 1em); }
+body.intown.days #ui .sys .sysmsg { white-space: normal; }
 #syswin .swin { width: min(54vw, 560px); } #syswin .swin.wide { width: min(72vw, 680px); }
 .qjob { padding: 1.1em 0.75em 0.6em; }
 @media (max-width: 700px), (max-height: 460px) { #syswin .swin, #syswin .swin.wide { width: min(80vw, 560px); } }
@@ -3953,3 +3972,73 @@ html[lang="th"] .cwb.mA.g7 .g7arow span { line-height: 1.4; overflow: hidden !im
 .cwb.mA.g7 .g7craft .parts { justify-content: flex-start; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
 .cwb.mA.g7 .g7craft .parts .part { flex: none; }
 .cwb.mA.g7 .g7craft .parts .small { white-space: nowrap; line-height: 1.6; }
+
+/* damage numbers (src/ui/dmgnum.js): one layer under the HUD; every number in an ink outline (eight shadows and a drop)
+   so it reads on pale stone and on night ground; each type its own colour (--c), rim (--o), shape and size */
+.dnums { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.dn { --c: #ffffff; --o: #1a1210; --k: 1; position: absolute; left: 0; top: 0; white-space: nowrap; font-weight: 900; line-height: 1; color: var(--c); letter-spacing: .01em;
+  font-family: var(--font); font-variant-numeric: tabular-nums; isolation: isolate; will-change: transform, opacity;
+  text-shadow: .07em 0 0 var(--o), -.07em 0 0 var(--o), 0 .07em 0 var(--o), 0 -.07em 0 var(--o), .05em .05em 0 var(--o), -.05em .05em 0 var(--o), .05em -.05em 0 var(--o), -.05em -.05em 0 var(--o), 0 .13em .06em rgba(0,0,0,.55); }
+.dn b { font-weight: 900; }
+.dn small { font-size: .55em; margin-left: .18em; vertical-align: .55em; color: #fff; opacity: .9; }
+.dn small:empty { display: none; }
+.dn::before, .dn::after { content: none; position: absolute; pointer-events: none; z-index: -1; }
+.dn.dn-plain { --c: #ffffff; }
+.dn.dn-plain.ong { --c: #fff6dc; }
+.dn.dn-echo { --c: #ffe7a0; --o: #3a2606; }
+/* a class skill: its own colour (set inline), a white heart glow */
+.dn.dn-skill { --c: #ffe08a; --o: #241634; letter-spacing: .02em; }
+.dn.dn-skill b { filter: drop-shadow(0 0 .18em rgba(255,255,255,.35)); }
+.dn.el-ice b { letter-spacing: .06em; filter: drop-shadow(0 0 .22em #8fe6ff); }
+.dn.el-fire b, .dn.el-sun b { filter: drop-shadow(0 0 .22em #ff9a2a); }
+.dn.el-storm b { filter: drop-shadow(0 0 .22em #b48cff); font-style: italic; }
+.dn.el-wind b { font-style: italic; filter: drop-shadow(0 0 .2em #7fffd4); }
+/* a critical hit: gold to orange, italic, a spiky star bursting behind it */
+.dn.dn-crit { --c: #ffd23a; --o: #4a1c00; font-style: italic; }
+.dn.dn-crit b { filter: drop-shadow(0 0 .25em #ff9a1a); }
+.dn.dn-crit::before { content: ''; inset: -.55em -.5em; background: radial-gradient(circle, #fff3b0 0 22%, #ffb020 48%, #ff6a00 72%);
+  clip-path: polygon(50% 0, 60% 32%, 92% 12%, 72% 44%, 100% 50%, 72% 58%, 92% 88%, 60% 68%, 50% 100%, 40% 68%, 8% 88%, 28% 58%, 0 50%, 28% 44%, 8% 12%, 40% 32%);
+  transform: scale(calc(.5 + var(--k) * .7)) rotate(calc(var(--k) * 30deg)); opacity: calc(1.5 - var(--k) * 1.2); }
+/* the big blows (Break, the finisher): white-hot with an orange glow */
+.dn.dn-heavy { --c: #fff6e0; --o: #5a2400; }
+.dn.dn-heavy b { filter: drop-shadow(0 0 .3em #ff9a1a); }
+.dn.dn-counter { --c: #fffaf0; --o: #6a4a08; }
+.dn.dn-counter b { filter: drop-shadow(0 0 .3em #ffc23a); }
+/* armour pierced or statuses shattered: cyan, slanted (skewed in motion), a white crack drawn through */
+.dn.dn-pierce { --c: #6ff2ff; --o: #062a40; }
+.dn.dn-pierce::after { content: ''; left: -12%; right: -12%; top: 52%; height: .09em; background: linear-gradient(90deg, transparent, #fff 25%, #bff9ff 70%, transparent);
+  box-shadow: 0 0 .25em #3fe0ff; transform: rotate(-16deg) scaleX(calc(.2 + var(--k) * .8)); z-index: 1; opacity: calc(1 - var(--k) * .4); }
+/* a hit on a toppled giant: rose-violet, a down chevron under it */
+.dn.dn-topple { --c: #ff9ae0; --o: #3a0a30; }
+.dn.dn-topple::before { content: ''; left: 50%; bottom: -.42em; width: .7em; height: .32em; margin-left: -.35em; background: #ff9ae0; clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 0 .12em #3a0a30); }
+/* ticks of a damage over time: small, each with its own mark before it */
+.dn.dn-burn, .dn.dn-bleed, .dn.dn-frost, .dn.dn-shock, .dn.dn-blocked { font-size: max(12px, .95em); padding-left: .55em; }
+.dn.dn-burn { --c: #ff8a3a; --o: #3a0e00; }
+.dn.dn-burn::before { content: ''; left: 0; top: 50%; width: .42em; height: .42em; margin-top: -.2em; border-radius: 50% 0 50% 50%; transform: rotate(-45deg); background: radial-gradient(circle at 60% 60%, #fff2a0, #ff8a1a 55%, #e0300a); box-shadow: 0 0 .3em #ff6a00; }
+.dn.dn-bleed { --c: #ff5a66; --o: #2a0006; }
+.dn.dn-bleed::before { content: ''; left: .02em; top: 50%; width: .36em; height: .36em; margin-top: -.12em; border-radius: 0 50% 50% 50%; transform: rotate(45deg); background: linear-gradient(135deg, #ff8a96, #c8102e); }
+.dn.dn-frost { --c: #c8f2ff; --o: #06304a; }
+.dn.dn-frost::before { content: ''; left: .02em; top: 50%; width: .34em; height: .34em; margin-top: -.17em; transform: rotate(45deg); background: #e8fbff; box-shadow: 0 0 .3em #5fd0ff; }
+.dn.dn-shock { --c: #fff27a; --o: #2e2400; }
+.dn.dn-shock::before { content: ''; left: 0; top: 50%; width: .4em; height: .55em; margin-top: -.28em; background: #fff27a; clip-path: polygon(60% 0, 0 55%, 45% 55%, 30% 100%, 100% 40%, 55% 40%); }
+.dn.dn-heal { --c: #7dff96; --o: #062a10; }
+.dn.dn-heal b { filter: drop-shadow(0 0 .2em #3fd060); }
+/* the hero's own hurt: red on red-black, shaken in */
+.dn.dn-hurt { --c: #ff4a3a; --o: #2a0400; }
+.dn.dn-blocked { --c: #c8ccd4; --o: #22262e; padding-left: 0; font-weight: 800; }
+/* the stage's flow (src/main.js stage, stageWon, fallen; src/ui/hud.js banner): every banner is one band at the top,
+   placed under the giant's bars or the goal line by the HUD, never over the hero; the system notes wait while it shows */
+.banner, .banner.phase { top: calc(var(--st) + 3.2em); transform: translate(-50%, 0) scale(.9); padding: .3em 1.4em .45em; background: rgba(24,16,12,.74); border: .1em solid rgba(233,196,106,.55); border-radius: .9em; box-shadow: 0 .2em .8em rgba(0,0,0,.35); }
+.banner.show, .banner.phase.show { transform: translate(-50%, 0) scale(1); }
+.banner b { font-size: 2.2em; } .banner.topple b { font-size: 2.4em; } .banner.stage b, .banner.intro b { font-size: 1.9em; }
+.banner em { display: block; font-style: normal; font-weight: 800; font-size: 1.05em; color: #ffe07a; margin-top: .2em; }
+.banner.clear b { color: #9dffb0; } .banner.win b { color: #ffe07a; font-size: 2.4em; }
+.touch-ui .banner b { font-size: 1.7em; } .touch-ui .banner.topple b, .touch-ui .banner.win b { font-size: 1.9em; } .touch-ui .banner.stage b, .touch-ui .banner.intro b { font-size: 1.6em; }
+.touch-ui .banner span { font-size: 1.12em; } .touch-ui .banner em { font-size: 1.08em; }
+.banner span { display: block; color: #fff3dc; }
+.sys.wait { opacity: 0; }
+/* a giant of more than one phase: the phase now of how many, as words and pips, at the right of his name row */
+.gbar .phs { position: absolute; right: 0; top: 0; display: flex; align-items: center; gap: .3em; font-style: normal; font-weight: 800; font-size: max(12px, 2.7vh); height: 4.036vh; color: #f3ecd8; text-shadow: 0 1px 2px #000; }
+.gbar .phs.hide { display: none; }
+.gbar .phs b { width: .72em; height: .72em; border-radius: 50%; border: 1.5px solid #e9c46a; background: #070b1ce6; }
+.gbar .phs b.gone { background: #6b5a3a; border-color: #6b5a3a; } .gbar .phs b.now { background: #ffd36b; box-shadow: 0 0 .4em #ffb347; }
