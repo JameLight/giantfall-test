@@ -3111,6 +3111,7 @@ body:has(#ui > .modal .rs18) #ui > :not(.modal) { visibility: hidden !important;
 .card .g18.rs18 .rschip { position: absolute; top: calc(3.52 * var(--h1)); height: calc(6.9 * var(--h1)); min-height: 20px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 0.5vw; padding: 0 0.6vw; border: 1.5px solid #34407a; border-radius: 10px; background: rgba(12, 18, 46, .88); color: #f3ecd8; font-weight: 700; font-size: max(12px, calc(3.9 * var(--h1))); white-space: nowrap; box-shadow: 0 2px 8px #0008; }
 .card .g18.rs18 .rschip b { display: block; max-width: 100%; overflow-x: clip; overflow-y: visible; white-space: nowrap; }
 .card .g18.rs18 .rschip.lv { left: 57.56vw; width: 6.98vw; } .card .g18.rs18 .rschip.ex { left: 65.41vw; width: 13.44vw; }
+.card .g18.rs18 .rschip.co { left: 48.6vw; width: 8.14vw; }   /* the coins: in the gap between the place's name (ends 31vw) and the level */
 .card .g18.rs18 .rschip.mt { left: 79.72vw; width: 9.16vw; } .card .g18.rs18 .rschip.du { left: 89.75vw; width: 8.14vw; }
 .card .g18.rs18 .rschip .ic { width: calc(4.8 * var(--h1)); height: calc(4.8 * var(--h1)); min-width: 14px; min-height: 14px; object-fit: contain; }
 /* who is here: the left third */
