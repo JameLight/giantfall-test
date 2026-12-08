@@ -574,3 +574,16 @@ html.has-hud2-book .tb-book > b { position: absolute; bottom: -12px; left: 50%; 
 .teach { left: 46%; max-width: min(40vw, 420px); }
 .teach p { font-size: 13px; line-height: 1.35; }
 body.bossfight .banner { display: none; }
+/* round 3: the town panels as the mocks draw them (design/g29/art-codex/out/screens shop/garden/cooking): each thing a
+   tile standing up (wide screens; a phone keeps the dense rows, its height is the limit), its icon large in the diamond, name and price under it; on a wide screen the panel stands to the
+   right and the place (the stall, its keeper) stays in sight to its left */
+body.desk .grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+body.desk .cell { grid-template-columns: 1fr; grid-template-rows: auto auto auto; justify-items: center; text-align: center; row-gap: 2px; min-height: 0; padding: 8px 6px 7px; }
+body.desk .cell .dia { grid-row: auto; width: 70px; height: 70px; }
+body.desk .cell .nm { align-self: auto; padding-right: 0; font-size: 13px; }
+body.desk .cell .pr { align-self: auto; }
+body.desk .lpwrap { justify-content: flex-end; padding-right: calc(5vw + var(--sr)); background: linear-gradient(90deg, rgba(8, 16, 36, 0.04), rgba(8, 16, 36, 0.18) 40%, rgba(8, 16, 36, 0.7)); }
+body.desk .lp { width: min(100%, 620px); }
+body.desk .lp.lp-sum { width: min(100%, 560px); }
+/* a town panel takes the screen: the boss's name card and its move callout step aside (they are for the fight) */
+body.paneling .bosscard, body.paneling .callout, body.paneling .banner { display: none; }
