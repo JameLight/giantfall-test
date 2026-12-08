@@ -47,6 +47,8 @@ body.portrait #turn { display: flex; position: fixed; inset: 0; z-index: 99; bac
 .hud-tr { position: absolute; right: calc(10px + var(--sr)); top: 8px; display: flex; flex-direction: row-reverse; align-items: flex-start; gap: calc(16px + clamp(44px, 11vh, 50px)); pointer-events: none !important; }
 .tcol { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
 body.bossfight .tcol { display: none; }
+/* a place name shown while a boss bar is up sits under the bar, not behind it */
+body.bossfight .banner { top: max(15vh, 100px); }
 .mini { width: clamp(84px, 24vh, 132px); height: clamp(84px, 24vh, 132px); border-radius: 50%; border: 2px solid rgba(159, 220, 255, 0.8); box-shadow: 0 0 10px rgba(159, 220, 255, 0.35), 0 3px 8px rgba(0, 0, 0, 0.5); background: #1a2a3a; }
 .pname { font-family: Georgia, serif; font-weight: 700; color: var(--txt); font-size: 14px; background: var(--glass); padding: 1px 8px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(159, 220, 255, 0.3); }
 .clock { color: var(--txt2); font-size: 12px; background: var(--glass2); padding: 0 8px; border-radius: 3px; }
@@ -445,3 +447,26 @@ body.fishing .teach, body.intower .teach { display: none; }
 /* the frame-rate counter (settings: Frame rate counter, or ?fps=1) */
 .fpsmeter { position: absolute; left: calc(env(safe-area-inset-left, 0px) + 8px); bottom: calc(env(safe-area-inset-bottom, 0px) + 4px); font-size: 11px; line-height: 1; color: #e8f6ff; background: rgba(8, 14, 30, 0.6); padding: 3px 5px; border-radius: 3px; pointer-events: none; z-index: 60; font-variant-numeric: tabular-nums; }
 .fpsmeter.hide { display: none; }
+/* the gate's picks: the tier (1-4, shut ones locked) and the friend taken in; the forge's level pips; the weapon button */
+.gpick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.gpick .lbl { font-size: 12.5px; font-weight: 800; color: var(--txt2); min-width: 64px; }
+.gpick .tier { position: relative; width: 44px; height: 44px; border: none; font: inherit; font-weight: 900; font-size: 17px; color: var(--txt); background: rgba(20, 40, 80, 0.7); box-shadow: inset 0 0 0 1.5px rgba(159, 220, 255, 0.4); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); cursor: pointer; }
+.gpick .tier.on { color: #06203a; background: linear-gradient(180deg, #fff3c4, var(--balc)); box-shadow: inset 0 0 0 1.5px #fff; }
+.gpick .tier.lock { opacity: 0.4; cursor: default; }
+.gpick .tier i { position: absolute; right: 4px; bottom: 4px; font-style: normal; font-size: 11px; color: var(--mint); }
+.gpick .tier i.w { width: 18px; height: 18px; right: 1px; bottom: 1px; }
+.gpick .tier i.w img { width: 100%; height: 100%; object-fit: contain; }
+.gpick .fr { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 2px 10px 2px 2px; border: none; font: inherit; color: var(--txt); text-align: left; background: rgba(20, 40, 80, 0.6); box-shadow: inset 0 0 0 1px rgba(159, 220, 255, 0.3); cursor: pointer; }
+.gpick .fr:first-of-type { padding: 0 12px; }
+.gpick .fr.on { box-shadow: inset 0 0 0 1.5px var(--balc), 0 0 10px rgba(255, 201, 74, 0.3); }
+.gpick .fr .dia { width: 40px; height: 40px; }
+.gpick .fr span { display: flex; flex-direction: column; line-height: 1.2; }
+.gpick .fr b { font-size: 13.5px; } .gpick .fr em { font-style: normal; font-size: 11.5px; color: var(--txt2); }
+.glyph { font-family: Georgia, serif; font-weight: 900; font-size: 20px; color: var(--gold, #ffd36a); }
+.grid.forge .cell .pips { align-self: start; } .grid.forge .cell .pr { position: absolute; right: 8px; bottom: 6px; }
+.grid.forge .cell.held { box-shadow: inset 0 0 0 1.5px var(--balc); }
+.grid.forge .pips u.on { background: var(--balc); box-shadow: 0 0 5px var(--balc); }
+.tierb { font-style: normal; font-size: 11px; font-weight: 800; color: var(--balc); margin-right: 6px; }
+.tb-weapon .art img { width: 70%; height: 70%; object-fit: contain; transform: rotate(-45deg); }
+.tb-weapon .art .glyph { transform: rotate(-45deg); display: inline-block; }
+.tb-weapon.one { opacity: 0.55; }
