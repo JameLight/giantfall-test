@@ -565,3 +565,8 @@ html.has-hud2-socket .bossbar .bbw img { width: 70%; height: 70%; }
 html.has-hud2-book .tb-book { background: var(--art-hud2-book) center / 100% 100% no-repeat; box-shadow: none; border-radius: 0; }
 html.has-hud2-book .tb-book svg { display: none; }
 html.has-hud2-book .tb-book > b { position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); text-shadow: 0 1px 2px #000; white-space: nowrap; }
+/* round 2 (design/g29/ROUND2-2026-12-09.md): the news strip keeps clear of the place and clock chip at the top right,
+   and the place's name is not shown over a boss fight (its card names the boss; the mock shows only the bars) */
+.teach { left: 46%; max-width: min(40vw, 420px); }
+.teach p { font-size: 13px; line-height: 1.35; }
+body.bossfight .banner { display: none; }
