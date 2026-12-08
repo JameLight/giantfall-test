@@ -324,8 +324,11 @@ html:not(.has-book2-diamond) .gd i { border: 1px solid #ffd36a; transform: rotat
 .bosscard b { color: #ffd34d; font-family: Georgia, serif; font-size: clamp(22px, 6.5vh, 34px); text-shadow: 0 3px 0 #000, 0 0 16px rgba(0, 0, 0, 0.6); }
 .bosscard.go { animation: bc 2.6s ease forwards; }
 @keyframes bc { 0% { opacity: 0; } 12%, 80% { opacity: 1; } 100% { opacity: 0; } }
-.callout { position: absolute; left: 50%; top: 82px; transform: translateX(-50%); color: #fff; font-family: Georgia, serif; font-weight: 700; font-size: 15px; background: rgba(120, 20, 20, 0.75); padding: 2px 14px; border-radius: 10px; pointer-events: none !important; }
-.callout.go { animation: co 1.5s ease forwards; } @keyframes co { 0% { opacity: 0; transform: translate(-50%, -4px); } 15%, 75% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+.callout { position: absolute; left: 50%; top: max(66px, calc(11vh + 22px)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0; color: #fff; text-align: center; white-space: nowrap; pointer-events: none !important; }
+.callout small { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #ffe3c8; text-shadow: 0 1px 2px #000, 0 0 6px rgba(120, 20, 20, 0.9); }
+.callout b { font-family: Georgia, serif; font-size: 24px; font-weight: 700; line-height: 1.15; color: #ffd36a; background: linear-gradient(#fff2b8, #f0b43c 60%, #c9861e); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 0 #3a1a08) drop-shadow(0 0 8px rgba(0, 0, 0, 0.6)); }
+body:not(.desk) .callout { top: max(58px, calc(11vh + 16px)); } body:not(.desk) .callout b { font-size: 19px; }
+.callout.go { animation: co 1.9s ease forwards; } @keyframes co { 0% { opacity: 0; transform: translate(-50%, -4px); } 15%, 75% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
 /* teaching hints: a plate next to what to use, that button glowing */
 .hint { position: absolute; z-index: 16; background: var(--glass); color: var(--txt); border: none; box-shadow: inset 0 0 0 1.5px var(--balc), 0 0 12px rgba(255, 201, 74, 0.35); border-radius: 4px; padding: 6px 12px; font-weight: 700; font-size: 14px; max-width: 46vw; pointer-events: none !important; animation: bob 1.4s ease-in-out infinite; }
 .hint.at-stick { left: calc(24px + var(--sl)); bottom: calc(150px + var(--sb)); }
@@ -511,12 +514,13 @@ body.fishing .teach, body.intower .teach { display: none; }
 /* the gate's picks: the tier (1-4, shut ones locked) and the friend taken in; the forge's level pips; the weapon button */
 .gpick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .gpick .lbl { font-size: 12.5px; font-weight: 800; color: var(--txt2); min-width: 64px; }
-.gpick .tier { position: relative; width: 44px; height: 44px; border: none; font: inherit; font-weight: 900; font-size: 17px; color: var(--txt); background: rgba(20, 40, 80, 0.7); box-shadow: inset 0 0 0 1.5px rgba(159, 220, 255, 0.4); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); cursor: pointer; }
+.gpick .tier { position: relative; width: 44px; height: 44px; padding: 0; border: none; font: inherit; font-weight: 900; font-size: 17px; line-height: 24px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; color: var(--txt); background: rgba(20, 40, 80, 0.7); box-shadow: inset 0 0 0 1.5px rgba(159, 220, 255, 0.4); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); cursor: pointer; }
+.gpick .tier b { display: block; height: 26px; line-height: 26px; }
 .gpick .tier.on { color: #06203a; background: linear-gradient(180deg, #fff3c4, var(--balc)); box-shadow: inset 0 0 0 1.5px #fff; }
 .gpick .tier.lock { opacity: 0.4; cursor: default; }
 .gpick .tier i { position: absolute; right: 4px; bottom: 4px; font-style: normal; font-size: 11px; color: var(--mint); }
 .gpick .tier i.w { width: 18px; height: 18px; right: 1px; bottom: 1px; }
-.gpick .tier i.w img { width: 100%; height: 100%; object-fit: contain; }
+.gpick .tier i.w { overflow: hidden; line-height: 0; } .gpick .tier i.w img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .gpick .fr { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 2px 10px 2px 2px; border: none; font: inherit; color: var(--txt); text-align: left; background: rgba(20, 40, 80, 0.6); box-shadow: inset 0 0 0 1px rgba(159, 220, 255, 0.3); cursor: pointer; }
 .gpick .fr:first-of-type { padding: 0 12px; }
 .gpick .fr.on { box-shadow: inset 0 0 0 1.5px var(--balc), 0 0 10px rgba(255, 201, 74, 0.3); }
