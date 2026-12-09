@@ -7,42 +7,44 @@
   <title>Mazewarden</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-C1_52vk8.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B28b7xjz.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-CuimYwqp.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bn80Ym_r.css">
 </head>
 <body>
   <div id="app">
     <canvas id="c"></canvas>
+    <!-- top bar over the board: lives, gold, wave on the left; pause, speed, menu on the right -->
     <header id="hud">
-      <div class="brand"><b data-t="title"></b><span class="tag">PROTOTYPE</span></div>
       <div class="stats">
-        <div class="stat"><span class="lbl" data-t="wave"></span><b id="s-wave">0/30</b></div>
-        <div class="stat lives"><span class="lbl" data-t="lives"></span><b id="s-lives">30</b></div>
-        <div class="stat gold"><span class="lbl" data-t="gold"></span><b id="s-gold">0</b></div>
-        <div class="stat seeds"><span class="lbl" data-t="seeds"></span><b id="s-seeds">0</b></div>
+        <div class="stat lives"><img src="./art/wc3/icon_heart.webp" alt="" /><b id="s-lives">30</b></div>
+        <div class="stat gold"><img src="./art/wc3/icon_gold.webp" alt="" /><b id="s-gold">0</b></div>
+        <div class="stat wave"><span class="lbl" data-t="wave"></span><b id="s-wave">0/60</b></div>
       </div>
       <div class="tools">
-        <button id="b-pause" class="chip" aria-label="pause">❚❚</button>
-        <button id="b-speed" class="chip" aria-label="speed">1×</button>
-        <button id="b-sound" class="chip" aria-label="sound">เสียง</button>
-        <button id="b-lang" class="chip" aria-label="language">ไทย</button>
+        <button id="b-pause" class="ib" aria-label="pause"><img src="./art/ui/b/i_pause.webp" alt="" /></button>
+        <button id="b-speed" class="ib" aria-label="speed"><img src="./art/ui/b/i_fast.webp" alt="" /><span id="speedx">1×</span></button>
+        <button id="b-menu" class="ib" aria-label="menu"><img src="./art/ui/b/i_gear.webp" alt="" /></button>
       </div>
     </header>
-    <div id="matchup"></div>
+    <div id="menu" hidden>
+      <button id="b-sound" class="mbtn"></button>
+      <button id="b-lang" class="mbtn"></button>
+    </div>
     <div id="toast" role="status" aria-live="polite"></div>
-    <div id="hint" role="status"></div>
-    <aside id="panel" hidden></aside>
-    <div id="dock">
+    <!-- command card on the right: next wave, elements, towers (or the chosen tower), start button -->
+    <aside id="dock">
       <div id="wavechip"></div>
       <div id="bossbar" hidden></div>
       <div id="elemrow"></div>
-      <div class="dockrow">
-        <nav id="buildbar"></nav>
-        <button id="b-wave" class="primary"></button>
-      </div>
-    </div>
+      <div id="info" hidden></div>
+      <nav id="buildbar"></nav>
+      <section id="panel" hidden></section>
+      <div id="hint" role="status"></div>
+      <button id="b-wave" class="primary"></button>
+    </aside>
     <div id="overlay"></div>
+    <div id="rotate"><img src="./art/ui/b/rotate.webp" alt="" /><b data-t="rotate"></b><span data-t="rotateSub"></span></div>
   </div>
   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
 </body>
