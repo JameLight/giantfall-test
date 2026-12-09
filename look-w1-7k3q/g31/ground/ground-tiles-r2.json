@@ -1,0 +1,56 @@
+{
+ "about": "g31 map 1 ground tiles, round 2: NEW tiles only (round 1 stays in ground-tiles.json). Top-down, 4 m x 4 m per tile, 1024 px. 3x3 previews: design/g31/kit-sheets/ground-3x3-r2.jpg",
+ "textures": [
+  {
+   "id": "grass-rich",
+   "file": "grass-rich-tile.webp",
+   "tile_m": 4,
+   "px": 1024,
+   "seam_ratio_before": 1.99,
+   "seam_ratio_after": 1.05,
+   "half_offset_blended": true,
+   "round": "r2",
+   "replaces": "grass",
+   "note": "light and dark sun patches with fine blades",
+   "source_picture": "design/g31/kit-src/ground/grass-rich-k2.png"
+  },
+  {
+   "id": "water-sparkle",
+   "file": "water-sparkle-tile.webp",
+   "tile_m": 4,
+   "px": 1024,
+   "seam_ratio_before": 1.93,
+   "seam_ratio_after": 0.98,
+   "half_offset_blended": true,
+   "round": "r2",
+   "replaces": "water-colour",
+   "note": "deeper blue with white glints",
+   "source_picture": "design/g31/kit-src/ground/water-sparkle-k2.png"
+  },
+  {
+   "id": "shore-stones",
+   "file": "shore-stones-tile.webp",
+   "tile_m": 4,
+   "px": 1024,
+   "seam_ratio_before": 1.92,
+   "seam_ratio_after": 1.03,
+   "half_offset_blended": true,
+   "round": "r2",
+   "replaces": "sand-shore",
+   "note": "wet stones bank band laid under the water edge, replaces the grey border",
+   "source_picture": "design/g31/kit-src/ground/shore-stones-k2.png"
+  },
+  {
+   "id": "lane-edge",
+   "file": "lane-edge-tile.webp",
+   "tile_m": 4,
+   "px": 1024,
+   "seam_ratio_before": 7.25,
+   "seam_ratio_after": 7.12,
+   "half_offset_blended": true,
+   "round": "r2",
+   "note": "repeats LEFT-RIGHT only: top half grass, bottom half dirt with grass hanging over the border; lay it along a dirt lane edge (x seam ratio 1.14)",
+   "source_picture": "design/g31/kit-src/ground/lane-edge-k2.png"
+  }
+ ]
+}
