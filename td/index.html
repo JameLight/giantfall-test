@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Mazewarden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-DtcfU0GY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BzsLlaR8.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="c"></canvas>
+    <header id="hud">
+      <div class="brand"><b data-t="title"></b><span class="tag">PROTOTYPE</span></div>
+      <div class="stats">
+        <div class="stat"><span class="lbl" data-t="wave"></span><b id="s-wave">0/30</b></div>
+        <div class="stat lives"><span class="lbl" data-t="lives"></span><b id="s-lives">30</b></div>
+        <div class="stat gold"><span class="lbl" data-t="gold"></span><b id="s-gold">0</b></div>
+        <div class="stat seeds"><span class="lbl" data-t="seeds"></span><b id="s-seeds">0</b></div>
+      </div>
+      <div class="tools">
+        <button id="b-pause" class="chip" aria-label="pause">❚❚</button>
+        <button id="b-speed" class="chip" aria-label="speed">1×</button>
+        <button id="b-sound" class="chip" aria-label="sound">เสียง</button>
+        <button id="b-lang" class="chip" aria-label="language">ไทย</button>
+      </div>
+    </header>
+    <div id="matchup"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="hint" role="status"></div>
+    <aside id="panel" hidden></aside>
+    <div id="dock">
+      <div id="wavechip"></div>
+      <div id="elemrow"></div>
+      <div class="dockrow">
+        <nav id="buildbar"></nav>
+        <button id="b-wave" class="primary"></button>
+      </div>
+    </div>
+    <div id="overlay"></div>
+  </div>
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+</body>
+</html>
