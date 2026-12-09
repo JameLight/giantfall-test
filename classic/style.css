@@ -2354,8 +2354,9 @@ body:has(.modal:not(.hide) .g17r) :is(.hbar, .gbar, .prog, .pausebtn, .sys, .xpl
 .card .g17r .fstone .fmk:disabled { opacity: 1; } .card .g17r .fstone .fmk:disabled .pill { opacity: .5; }
 .card .g17r .fgauge { position: absolute; left: 3.6vw; top: calc(73 * var(--h1)); width: 68.2vw; height: calc(4.7 * var(--h1)); min-height: 12px; box-sizing: border-box; margin: 0; border: 1.5px solid #b08a48; border-radius: 99px; }
 .card .g17r .fn { top: 50%; width: auto; height: max(30px, calc(10 * var(--h1))); aspect-ratio: 1; margin: 0; transform: translate(-50%, -55%); }
-.card .g17r .acts { position: absolute; left: 24.8vw; top: min(calc(85.35 * var(--h1) - 22px), calc(92.3 * var(--h1) - 50px)); width: 25.7vw; height: 44px; margin: 0; padding: 0; display: block; background: none; }
+.card .g17r .acts { position: absolute; left: 20.65vw; top: min(calc(85.35 * var(--h1) - 22px), calc(92.3 * var(--h1) - 50px)); width: 34vw; height: 44px; margin: 0; padding: 0; display: block; background: none; }
 .card .g17r .acts .fhit { width: 100%; height: 100%; flex: none; border-radius: 999px; font-size: max(15px, calc(4.8 * var(--h1))); white-space: nowrap; }
+.card .g17r .acts .fhit .pill { display: block; box-sizing: border-box; max-width: 100%; padding: 0 max(12px, 1.4vw); } .card .g17r .acts .fhit .fit17 { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; }
 .card .g17r .fside.potv { display: block; }
 .card .g17r .fside.potv .fpotv { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 2px 10px; text-align: left; }
 .card .g17r .acts .fhit { min-width: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; display: grid; place-items: center; }
@@ -2415,6 +2416,9 @@ body:has(.modal:not(.hide) .g17r) :is(.hbar, .gbar, .prog, .pausebtn, .sys, .xpl
    src/main.js while the start page is up) */
 .modal:has(.e17) { background: radial-gradient(ellipse at 50% 50%, rgba(5, 7, 18, .84), rgba(5, 7, 18, .93)); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
 .card .g17.e17 #again .fit17 { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; }
+/* the pill's round ends keep the words off them; the gained EXP steps down (fit17) inside its box's borders */
+.card .g17.e17 #again { box-sizing: border-box; padding: 0 max(10px, 1.2vw); }
+.card .g17.e17 .ebox.ex b.fit17 { box-sizing: border-box; padding: 0 6px; overflow: hidden; }
 .card .g17.st17 .stbg { position: absolute; left: 0.7vw; top: calc(1.3 * var(--h1)); width: 63vw; height: calc(98.1 * var(--h1)); display: block; border-radius: 14px 0 0 14px; background: center / cover no-repeat; }
 .card .g17.st17 .stveil { position: absolute; left: 0.7vw; top: calc(1.3 * var(--h1)); width: 63vw; height: calc(98.1 * var(--h1)); display: block; border-radius: 14px 0 0 14px; background: radial-gradient(ellipse 75% 45% at 52% 50%, rgba(8, 10, 26, .78), rgba(8, 10, 26, .6) 70%, rgba(8, 10, 26, .52)); pointer-events: none; }
 .card .g17.chest .chhead, .card .g17.pausew h2 { border-bottom-color: #4c5a96; }
@@ -3347,6 +3351,8 @@ body:has(#ui > .modal .ef18) #ui > :not(.modal) { visibility: hidden !important;
 .card .g18.ef18 .pill .fit17 { display: block; max-width: 100%; overflow-x: clip; overflow-y: visible; white-space: nowrap; }
 :is(#townui, #lotw) .tsheet.tb18 #tup .fit17 { display: block; max-width: 100%; overflow-x: clip; overflow-y: visible; white-space: nowrap; }
 :is(#townui, #lotw) .tsheet.tb18 #tup:disabled { filter: saturate(.5) brightness(.75); opacity: 1; }
+/* why Raise is greyed: a line just under the sheet, below Raise (inside, it ran over the building's name) */
+:is(#townui, #lotw) .tsheet.tb18 .tbwhy { position: absolute; left: 42.51vw; top: calc(100% + 6px); width: 29.72vw; box-sizing: border-box; margin: 0; padding: 4px 10px; border-radius: 10px; background: rgba(10,14,32,.92); text-align: center; }
 :is(#townui, #lotw) .tsheet.tb18 .tbmax { position: absolute; left: 46.88vw; top: calc(56.51 * var(--h1)); width: 21.58vw; margin: 0; text-align: center; font-weight: 800; color: #f2d48a; }
 body:has(:is(#townui, #lotw).tb18on) #ui > :not(.modal) { visibility: hidden !important; }
 /* a line that shrinks to fit (fit17) keeps its overflow hidden, so its width can be measured, and a line tall enough for
@@ -3938,6 +3944,14 @@ body.intown.days #wbar .wenterd .wenter { padding: 0 1.4em 0 0.6em; }
 /* the Workshop's brew tab: the way to the one cauldron */
 .brlink { display: flex; align-items: center; gap: 1.2em; padding: 1em; } .brlink .pot { flex: none; position: relative; width: 6em; height: 5em; } .brlink h2 { margin: 0 0 0.3em; } .brlink .main { min-height: 48px; margin-top: 0.6em; }
 .brlink-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16em), 1fr)); gap: 0.4em; padding: 0 1em 1em; } .brlink-p { display: flex; align-items: center; gap: 0.5em; } .brlink-p .ic { width: 2.4em; height: 2.4em; } .brlink-p span { display: flex; flex-direction: column; } .brlink-p small { font-size: 12px; opacity: .8; } .brlink-p em { font-size: 12px; font-style: normal; color: var(--dgold, #e9c46a); }
+/* the town's brewing page (one cauldron, in the town square): it sits under the hero window's head row like every other
+   page, and its pot is drawn as a cauldron, not as the forge's light hidden-power box that shares the class name */
+.cwb.mA.g7 .brwrap { position: absolute; left: 0; right: 0; top: calc(80 * var(--V)); bottom: 0; box-sizing: border-box; overflow-y: auto; padding: calc(30 * var(--V)) calc(27 * var(--U)); }
+.cwb.mA.g7 .brwrap .brlink { padding: 0; } .cwb.mA.g7 .brwrap .brlink .main { width: auto; min-width: 12em; padding: 0 1.6em; }
+.cwb.mA.g7 .brwrap h2 { text-align: left; }
+.cwb.mA.g7 .brwrap h4 { margin: calc(30 * var(--V)) 0 0.5em; color: var(--dgold, #e9c46a); }
+.brlink .pot { margin: 0; padding: 0; border: 0; border-radius: 42% 42% 48% 48% / 30% 30% 70% 70%; background: radial-gradient(ellipse at 38% 30%, #5a6280, #2c3248 45%, #161a28 80%); box-shadow: inset 0 -8px 14px rgba(0,0,0,.65), 0 0 16px rgba(255,130,50,.3); }
+.brlink .pot .liq { position: absolute; left: 8%; right: 8%; top: -3%; height: 22%; border-radius: 50%; background: radial-gradient(ellipse at 30% 55%, #ffd060 0 6%, #ff8a3a 18%, #c84a1a 38%, transparent 40%), radial-gradient(ellipse at 70% 45%, #b8f0ff 0 5%, #4ac0ff 18%, #1a5aa8 38%, transparent 40%), radial-gradient(ellipse, #6a3a1a, #2a1408); }
 /* the craft tab: a re-forge's lines */
 .rlines { display: flex; flex-wrap: wrap; gap: 0.3em; margin: 0.2em 0 0.4em; } .rlines .chip.on { outline: 2px solid currentColor; }
 /* a colourway not earned yet */
