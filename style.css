@@ -326,6 +326,8 @@ html:not(.has-book2-diamond) .gd i { border: 1px solid #ffd36a; transform: rotat
 .callout small { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #ffe3c8; text-shadow: 0 1px 2px #000, 0 0 6px rgba(120, 20, 20, 0.9); }
 .callout b { font-family: Georgia, serif; font-size: 24px; font-weight: 700; line-height: 1.15; color: #ffd36a; background: linear-gradient(#fff2b8, #f0b43c 60%, #c9861e); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 0 #3a1a08) drop-shadow(0 0 8px rgba(0, 0, 0, 0.6)); }
 body:not(.desk) .callout { top: max(58px, calc(11vh + 16px)); } body:not(.desk) .callout b { font-size: 19px; }
+/* in a fight the boss bar's ward line sits under its bar: the move callout goes below it, never across it */
+body.bossfight:not(.desk) .callout { top: max(78px, calc(11vh + 35px)); }
 .callout.go { animation: co 1.9s ease forwards; } @keyframes co { 0% { opacity: 0; transform: translate(-50%, -4px); } 15%, 75% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
 /* teaching hints: a plate next to what to use, that button glowing */
 .hint { position: absolute; z-index: 16; background: var(--glass); color: var(--txt); border: none; box-shadow: inset 0 0 0 1.5px var(--balc), 0 0 12px rgba(255, 201, 74, 0.35); border-radius: 4px; padding: 6px 12px; font-weight: 700; font-size: 14px; max-width: 46vw; pointer-events: none !important; animation: bob 1.4s ease-in-out infinite; }
@@ -333,7 +335,7 @@ body:not(.desk) .callout { top: max(58px, calc(11vh + 16px)); } body:not(.desk) 
 .hint.at-strike { right: calc(400px * var(--k) + var(--sr)); bottom: calc(40px + var(--sb)); }
 .hint.at-roll { right: calc(400px * var(--k) + var(--sr)); bottom: calc(150px + var(--sb)); }
 .hint.at-weave { right: calc(400px * var(--k) + var(--sr)); bottom: calc(96px + var(--sb)); }
-.hint.at-top { left: 50%; top: 22vh; transform: translateX(-50%); }
+.hint.at-top { left: 50%; top: calc(22vh + 28px); transform: translateX(-50%); }   /* under the place's name banner, not across it */
 body.desk .hint { left: 50% !important; right: auto !important; bottom: 18vh !important; top: auto; transform: translateX(-50%); }
 body[data-tut=strike] .tb-strike .art, body[data-tut=roll] .tb-roll .art, body[data-tut=weave] .tb-weave .dmid { animation: glow 1s ease-in-out infinite; }
 @keyframes glow { 50% { filter: drop-shadow(0 0 10px #ffd34d) brightness(1.2); } }
