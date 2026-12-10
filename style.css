@@ -1003,3 +1003,18 @@ body:not(.desk) .fprog { left: 40%; width: min(32vw, 280px); }
 body.weaving .tb-weave .dg, body.weaving .tb-weave .dmid, body.weaving .tb-weave .dlinks { opacity: 0; }
 /* (the mock keeps the other buttons lit while the weave is drawn on the diamond) */
 body.weaving .tb:not(.tb-weave) { opacity: 1; }
+
+/* the giant's fight: one big word at a time in the middle (the small notes wait while a shout shows); no weave hint */
+body.shouting .toasts { opacity: 0; transition: opacity 0.1s; }
+body.bossfight .hint.at-weave { display: none; }
+/* a blow the giant's phase line held: a small grey number */
+.dn.capped { color: #b8b8b8 !important; opacity: 0.8; font-size: 0.8em; }
+/* the finishing blow: the strike button glows gold */
+body.finisher .tb-strike { filter: drop-shadow(0 0 10px #ffc94a) drop-shadow(0 0 18px rgba(255, 201, 74, 0.8)); animation: finisherPulse 0.6s ease-in-out infinite alternate; }
+@keyframes finisherPulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+/* the giant's fall: only the picture (src/view/finale.js); any tap skips */
+body.finale #ui > *:not(.lvup) { opacity: 0 !important; pointer-events: none !important; transition: opacity 0.4s; }
+/* a villager's word over its head (src/view/village.js) */
+.vbubble { position: absolute; transform: translate(-50%, -100%); max-width: 46vw; padding: 7px 12px; border-radius: 12px; background: rgba(255, 249, 236, 0.94); color: #3a2a18; font-size: 14px; line-height: 1.35; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); pointer-events: none; white-space: normal; text-align: center; z-index: 5; }
+.vbubble::after { content: ''; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; border: 7px solid transparent; border-bottom: 0; border-top-color: rgba(255, 249, 236, 0.94); }
+.vbubble.hide { display: none; }
