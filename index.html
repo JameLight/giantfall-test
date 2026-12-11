@@ -9,7 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=ef78f40">
+  <link rel="stylesheet" href="style.css?v=998ec3d">
 </head>
 <body>
   <div id="app">
@@ -18,6 +18,16 @@
     <div id="turn"><b>Turn your phone sideways</b><span>หมุนโทรศัพท์เป็นแนวนอน</span></div>
     <div id="loader"><h1>Toppleheart</h1><div class="lbar"><div id="lfill"></div></div><div id="ltext">Loading…</div></div>
   </div>
-  <script src="game.js?v=ef78f40"></script>
+  <script>
+    // the loading line in the player's language before game.js arrives (same rule as src/i18n.js; its words are 'loading' there)
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang'), p = null;
+      try { p = localStorage.getItem('toppleheart.lang'); } catch (e) { /* storage blocked */ }
+      var l = q === 'th' || q === 'en' ? q : p === 'th' || p === 'en' ? p : (navigator.language || 'en').toLowerCase().indexOf('th') === 0 ? 'th' : 'en';
+      document.documentElement.lang = l;
+      document.getElementById('ltext').textContent = l === 'th' ? 'กำลังเปิดหุบเขา…' : 'Loading the vale…';
+    })();
+  </script>
+  <script src="game.js?v=998ec3d"></script>
 </body>
 </html>
