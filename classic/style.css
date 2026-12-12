@@ -2003,6 +2003,8 @@ html.g17-portrait-ring #ui .hbar .pic::after { inset: -4%; box-shadow: none; bor
 @media (prefers-reduced-motion: reduce) { #ui .hbar .cgrow.cgfull .bar.cgbar, #ui .hbar .cgrow.cgspark .bar.cgbar .fill { animation: none; } }
 #ui .hbar.cgon .powers { top: calc(100% + 3.4vh); } #ui .hbar.cgon .party { top: calc(100% + 3.4vh + 2.4em); }
 body.intown #ui .hbar.cgon .powers { top: calc(100% + 0.6vh); } body.intown #ui .hbar.cgon .party { top: calc(100% + 0.6vh + 2.4em); }
+/* in the town the column of town buttons (Fields, Kitchen... or the phone's Town button) stands at the left edge: the friends' cards go just right of it, not under it */
+body.intown #ui .hbar .party { left: 11vw; }
 .num.gauge { color: #fff3c4; font-size: 1.2em; text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 0.5em #ffb347; }
 /* the giant's frame: his name, the red HP bar marked HP, the scales beside the gold Balance bar (no word on it) */
 #ui .gbar { position: absolute; left: 32.34vw; top: 2.214vh; width: 35.247vw; height: 13.802vh; transform: none; text-align: center; }
@@ -2121,6 +2123,14 @@ html:not([lang="th"]) #wbar .wenter { font-family: var(--font); }
 /* out of the town in the world: the folded menu sits left of pause (a phone) or under the minimap (a computer) */
 .touch-ui:not(.intown) #wbar .wbtns { top: 1.563vh; right: calc(21.003vw + 8px + var(--pr)); left: auto; bottom: auto; }
 body:not(.touch-ui):not(.intown) #wbar .wbtns { top: calc(28vh + 1.5em); right: calc(1.2vw + var(--pr)); left: auto; bottom: auto; flex-direction: column; align-items: flex-end; }
+/* five round buttons (Hero, Gear, Chests, Map, Kingdom) must fit between the mini map and the bottom edge on a short screen (CrazyGames' 910x468
+   frame cut the last one off): they shrink with the height, never under the 44 px a finger needs, and the Use button stands
+   left of the column instead of on top of it */
+body:not(.touch-ui):not(.intown) #wbar .wbtns { top: auto; bottom: calc(26px + var(--sb, 0px)); gap: min(10px, 1.4vh); }   /* stacked up from just above the XP line, so the top button stays clear of the mini map */
+body:not(.touch-ui):not(.intown) #wbar .wbtns .hubb, body:not(.touch-ui):not(.intown) #wbar .wbtns.mini .hubb { width: max(44px, min(56px, 9.4vh)); min-width: max(44px, min(56px, 9.4vh)); height: max(44px, min(56px, 9.4vh)); min-height: max(44px, min(56px, 9.4vh)); }
+body:not(.touch-ui):not(.intown) #wbar .usebtn { right: calc(1.2vw + var(--pr, 0px) + min(56px, 9.4vh) + 14px); }
+/* shorter than 440 px there is no room for one column under the mini map: two columns, filled from the right */
+@media (max-height: 440px) { body:not(.touch-ui):not(.intown) #wbar .wbtns { display: grid; grid-template-columns: repeat(2, auto); gap: 14px 8px; direction: rtl; } body:not(.touch-ui):not(.intown) #wbar .wbtns > * { direction: ltr; } body:not(.touch-ui):not(.intown) #wbar .usebtn { right: calc(1.2vw + var(--pr, 0px) + 2 * 44px + 8px + 14px); } }
 /* g17 popups (design/g17/UI-STANDARD.md): chest, class pick, refine, start, pause and end with every piece where its gflow
    original (design/g15/originals) puts it, as a fraction of the screen (design/g17/boxes/<screen>.json, checked by
    tools/layout-match-check.mjs): the window covers the screen and each piece is placed in vw and --h1 (1% of the
@@ -2383,7 +2393,7 @@ body:has(.modal:not(.hide) .g17r) :is(.hbar, .gbar, .prog, .pausebtn, .sys, .xpl
 .card .g17.st17 .stexp { position: absolute; left: calc(9.6vw - 1px); top: calc(12.9 * var(--h1)); width: 18.5vw; height: max(4px, calc(1 * var(--h1))); border-radius: 99px; background: #2a3466; overflow: hidden; display: block; }
 .card .g17.st17 .stexp i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #e0a531, #ffdc7c); }
 .card .g17.st17 .stmark { position: absolute; left: calc(26.8vw - 1px); top: calc(2 * var(--h1)); width: 1.5vw; height: calc(3 * var(--h1)); object-fit: contain; }
-.card .g17.st17 #go { position: absolute; left: 2.9vw; top: calc(31.7 * var(--h1)); width: 29.3vw; height: max(44px, calc(10.9 * var(--h1))); min-width: 0; border-radius: 999px; font-size: max(16px, calc(5.2 * var(--h1))); white-space: nowrap; }
+.card .g17.st17 #go { position: absolute; left: 2.9vw; top: calc(31.7 * var(--h1)); width: 29.3vw; height: max(44px, calc(10.9 * var(--h1))); min-width: 0; border-radius: 999px; font-size: max(16px, calc(5.2 * var(--h1))); white-space: normal; line-height: 1.05; text-wrap: balance; padding: 0 0.7em; }   /* a long "Climb on: floor 3 · fight 1/2" goes onto two lines on a small phone instead of running past both ends */
 .card .g17.st17 .strule { position: absolute; left: 2.9vw; top: calc(44.4 * var(--h1)); width: 29.3vw; height: calc(2 * var(--h1)); display: block; background: linear-gradient(#3a4374 0 0) 0 50% / 100% 1px no-repeat; }
 .card .g17.st17 .stpanel > .ghost { position: absolute; left: 3.7vw; width: 27.8vw; height: 44px; min-height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
 .card .g17.st17 #snew { top: calc(53.1 * var(--h1) - 22px); } .card .g17.st17 #coop { top: calc(64.75 * var(--h1) - 22px); } .card .g17.st17 #ssave { top: calc(76.55 * var(--h1) - 22px); }
