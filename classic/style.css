@@ -101,7 +101,7 @@ kbd { display: inline-block; min-width: 1.8em; padding: 0.05em 0.35em; margin-ri
 .go { display: block; width: 100%; min-height: 44px; padding: 0.6em; margin-top: 0.4em; font-size: 1.2em; font-weight: 900; background: var(--gold); color: var(--ink); border: 0.16em solid var(--ink); border-radius: 0.8em; }
 .ghost { min-height: 44px; padding: 0.45em 0.9em; margin-top: 0.5em; font-weight: 700; background: transparent; color: var(--ink); border: 0.14em solid var(--ink); border-radius: 0.7em; }
 .row { display: flex; gap: 0.5em; justify-content: center; flex-wrap: wrap; }
-.small { font-size: max(12px, 0.8em); color: #5b4a40; margin: 0.6em 0 0; word-break: break-all; }
+.small { font-size: max(12px, 0.8em); color: #5b4a40; margin: 0.6em 0 0; overflow-wrap: break-word; }   /* breaks between words; only a word longer than the line (a save code, a link) is cut */
 .stats { display: flex; justify-content: center; gap: 1.1em; flex-wrap: wrap; margin: 0.2em 0 0.8em; }
 .stats div { min-width: 4.5em; } .stats b { display: block; font-size: 1.5em; } .stats span { font-size: max(12px, 0.8em); color: #5b4a40; }
 .assist { display: block; text-align: left; margin: 0.3em 0 0.6em; padding: 0.6em 0.8em; border: 0.14em dashed #7a4fa0; border-radius: 0.7em; font-weight: 700; }
@@ -2990,13 +2990,13 @@ html[lang="th"] .card .g18a input { font-family: var(--font-th); }
 /* the save backup code (originals/save-code): the window 20.2-79.8% across, 13.3-82% down, the line at 51.2%; left the
    one line, the three chips, Your code in one line with its copy picture, Copy code (gold); right Load from a code, the
    paste box, Check code, what it holds, Load this save beside Back at the foot */
-.card .g18a.savec .a18panel { left: 20.2vw; top: calc(13.3 * var(--h1)); width: 59.6vw; height: calc(68.7 * var(--h1)); }
+.card .g18a.savec .a18panel { left: 20.2vw; top: calc(7 * var(--h1)); width: 59.6vw; height: calc(84 * var(--h1)); }   /* taller than the original: a climb in progress adds a fourth chip, which wraps to a second row */
 .card .g18a.savec .a18panel::after { content: ''; position: absolute; left: 31vw; top: calc(10.2 * var(--h1)); bottom: 0; width: 1px; background: var(--line); }
 .card .g18a.savec .scl, .card .g18a.savec .scr { position: absolute; display: flex; flex-direction: column; align-items: flex-start; }
 .card .g18a.savec .scl { left: 2.4vw; top: calc(13.7 * var(--h1)); width: 25.8vw; }
 .card .g18a.savec .scr { left: 33.3vw; top: calc(17.7 * var(--h1)); width: 25.2vw; bottom: calc(3.7 * var(--h1)); }
 .card .g18a.savec .scintro { flex: none; width: 24vw; min-height: max(32px, calc(8.5 * var(--h1))); display: flex; align-items: center; color: var(--txt); font-size: max(12px, 1.65vw); line-height: max(16px, calc(4.25 * var(--h1))); }
-.card .g18a.savec .scchips { flex: none; width: 27.2vw; margin-left: -0.4vw; display: flex; gap: 0.8vw; margin-top: calc(3 * var(--h1)); }
+.card .g18a.savec .scchips { flex: none; width: 26.2vw; margin-left: -0.4vw; display: flex; flex-wrap: wrap; gap: 4px 0.8vw; margin-top: calc(3 * var(--h1)); }
 .card .g18a .a18chip { flex: none; display: flex; align-items: center; height: max(20px, calc(6 * var(--h1))); box-sizing: border-box; padding: 0 0.9vw; border: 1.5px solid #6b6f8e; border-radius: 99px; font-style: normal; color: var(--txt); font-size: max(12px, 1.6vw); white-space: nowrap; }
 .card .g18a .a18chip.on { border-color: var(--gold); }
 .card .g18a.savec .sclab { flex: none; align-self: stretch; height: calc(4.4 * var(--h1)); min-height: 15px; color: var(--gold); font-size: max(14px, 2.2vw); line-height: 1; font-weight: 600; white-space: nowrap; }
