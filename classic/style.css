@@ -783,7 +783,7 @@ body.modal-on .coach { visibility: hidden; }
 .tbub b { color: #7a4bc4; }
 .townbar { position: absolute; left: 50%; bottom: max(0.6em, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 0.8em; padding: 0.35em 0.6em; background: var(--cream); border: 0.16em solid var(--ink); border-radius: 0.9em; box-shadow: 0 0.3em 0 rgba(58,43,37,.3); }
 .townbar .ghost { margin: 0; min-height: 44px; padding: 0 1em; }
-.townbar .tbt { display: flex; flex-direction: column; line-height: 1.25; } .townbar .tmats { white-space: nowrap; }
+.townbar .tbt { display: flex; flex-direction: column; line-height: 1.25; } .townbar .tbt .small { white-space: nowrap; } .townbar .tmats { white-space: nowrap; padding-left: 0.6em; border-left: 1px solid rgba(58,43,37,.25); }   /* each line whole, the stock set apart (the note ran into it) */
 .tsheet { position: absolute; right: 0.8em; top: 0.8em; bottom: 4.6em; width: min(22em, 46vw); overflow-y: auto; padding: 0.8em 1em; background: var(--cream); border: 0.16em solid var(--ink); border-radius: 0.9em; color: var(--ink); }
 .tsheet.wide { width: min(34em, 60vw); }
 .tsheet h3 { margin: 0 1.6em 0.4em 0; } .tsheet h3 small { font-size: 0.7em; opacity: .7; }
@@ -2188,7 +2188,7 @@ body:has(.modal:not(.hide) .g17) :is(.hbar, .gbar, .prog, .pausebtn, .sys, .xpli
 .card .g17.pausew .pleft .main { height: calc(11.3 * var(--h1)); font-size: max(15px, calc(5 * var(--h1))); }
 .card .g17.pausew .pleft .ghost { height: calc(9.7 * var(--h1)); border-color: #b08a48; }
 .card .g17.pausew .pright { position: absolute; left: 29.7vw; right: 0; top: calc(10.5 * var(--h1)); bottom: 0; box-sizing: border-box; display: block; padding: calc(1.2 * var(--h1)) 2.6vw 0 1.5vw; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
-.card .g17.pausew .pright.more-down { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), rgba(0,0,0,.2)); mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), rgba(0,0,0,.2)); }
+.card .g17.pausew .pright.more-down { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.6em), rgba(0,0,0,.08)); mask-image: linear-gradient(to bottom, #000 calc(100% - 2.6em), rgba(0,0,0,.08)); }   /* a 16 px fade was not seen: the cut rows read as broken */
 .card .g17.pausew .prow { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 0; margin: 0; padding: 0; font-size: max(12px, calc(3.9 * var(--h1))); color: var(--txt); }
 .card .g17.pausew .plab { white-space: nowrap; }
 .card .g17.pausew .psnd { height: calc(6 * var(--h1)); }
@@ -2212,7 +2212,7 @@ body:has(.modal:not(.hide) .g17) :is(.hbar, .gbar, .prog, .pausebtn, .sys, .xpli
 .card .g17.pausew .chip.on { color: var(--txt); } .card .g17.pausew .chip.on i { border-color: #d9b25a; background: linear-gradient(#3a2e10, #1e1808); }
 .card .g17.pausew .plang { height: calc(6.7 * var(--h1)); margin-top: calc(1.9 * var(--h1)); }
 .card .g17.pausew .plng { gap: 0.8vw; margin: calc((6.7 * var(--h1) - 44px) / 2) 0; margin-left: auto; font-size: max(12px, calc(3.6 * var(--h1))); }
-.card .g17.pausew .plng b { font-weight: 600; color: var(--dim); } .card .g17.pausew .plng:not(.en) .lth, .card .g17.pausew .plng.en .len { color: var(--txt); }
+.card .g17.pausew .plng b { font-weight: 600; color: var(--dim); } .card .g17.pausew .plng:not(.en) .lth, .card .g17.pausew .plng.en .len { color: var(--gold); font-weight: 800; }   /* the language in use in gold, the other dim: a knob alone did not say which */
 .card .g17.pausew .psave { height: calc(9.2 * var(--h1)); margin-top: calc(1.5 * var(--h1)); border-top: 1px solid var(--line); color: var(--dim); }
 .card .g17.pausew .pcopy { position: relative; flex: none; width: 44px; height: 44px; min-height: 44px; margin: 0 -6px 0 0; padding: 0; border: 0; border-radius: 0; background: none; display: grid; place-items: center; }
 .card .g17.pausew .pcopyi { display: grid; place-items: center; width: max(22px, 3.0vw); height: max(22px, 3.0vw); box-sizing: border-box; border: 1.5px solid #b08a48; border-radius: 50%; font-style: normal; font-size: max(12px, calc(3.4 * var(--h1))); color: var(--gold); }
@@ -2277,16 +2277,17 @@ body:has(.modal:not(.hide) .g17) :is(.hbar, .gbar, .prog, .pausebtn, .sys, .xpli
 .card .g17.cpick2 .cpx { position: absolute; right: 4px; top: 4px; min-width: 44px; min-height: 44px; margin: 0; padding: 0 12px; border: 0; background: none; color: var(--dim); font-size: max(12px, calc(3.2 * var(--h1))); }
 .card .g17.cpick2 .ccards { position: absolute; left: 3.5vw; top: calc(21.9 * var(--h1)); display: flex; gap: 1.6vw; margin: 0; }
 .card .g17.cpick2 .ccls { position: relative; flex: none; width: 14.9vw; height: calc(46.1 * var(--h1)); min-height: 0; margin: 0; padding: 0; box-sizing: border-box; overflow: visible; display: block; border: 2px solid #3d4c8a; border-radius: 12px; background: linear-gradient(#18224c, #121a3c); box-shadow: none; color: var(--txt); aspect-ratio: auto; }
-.card .g17.cpick2 .ccls.sel { border: 2.5px solid #e0b85a; background: linear-gradient(#4a3c18, #2c2410); box-shadow: 0 0 0 1px #6b5220, 0 0 14px #f0c05a55; }
-.card .g17.cpick2 .ccls.gold { border: 2px solid #ffe9a0; background: radial-gradient(ellipse at 50% 30%, #fff3b8, #f2cd55 45%, #d9a530); box-shadow: 0 0 18px #ffd76acc, 0 0 0 1px #b98a2e; color: #fff; }
+.card .g17.cpick2 .ccls.sel { border: 3px solid #ffe08a; background: linear-gradient(#5a4818, #2c2410); box-shadow: 0 0 0 2px #8a6420, 0 0 20px #ffd060cc; transform: translateY(-4px); }
+.card .g17.cpick2 .ccls.gold { border: 2px solid #c9a24a; background: radial-gradient(ellipse at 50% 28%, #3a3060, #1c1a44 60%, #141434); box-shadow: inset 0 0 14px rgba(240, 200, 90, .28); color: #fff; }   /* the special class: navy like the rest with a gold rim; only a chosen card is filled (a gold fill read as already chosen) */
+.card .g17.cpick2 .ccls.gold.sel { border: 3px solid #ffe08a; background: linear-gradient(#5a4818, #2c2410); box-shadow: 0 0 0 2px #b98a2e, 0 0 22px #ffd76aee; transform: translateY(-4px); }
 .card .g17.cpick2 .ccls .cemb { position: absolute; left: 50%; top: calc(4.5 * var(--h1)); width: calc(15.4 * var(--h1)); height: calc(15.4 * var(--h1)); transform: translateX(-50%); display: grid; place-items: center; }
 .card .g17.cpick2 .ccls .cemb img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 6px #000a); }
 .card .g17.cpick2 .ccls .cq { font-size: calc(14 * var(--h1)); font-weight: 800; line-height: 1; color: #fffbe8; text-shadow: 0 0 12px #fff8c8, 0 0 28px #ffe27a; }
 .card .g17.cpick2 .ccls b, .card .g17.cpick2 .ccls small { position: absolute; left: 4px; right: 4px; display: block; text-align: center; white-space: nowrap; overflow: hidden; }
 .card .g17.cpick2 .ccls b { top: calc(25 * var(--h1)); height: calc(4.2 * var(--h1)); padding: 0; background: none; line-height: calc(4.2 * var(--h1)); font-size: max(14px, calc(4.6 * var(--h1))); text-shadow: none; }
 .card .g17.cpick2 .ccls small { top: calc(30.8 * var(--h1)); height: calc(4 * var(--h1)); line-height: calc(4 * var(--h1)); font-size: max(12px, calc(3.5 * var(--h1))); color: var(--dim); -webkit-line-clamp: none; }
-.card .g17.cpick2 .ccls.gold small { top: calc(30.2 * var(--h1)); height: auto; white-space: normal; line-height: 1.3; font-size: max(12px, calc(3.4 * var(--h1))); color: #3a2600; text-shadow: none; }
-.card .g17.cpick2 .ccls.gold b { color: #2e1e00; text-shadow: 0 1px 0 #fff3c0; }
+.card .g17.cpick2 .ccls.gold small { top: calc(30.2 * var(--h1)); height: auto; white-space: normal; line-height: 1.3; font-size: max(12px, calc(3.4 * var(--h1))); color: #f2d58a; text-shadow: none; }
+.card .g17.cpick2 .ccls.gold b { color: #ffe08a; text-shadow: 0 1px 2px #000; }
 .card .g17.cpick2 .ccls.lock { opacity: 1; } .card .g17.cpick2 .ccls.lock .cemb { filter: none; }
 .card .g17.cpick2 .ccls .cpsk { position: absolute; left: 0.9vw; right: 0.9vw; top: calc(36.2 * var(--h1)); height: calc(7.1 * var(--h1)); margin: 0; padding: 0; display: flex; justify-content: space-between; align-items: stretch; border: 0; width: auto; }
 .card .g17.cpick2 .ccls .cpsk::before { content: ''; position: absolute; left: 0; right: 0; top: calc(-1.6 * var(--h1)); height: 1px; background: #3d4c8a; }
@@ -2638,7 +2639,7 @@ body:has(.modal:not(.hide) .g17r) :is(.hbar, .gbar, .prog, .pausebtn, .sys, .xpl
 .cwb.mA.g7 .g7sig .sgrid .btile em { left: auto; right: 4px; bottom: 2px; font-size: 12px; color: var(--gold); }
 .cwb.mA.g7 .g7sig .sgr { position: absolute; left: calc(779 * var(--U)); top: calc(108 * var(--V)); width: calc(404 * var(--U)); height: calc(630 * var(--V)); margin: 0; padding: 0; display: block; overflow: visible; }
 .cwb.mA.g7 .g7sig .sgr.hint { display: flex; align-items: center; justify-content: center; }
-.cwb.mA.g7 .g7sig .sginfo { position: absolute; left: 0; right: 0; top: 0; bottom: max(100px, calc(200 * var(--V))); display: flex; flex-direction: column; gap: calc(10 * var(--V)); overflow: hidden auto; }
+.cwb.mA.g7 .g7sig .sginfo { position: absolute; left: 0; right: 0; top: 0; bottom: max(114px, calc(200 * var(--V))); display: flex; flex-direction: column; gap: calc(10 * var(--V)); overflow: hidden auto; }
 .cwb.mA.g7 .g7sig .sgtop { gap: calc(24 * var(--U)); flex: none; }
 .cwb.mA.g7 .g7sig .sgtop .ring { width: calc(86 * var(--S)); height: calc(86 * var(--S)); border: 2px solid #2c3566; background: #141a3a; }
 .cwb.mA.g7 .g7sig .sgtop .ring .ic { width: 76%; height: 76%; }
@@ -3166,16 +3167,16 @@ body:has(#ui > .modal .rs18) #ui > :not(.modal) { visibility: hidden !important;
 .card .g18.rs18 .tr .t-head .fit17 { display: block; max-width: 100%; overflow-x: clip; overflow-y: visible; white-space: nowrap; }
 .card .g18.rs18 .tr .cards { position: absolute; left: 0; right: 0; top: calc(14.97 * var(--h1) - 2px); height: calc(36.6 * var(--h1)); margin: 0; display: flex; justify-content: center; gap: 2.6vw; }
 .card .g18.rs18 .tr .pcard { position: relative; flex: none; width: 14.97vw; height: 100%; min-height: 0; margin: 0; padding: 0; box-sizing: border-box; display: block; border: 2px solid #4f6fc4; border-radius: 12px; background: linear-gradient(#1e2c66, #121b46); box-shadow: 0 0 0 1px #000 inset; color: #fff; text-align: center; overflow: hidden; }
-.card .g18.rs18 .tr .pcard.sel { border: 3px solid #f2cf5e; background: linear-gradient(#3a3218, #1d1a14); box-shadow: 0 0 0 1px #6b4a10, 0 0 16px #f0c05acc, inset 0 0 12px #f0c05a55; }
+.card .g18.rs18 .tr .pcard.sel { border: 3px solid #f2cf5e; background: linear-gradient(#3a3218, #1d1a14); box-shadow: 0 0 0 1px #6b4a10, 0 0 7px #f0c05acc, inset 0 0 12px #f0c05a55; }
 .card .g18.rs18 .tr .pcard .rspic { position: absolute; left: calc(50% - 5.45vw); top: calc(4.43 * var(--h1)); width: 10.9vw; height: calc(18.23 * var(--h1)); display: flex; align-items: center; justify-content: center; }
 .card .g18.rs18 .tr .pcard .rspic .cpic { width: 100%; height: 100%; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; background: none; border: 0; box-shadow: none; }
 .card .g18.rs18 .tr .pcard .rspic .ic { width: 100%; height: 100%; margin: 0; object-fit: contain; }
 .card .g18.rs18 .tr .pcard .rspic .picons svg { width: calc(9 * var(--h1)); height: calc(9 * var(--h1)); }
 .card .g18.rs18 .tr .pcard > b { position: absolute; left: 4px; right: 4px; top: calc(25.65 * var(--h1)); height: calc(5.2 * var(--h1)); display: grid; place-items: center; font-size: max(14px, calc(4.3 * var(--h1))); line-height: 1.1; font-weight: 800; white-space: nowrap; overflow-x: clip; overflow-y: visible; }
-.card .g18.rs18 .tr .door .rspic { height: calc(13 * var(--h1)); top: calc(3 * var(--h1)); }
-.card .g18.rs18 .tr .door > b { top: calc(17.5 * var(--h1)); }
+.card .g18.rs18 .tr .door .rspic { height: calc(11.2 * var(--h1)); top: calc(2.4 * var(--h1)); }
+.card .g18.rs18 .tr .door > b { top: calc(14.3 * var(--h1)); }   /* all a little higher: the reward below gets two lines (EXP and its share of a level were cut in half) */
 .card .g18.rs18 .tr .door > span, .card .g18.rs18 .tr .door > em { position: absolute; left: 4px; right: 4px; font-style: normal; font-size: max(12px, calc(3.4 * var(--h1))); line-height: 1.2; color: #d8dcef; }
-.card .g18.rs18 .tr .door > span { top: calc(23.6 * var(--h1)); } .card .g18.rs18 .tr .door > em { top: calc(29.4 * var(--h1)); color: #f3d98e; }
+.card .g18.rs18 .tr .door > span { top: calc(19.7 * var(--h1)); } .card .g18.rs18 .tr .door > em { top: calc(23.8 * var(--h1)); color: #f3d98e; } .card .g18.rs18 .tr .door > em { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 2px; } .card .g18.rs18 .tr .door > em small { flex-basis: 100%; display: block; font-size: 12px; color: #d8c79a; white-space: nowrap; }
 .card .g18.rs18 .tr .door.skull { border-color: #c45a4a; }
 .card .g18.rs18 .tr .cdetail { position: absolute; left: 3%; right: 3%; top: calc(52.2 * var(--h1) - 2px); height: calc(15.2 * var(--h1)); min-height: 30px; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; gap: 1vw; background: none; border: 0; border-radius: 0; box-shadow: none; text-align: center; font-size: max(11px, calc(3.1 * var(--h1))); line-height: 1.2; color: #d8dcef; overflow: hidden; }
 .card .g18.rs18 .tr .cdetail > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; padding-top: 0.14em; text-wrap: balance; } .card .g18.rs18 .tr .cdetail b { display: inline; color: #f3d98e; }   /* the level line runs inline up to its <br> (a block b and the <br> after it made an empty second line: only "New …" showed) */
@@ -3187,8 +3188,8 @@ body:has(#ui > .modal .rs18) #ui > :not(.modal) { visibility: hidden !important;
 .card .g18.rs18 .tr .pcard.sel.r1, .card .g18.rs18 .tr .pcard.sel.r2 { border-color: #f2cf5e; }
 .card .g18.rs18 .tr .pcard .rtag { position: absolute; left: 0; right: 0; top: 0; height: calc(4.2 * var(--h1)); min-height: 15px; display: grid; place-items: center; font-style: normal; font-size: max(11px, calc(3.1 * var(--h1))); font-weight: 800; letter-spacing: .02em; color: #1b1440; background: #b8acff; border-radius: 9px 9px 0 0; }
 .card .g18.rs18 .tr .pcard.r2 .rtag { background: #ffc46b; color: #3a1d00; }
-.card .g18.rs18 .tr .pcard .lnchip { position: absolute; left: 6px; right: 6px; top: calc(31.6 * var(--h1)); font-style: normal; font-size: max(11px, calc(3.1 * var(--h1))); line-height: 1.25; color: #9fb4ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card .g18.rs18 .tr.lines .pcard .lnchip { color: #f3d98e; }
+.card .g18.rs18 .tr .pcard .lnchip { position: absolute; left: 6px; right: 6px; top: calc(31.1 * var(--h1)); font-style: normal; font-size: max(12px, calc(3.1 * var(--h1))); line-height: 1.6; color: #9fb4ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .g18.rs18 .tr.lines .pcard .lnchip, .card .g18.rs18 .tr .pcard .lnchip.newline { color: #f3d98e; }
 .card .g18.rs18 .acts > button.steer { left: 21.3vw; width: 12.4vw; border: 2px solid #6f7fbf; background: rgba(14, 20, 50, .92); color: #dfe4ff; font-size: max(12px, calc(3.6 * var(--h1))); }
 .card .g18.rs18 .acts > button.steer + button.steer { left: 34.2vw; }
 .card .g18.rs18 .acts > button.steer:disabled { opacity: .55; }
@@ -3199,7 +3200,7 @@ body:has(#ui > .modal .rs18) #ui > :not(.modal) { visibility: hidden !important;
 .card .g18.rs18 .acts > button { position: absolute; top: min(calc(85.35 * var(--h1)), calc(100 * var(--h1) - 46px)); height: max(44px, calc(11.1 * var(--h1))); min-height: 44px; margin: 0; padding: 0 1vw; box-sizing: border-box; border-radius: 999px; display: grid; place-items: center; font-size: max(15px, calc(4.8 * var(--h1))); font-weight: 800; white-space: nowrap; }
 .card .g18.rs18 #tleave { left: 47.02vw; width: 21.66vw; border: 2px solid #c9a05a; background: rgba(14, 20, 50, .92); color: #f2e2b8; }
 .card .g18.rs18 :is(#ctake, #road) { left: 72.31vw; width: 25.44vw; }
-.card .g18.rs18 #road:disabled { opacity: 1; filter: saturate(.55) brightness(.8); }
+.card .g18.rs18 #road:disabled { opacity: 1; filter: none; border: 2px dashed #8a7a52; background: rgba(14, 20, 50, .88); color: #c9bb94; box-shadow: none; }   /* waiting for a card: an outline, not a gold button that looks ready */
 .card .g18.rs18 .acts .fit17 { display: block; max-width: 100%; overflow-x: clip; overflow-y: visible; white-space: nowrap; }
 .card .g18.rs18 .hubb .rsb.g17pic { background: none; box-shadow: 0 3px 10px #0009; } .card .g18.rs18 .hubb .rsb.g17pic::after { display: none; }
 .card .g18.rs18 .hubb .rsb.g17pic .ic { width: 100%; height: 100%; }
@@ -3368,7 +3369,7 @@ body:has(:is(#townui, #lotw).tb18on) #ui > :not(.modal) { visibility: hidden !im
 /* a line that shrinks to fit (fit17) keeps its overflow hidden, so its width can be measured, and a line tall enough for
    the Thai marks above and below it */
 :is(.card .g18, :is(#townui, #lotw) .tb18) .fit17 { overflow: hidden; line-height: 1.45; }
-.card .g18.rs18 .rsppl.more-down { -webkit-mask-image: linear-gradient(#000 calc(100% - 8px), transparent); mask-image: linear-gradient(#000 calc(100% - 8px), transparent); }
+.card .g18.rs18 .rsppl.more-down { -webkit-mask-image: linear-gradient(#000 calc(100% - 3em), transparent); mask-image: linear-gradient(#000 calc(100% - 3em), transparent); }   /* an 8 px fade was not seen: a lesson cut in half read as broken */
 /* the chest window with no chest left (design/g15/originals/chest's panel): where chests come from as three plain cards,
    and the odds of each kind on a line of its own; once the last is opened, what was got in the same cards */
 .card .chest .ccard.csrc { border-color: var(--line); background: #141a33; }
@@ -3727,7 +3728,7 @@ html[lang="th"] .questwin .qhead b, html[lang="th"] #syswin .swhead b { font-fam
 .qrank small { color: #ffeccc; text-shadow: 0 1px 2px #000; }
 .qright { display: flex; flex-direction: column; gap: 0.5em; min-width: 0; }
 .qboard { flex: 1; flex-direction: row; align-items: flex-start; flex-wrap: wrap; justify-content: center; gap: 0.5em; min-height: 8.5em; padding: 1.1em 0.9em; border: 0; border-radius: 0; background: url(ui/g21/board.webp) center / 100% 100% no-repeat; }
-.qboard .qnone { margin: auto; max-width: 18em; padding: 0.5em 0.8em; background: url(ui/g21/note-white.webp) center / 100% 100% no-repeat; color: #3a2b20; font-size: max(12px, 0.85em); text-align: center; }
+.qboard .qnone { margin: auto; max-width: 20em; padding: 1em 1.4em; background: url(ui/g21/note-white.webp) center / 100% 100% no-repeat; color: #3a2b20; font-size: max(14px, 0.95em); line-height: 1.45; font-weight: 600; text-align: center; }
 .qjob { position: relative; flex: 1 1 0; min-width: 0; max-width: 33%; flex-direction: column; justify-content: flex-start; gap: 0.15em; min-height: 7.2em; padding: 0.9em 0.4em 0.5em; border-radius: 0; box-shadow: none; background: url(ui/g21/note-white.webp) center / 100% 100% no-repeat; color: #2a1d10; text-align: center; }
 .qjob.note-green { background-image: url(ui/g21/note-green.webp); } .qjob.note-blue { background-image: url(ui/g21/note-blue.webp); }
 .qjob .rk { position: absolute; top: 0.35em; right: 0.35em; width: 1.6em; height: 1.6em; background: var(--dnavy); border: 2px solid var(--dgold); color: var(--dcream); font: 900 0.9em/1 Georgia, serif; }
@@ -3949,8 +3950,9 @@ body.intown.days #wbar .wenterd .wenter { padding: 0 1.4em 0 0.6em; }
 .tldecor { display: flex; align-items: center; gap: 0.5em; min-height: 52px; padding: 0.3em 0.6em; border: 1.5px solid #3d4a73; border-radius: 0.6em; } .tldecor span { flex: 1; display: flex; flex-direction: column; min-width: 0; } .tldecor small { font-size: 12px; opacity: .85; }
 .tldecor.own { border-color: var(--dgold); } .tldecor em { font-style: normal; color: var(--dgold); font-weight: 900; font-size: 1.3em; } .tldecor .go { min-height: 44px; margin: 0; padding: 0 0.8em; white-space: nowrap; }
 .tbwhy { margin: 0.3em 0 0; font-size: max(12px, 0.82em); color: #f0b48a; line-height: 1.35; } small.tbwhy { display: block; }
-.tlherb { position: relative; } .tlherb .tlnm { position: absolute; left: 0; right: 0; bottom: -1.35em; font-size: 11px; line-height: 1.1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: inherit; opacity: .85; }
-.tlherbs { row-gap: 1.6em; padding-bottom: 1.2em; }
+.tlherb { position: relative; } .tlherbs .tlherb:has(.tlnm) { width: 5.4em; height: 3.2em; }   /* wide enough for a name in two lines (11 px on one line cut most names) */
+.tlherb .tlnm { position: absolute; left: -0.1em; right: -0.1em; top: calc(100% + 2px); font-size: 12px; line-height: 1.15; text-align: center; white-space: normal; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: inherit; opacity: .9; }
+.tlherbs { row-gap: 2.7em; padding-bottom: 2.7em; }
 /* the Workshop's brew tab: the way to the one cauldron */
 .brlink { display: flex; align-items: center; gap: 1.2em; padding: 1em; } .brlink .pot { flex: none; position: relative; width: 6em; height: 5em; } .brlink h2 { margin: 0 0 0.3em; } .brlink .main { min-height: 48px; margin-top: 0.6em; }
 .brlink-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16em), 1fr)); gap: 0.4em; padding: 0 1em 1em; } .brlink-p { display: flex; align-items: center; gap: 0.5em; } .brlink-p .ic { width: 2.4em; height: 2.4em; } .brlink-p span { display: flex; flex-direction: column; } .brlink-p small { font-size: 12px; opacity: .8; } .brlink-p em { font-size: 12px; font-style: normal; color: var(--dgold, #e9c46a); }
@@ -4186,11 +4188,15 @@ html[lang="th"] #tsheetw .tsw .tswt { letter-spacing: 0; text-transform: none; }
 #tsheetw .tsw .tlshelf { flex-direction: column; justify-content: center; min-height: 5.2em; text-align: center; border: 0; border-radius: 0.3em; background: linear-gradient(#7a5230, #5a3a20); box-shadow: inset 0 -0.5em 0 #46301b, 0 0.25em 0.5em rgba(0,0,0,.4); color: var(--dcream); }
 #tsheetw .tsw .tlshelf.sold { background: radial-gradient(circle, #a0742e, #6a4a22); box-shadow: inset 0 -0.5em 0 #46301b, 0 0 0.9em rgba(255,214,120,.7); } #tsheetw .tsw .tlshelf.sold b { color: #ffe9a8; }
 #tsheetw .tsw .tlshelf.empty { background: linear-gradient(#5a3e24, #46301b); box-shadow: inset 0 0 0 2px rgba(242,213,138,.75); color: #f2d58a; }
+#tsheetw .tsheet.more-down { -webkit-mask-image: none; mask-image: none; }   /* the sheet's own frame must not fade: a ▾ says there is more instead */
+#tsheetw .tsheet.more-down::after { content: '▾'; position: sticky; bottom: 2px; display: block; width: 2.2em; height: 1.4em; margin: -1.4em auto 0; border-radius: 999px; background: rgba(30, 20, 10, .82); color: #f2d58a; font-size: 1.1em; line-height: 1.4em; text-align: center; pointer-events: none; }
 @media (max-height: 460px) { #tsheetw .tsheet.tsw { width: 52vw; padding: 0.2em 0.6em 0.6em; } #tsheetw .tsw .tswt { min-height: 46px; } }
 /* the settings (pause and the start page) on a short screen: each control its own 44 px band so a thumb never lands on
    its neighbour: a sound's slider rides on the row of its name and switch, every other row is a whole band */
 @media (max-height: 460px) {
-  .card .g17.pausew .pright { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; grid-auto-flow: row dense; grid-auto-rows: minmax(44px, auto); column-gap: 10px; align-content: start; }
+  .card .g17.pausew .pright { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; grid-auto-flow: row dense; grid-auto-rows: auto; column-gap: 10px; align-content: start; }
+  .card .g17.pausew .pright > *, .card .g17.pausew .pright .psnd > * { min-height: 44px; }   /* each band 44 px at least; a heading with its help grows to its lines (a 44 px row cut it) */
+  .card .g17.pausew .pright .psnd .plab { display: flex; align-items: center; }
   .card .g17.pausew .pright .psnd { display: contents; }
   .card .g17.pausew .pright .psnd .plab { grid-column: 1; } .card .g17.pausew .pright .psnd .ptgl { grid-column: 3; margin: 0; }
   .card .g17.pausew .pright .pslide { grid-column: 2; height: 44px; margin: 0; }
@@ -4272,6 +4278,7 @@ html.g17-stick-base body.intown.days #ui .tbase.on::before { opacity: .6; }
 html.g17-stick-knob body.intown.days #ui .tknob { background: url(ui/g17/stick-knob.webp) center / 100% 100% no-repeat; filter: brightness(1.1); opacity: .92; }
 /* the kitchen's herb and part tiles stay a thumb wide; their names under them in the walking sheet's colours */
 #tsheetw .tsw .tlherb { width: max(44px, 3.2em); height: max(44px, 3.2em); background: #141c38; border-color: #35426e; }
+#tsheetw .tsw .tlherbs .tlherb:has(.tlnm) { width: max(64px, 5.4em); }   /* a named tile: wide enough for its name in two lines */
 #tsheetw .tsw .tlherb.sel { border-color: var(--dgold); background: #1e2a4e; } #tsheetw .tsw .tlherb em { color: var(--dcream); text-shadow: 0 0 0.2em #000, 0 0 0.2em #000; }
 /* the Map's list on a short screen: two columns, so its last row (Settings) stays above the screen's foot */
 @media (max-height: 460px) { #mapmenu.mapm { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; min-width: 0; width: max(300px, 36vw); max-height: calc(100vh - 3.8515vw - 6.901vh - 6vh - 8px); overflow-y: auto; } #mapmenu.mapm > b { grid-column: 1 / -1; } }
