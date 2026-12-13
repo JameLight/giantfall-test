@@ -2117,7 +2117,7 @@ body.intown #wbar .wbtns .hubb .ic { position: absolute; left: 22%; top: 18%; wi
 body.intown #wbar .wbtns .hubb .ic.g17m { inset: 0; left: 0; top: 0; width: 100%; height: 100%; border-radius: 50%; }
 html.g17-menu-kingdom body.intown #wbar .hubb:has(.g17m) { background: none; box-shadow: none; }
 body.intown #wbar .wbtns .hubb .hl, body.intown.touch-ui #wbar .wbtns .hubb .hl { display: block; position: absolute; left: 50%; top: calc(76% * 1); transform: translateX(-50%); height: calc(4.167 * var(--v)); min-height: 16px; padding: 0 calc(0.55 * var(--vw)); display: flex; align-items: center; border-radius: calc(0.9 * var(--v)); background: #10152bd9; color: var(--g17cream); font-size: max(12px, calc(3.3 * var(--v))); font-weight: 600; line-height: 1; white-space: nowrap; }
-body.intown #wbar .wbtns .hubb .badge { position: absolute; top: calc(0.4 * var(--v)); right: -calc(0.2 * var(--vw)); left: auto; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; display: grid; place-items: center; background: #d8383a; color: #fff; font: 800 12px/1 var(--font); font-style: normal; box-shadow: 0 0 0 1.5px #fff8; }
+body.intown #wbar .wbtns .hubb .badge { position: absolute; top: calc(0.4 * var(--v)); right: calc(-0.2 * var(--vw)); left: auto; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; display: grid; place-items: center; background: #d8383a; color: #fff; font: 800 12px/1 var(--font); font-style: normal; box-shadow: 0 0 0 1.5px #fff8; }
 body.intown #wbar #wking { left: calc(calc(61.77 * var(--vw)) - var(--dm) / 2 - var(--pr)); }
 body.intown #wbar #wchest { left: calc(calc(70.06 * var(--vw)) - var(--dm) / 2 - var(--pr)); }
 body.intown #wbar #wgear { left: calc(calc(78.56 * var(--vw)) - var(--dm) / 2 - var(--pr)); }
@@ -2129,7 +2129,7 @@ html.g17-gate-plate #wbar .tgate { border-radius: 0; background: url(ui/g17/gate
 /* the gate off screen: the plate pinned at the top edge with a small gold arrow pointing the way (rotated by src/main.js) */
 #wbar .tgate .tga { display: none; width: max(12px, calc(3 * var(--v))); height: max(12px, calc(3 * var(--v))); margin-right: calc(0.6 * var(--vw)); flex: none; background: linear-gradient(#ffe9a0, #d9a43a); clip-path: polygon(50% 0, 100% 62%, 68% 62%, 68% 100%, 32% 100%, 32% 62%, 0 62%); filter: drop-shadow(0 1px 1px #000); }
 #wbar .tgate.away .tga { display: block; }
-#wbar .wenter { position: absolute; left: calc(calc(79.288 * var(--vw)) - var(--pr)); top: min(calc(85.156 * var(--v)), calc(calc(100 * var(--v)) - max(46px, calc(11.458 * var(--v))) - 4px)); width: calc(18.532 * var(--vw)); min-width: 120px; height: max(46px, calc(11.458 * var(--v))); padding: 0; border: 0; border-radius: 999px; background: linear-gradient(#f8dc85, #e5ae3c); box-shadow: inset 0 -calc(0.5 * var(--v)) 0 #c98f2466, 0 3px 8px #0007; color: #2a1d08; font: 700 max(15px, calc(4.6 * var(--v))) var(--font-th); pointer-events: auto; cursor: pointer; }
+#wbar .wenter { position: absolute; left: calc(calc(79.288 * var(--vw)) - var(--pr)); top: min(calc(85.156 * var(--v)), calc(calc(100 * var(--v)) - max(46px, calc(11.458 * var(--v))) - 4px)); width: calc(18.532 * var(--vw)); min-width: 120px; height: max(46px, calc(11.458 * var(--v))); padding: 0; border: 0; border-radius: 999px; background: linear-gradient(#f8dc85, #e5ae3c); box-shadow: inset 0 calc(-0.5 * var(--v)) 0 #c98f2466, 0 3px 8px #0007; color: #2a1d08; font: 700 max(15px, calc(4.6 * var(--v))) var(--font-th); pointer-events: auto; cursor: pointer; }
 html:not([lang="th"]) #wbar .wenter { font-family: var(--font); }
 /* out of the town in the world: the folded menu sits left of pause (a phone) or under the minimap (a computer) */
 .touch-ui:not(.intown) #wbar .wbtns { top: calc(1.563 * var(--v)); right: calc(calc(21.003 * var(--vw)) + 8px + var(--pr)); left: auto; bottom: auto; }
@@ -2449,6 +2449,14 @@ body:has(.modal:not(.hide) .g17r) :is(.hbar, .gbar, .prog, .pausebtn, .sys, .xpl
 .card .g17.st17 .gearv img { width: 70%; height: 70%; object-fit: contain; }
 .card .g17.st17 .sttest { position: absolute; left: calc(2.9 * var(--vw)); right: calc(calc(4 * var(--vw)) + 30px); top: calc(84.5 * var(--h1)); display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .card .g17.st17 .sttest .ghost { min-height: 44px; padding: 0 10px; border-radius: 999px; font-size: 12px; } .card .g17.st17 .sttest .small { margin: 0; font-size: 12px; }
+/* on a short screen the panel has no room under its buttons for the test link's row (it would cross the gold frame):
+   the row stands at the foot of the picture instead, its words on a dark pill so they read over the art */
+@media (max-height: 380px) {
+  .card .g17.st17 .sttest { left: calc(0px - calc(60.5 * var(--vw))); right: auto; top: auto; bottom: calc(1.5 * var(--h1) + 6px); max-width: calc(56 * var(--vw)); }
+  .card .g17.st17 .sttest .ghost { background: rgba(12, 16, 34, 0.82); }
+  .card .g17.st17 .sttest .small { padding: 2px 8px; border-radius: 8px; background: rgba(12, 16, 34, 0.82); }
+  .card .g17.st17 .sttest .small:empty { display: none; }
+}
 /* the gear's window: the pause panel's right column alone, Back in gold under it */
 .card .g17.stsets .ppanel { left: calc(25 * var(--vw)); width: calc(50 * var(--vw)); top: calc(6 * var(--h1)); height: calc(88 * var(--h1)); }
 .card .g17.stsets .pright { left: 0; right: 0; bottom: calc(14 * var(--h1) + 4px); padding-left: calc(3 * var(--vw)); padding-right: calc(3 * var(--vw)); }
@@ -3066,7 +3074,7 @@ html[lang="th"] .card .g18a input { font-family: var(--font-th); }
 .card .g18a.savec .scl { left: calc(2.4 * var(--vw)); top: calc(13.7 * var(--h1)); width: calc(25.8 * var(--vw)); }
 .card .g18a.savec .scr { left: calc(33.3 * var(--vw)); top: calc(17.7 * var(--h1)); width: calc(25.2 * var(--vw)); bottom: calc(3.7 * var(--h1)); }
 .card .g18a.savec .scintro { flex: none; width: calc(24 * var(--vw)); min-height: max(32px, calc(8.5 * var(--h1))); display: flex; align-items: center; color: var(--txt); font-size: max(12px, calc(1.65 * var(--vw))); line-height: max(1.45em, calc(4.25 * var(--h1))); }   /* two Thai lines: their marks keep apart (1.45 em) */
-.card .g18a.savec .scchips { flex: none; width: calc(26.2 * var(--vw)); margin-left: -calc(0.4 * var(--vw)); display: flex; flex-wrap: wrap; gap: 4px calc(0.8 * var(--vw)); margin-top: calc(3 * var(--h1)); }
+.card .g18a.savec .scchips { flex: none; width: calc(26.2 * var(--vw)); margin-left: calc(-0.4 * var(--vw)); display: flex; flex-wrap: wrap; gap: 4px calc(0.8 * var(--vw)); margin-top: calc(3 * var(--h1)); }
 .card .g18a .a18chip { flex: none; display: flex; align-items: center; height: max(20px, calc(6 * var(--h1))); box-sizing: border-box; padding: 0 calc(0.9 * var(--vw)); border: 1.5px solid #6b6f8e; border-radius: 99px; font-style: normal; color: var(--txt); font-size: max(12px, calc(1.6 * var(--vw))); white-space: nowrap; }
 .card .g18a .a18chip.on { border-color: var(--gold); }
 .card .g18a.savec .sclab { flex: none; align-self: stretch; height: calc(4.4 * var(--h1)); min-height: 15px; color: var(--gold); font-size: max(14px, calc(2.2 * var(--vw))); line-height: 1; font-weight: 600; white-space: nowrap; }
@@ -3694,7 +3702,7 @@ body.intown #wbar #wmapb { background: radial-gradient(circle, var(--dnavy2) 60%
 body.intown #wbar #wtown.wtownb { --dm: calc(calc(3.525 * var(--vw)) + calc(6.315 * var(--v))); position: absolute; left: calc(calc(1.381 * var(--vw)) + var(--pl, 0px)); top: calc(calc(1.563 * var(--v)) + calc(3.8515 * var(--vw)) + calc(6.901 * var(--v)) + calc(2.6 * var(--v))); width: var(--dm); height: var(--dm); min-width: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; pointer-events: auto; }
 body.intown #wbar .wtownb .ic { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
 body.intown #wbar .wtownb .hl { position: absolute; left: 50%; top: 82%; transform: translateX(-50%); padding: 0.05em 0.5em; border-radius: 0.5em; background: rgba(22,31,62,.88); color: var(--dcream); font: 800 max(12px, calc(2.6 * var(--v)))/1.3 sans-serif; white-space: nowrap; }
-body.intown #wbar .wtownb .badge { position: absolute; top: 0; right: -calc(0.2 * var(--vw)); min-width: 20px; height: 20px; border-radius: 10px; background: #e0412b; color: #fff; font: 800 12px/20px sans-serif; text-align: center; font-style: normal; }
+body.intown #wbar .wtownb .badge { position: absolute; top: 0; right: calc(-0.2 * var(--vw)); min-width: 20px; height: 20px; border-radius: 10px; background: #e0412b; color: #fff; font: 800 12px/20px sans-serif; text-align: center; font-style: normal; }
 body.intown #wbar .wtl { position: absolute; left: calc(calc(1.2 * var(--vw)) + var(--pl, 0px)); top: calc(calc(1.563 * var(--v)) + calc(3.8515 * var(--vw)) + calc(6.901 * var(--v)) + calc(3 * var(--v))); pointer-events: auto; }
 body.intown #wbar .wtl .tlnav { position: static; transform: none; }
 /* Weekly over Enter: a small card with the week, the best, its first five floors as squares, Climb the week, Choose a floor */
@@ -3896,7 +3904,7 @@ body.intown.days #wbar .wtl .tlb { position: relative; width: calc(calc(3.2 * va
 body.intown.days #wbar .wtl .tlb .ic { width: 62%; height: 62%; object-fit: contain; }
 body.intown.days #wbar .wtl .tlb span { font-weight: 800; font-size: max(11px, calc(1.9 * var(--v))); line-height: 1.05; letter-spacing: 0.03em; text-transform: uppercase; text-align: center; color: #fff; }
 body.intown.days #wbar .wtl .tlb.on { border-color: #ffe08f; box-shadow: inset 0 0 0 1px #ffe08f, 0 0 calc(1 * var(--v)) rgba(255,214,120,.6); }
-body.intown.days #wbar .wtl .tlb .dot { position: absolute; top: -calc(0.5 * var(--v)); right: -calc(0.5 * var(--v)); width: calc(1.6 * var(--v)); height: calc(1.6 * var(--v)); min-width: 10px; min-height: 10px; border-radius: 50%; background: #e0412b; border: 2px solid #fff; }
+body.intown.days #wbar .wtl .tlb .dot { position: absolute; top: calc(-0.5 * var(--v)); right: calc(-0.5 * var(--v)); width: calc(1.6 * var(--v)); height: calc(1.6 * var(--v)); min-width: 10px; min-height: 10px; border-radius: 50%; background: #e0412b; border: 2px solid #fff; }
 body.intown.days #wbar .wtl .tlgo { margin: calc(0.6 * var(--v)) 0 0; color: #fff; font-weight: 800; font-size: max(11px, calc(1.8 * var(--v))); text-shadow: 0 1px 2px #000; }
 body.intown.days #wbar .wenterd .wtowerk { order: -1; padding: 0 0.1em 0 1.2em; }
 body.intown.days #wbar .wenterd .wenter { padding: 0 1.4em 0 0.5em; }
@@ -4193,7 +4201,7 @@ html[lang="th"] .cwb.mA.g7 .g7arow span { line-height: 1.4; overflow: hidden !im
    its word; the chests waiting are a red count on the chest; the stick in town is the board's faint glass one */
 body.intown.days #wbar .wbtns .hubb .hl, body.intown.days.touch-ui #wbar .wbtns .hubb .hl, body.intown.days #wbar .wtownb .hl { top: calc(100% + calc(0.2 * var(--v))); padding: 0.15em 0.6em; border-radius: 0.55em; background: rgba(22,31,62,.88); box-shadow: 0 0 0 1px rgba(233,196,106,.35); color: var(--dcream); text-shadow: none; line-height: 1.25; }
 body.intown.days #wbar .hubb .hk { position: absolute; left: 50%; top: calc(100% + calc(0.2 * var(--v)) + max(12px, calc(2.4 * var(--v))) * 1.25 + 0.45em); transform: translateX(-50%); padding: 0 0.35em; border-radius: 0.3em; background: rgba(22,31,62,.75); color: #c9c2a8; font: 800 max(11px, calc(1.7 * var(--v)))/1.4 sans-serif; pointer-events: none; }
-body.intown.days #wbar .wbtns .hubb .badge { position: absolute; top: -calc(0.2 * var(--v)); right: -calc(0.2 * var(--vw)); min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #e0412b; color: #fff; font: 800 12px/20px sans-serif; text-align: center; font-style: normal; box-shadow: 0 0 0 2px #fff; }
+body.intown.days #wbar .wbtns .hubb .badge { position: absolute; top: calc(-0.2 * var(--v)); right: calc(-0.2 * var(--vw)); min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #e0412b; color: #fff; font: 800 12px/20px sans-serif; text-align: center; font-style: normal; box-shadow: 0 0 0 2px #fff; }
 body.intown.days #ui .tbase, html.g17-stick-base body.intown.days #ui .tbase { background: radial-gradient(circle, rgba(255,255,255,.16) 0 58%, rgba(255,255,255,.26) 59% 64%, rgba(255,255,255,.1) 65%); border: 2px solid rgba(255,255,255,.35); box-shadow: none; opacity: .85; }
 body.intown.days #ui .tknob, html.g17-stick-knob body.intown.days #ui .tknob { background: radial-gradient(circle at 42% 36%, rgba(255,236,160,.92), rgba(224,169,46,.85) 60%, rgba(168,116,24,.8)); box-shadow: 0 calc(0.3 * var(--v)) calc(0.8 * var(--v)) rgba(0,0,0,.25); }
 body.intown.days .xpline { display: none; }
