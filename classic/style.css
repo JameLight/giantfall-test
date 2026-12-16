@@ -4693,9 +4693,13 @@ body.intown #ui .tknob, html.g17-stick-knob body.intown.days #ui .tknob { backgr
 #ui .tbtns.v3 .tb-part.off, #ui .keys.v3 .key.k-part.off { display: none !important; }
 #ui .keys.v3 .k-part .kart { border-radius: 50%; } #ui .keys.v3 .k-part .kart .sk { width: 100%; height: 100%; object-fit: cover; }
 #ui.haspart .tbtns.v3 .tb-potion { left: calc(66.57% - var(--ds1) - 8px); top: min(83.724%, calc(100% - var(--ds1) - 4px)); }
-#ui .tbtns.v3 .tb-part .sk { position: absolute; inset: 7%; width: 86%; height: 86%; border-radius: 50%; object-fit: cover; filter: grayscale(.45) brightness(.72); }
+#ui .tbtns.v3 .tb-part .sk { position: absolute; inset: 7%; width: 86%; height: 86%; border-radius: 50%; object-fit: cover; }
 #ui .tbtns.v3 .tb-part.lit .sk, #ui .keys.v3 .k-part.lit .sk { filter: none; }
-#ui .keys.v3 .k-part .sk { border-radius: 50%; filter: grayscale(.45) brightness(.72); }
+#ui .keys.v3 .k-part .sk { border-radius: 50%; }
+/* waiting: grey with its seconds on it; a press then shakes it (partNo), so no press goes unanswered */
+#ui .tbtns.v3 .tb-part.wait .sk, #ui .keys.v3 .k-part.wait .sk { filter: grayscale(.8) brightness(.55); }
+#ui .tb-part.nope, #ui .k-part.nope { animation: partnope .28s ease-out; }
+@keyframes partnope { 20% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 80% { transform: translateX(-3px); } }
 body:not(.intown) #ui .tbtns.v3 .tb-part.lit, #ui .keys.v3 .k-part.lit .kart { box-shadow: 0 0 0 3px var(--pc, #ffd36b), 0 0 14px 3px var(--pc, #ffd36b); }
 #ui .tbtns.v3 .tb-part.now, #ui .keys.v3 .k-part.now .kart { background: #fff; }
 #ui .tbtns.v3 .tb-part b { bottom: -4%; font-size: 12px; padding: 0 .35em; z-index: 4; white-space: nowrap; }
@@ -4710,3 +4714,26 @@ body.bigfall #ui .banner, body.bigfall #ui .combo, body.bigfall #ui .mom, body.b
 .gpw button.on img { box-shadow: 0 0 0 3px #d8492f; } .gpw button em { display: block; font: 800 12px/1.2 var(--font); font-style: normal; }
 .gpw button i { display: block; height: 5px; margin: 3px 6px 0; border-radius: 3px; background: rgba(80,50,35,.18); overflow: hidden; } .gpw button i u { display: block; height: 100%; background: #e0922e; }
 .gpw p { margin: .5em 0 0; font-weight: 700; }
+
+/* the moment an arm breaks off (src/main.js cine): the bars step back, the buttons stay faint and still take a press */
+:is(.gbar, .hbar, .prog, .flbadge, .xpline, .goalline, .keys, .tpad, .tbtns) { transition: opacity 0.18s ease; }
+body.cine :is(.gbar, .hbar, .prog, .flbadge, .xpline, .combo, .mom, .goalline) { opacity: 0; }
+body.cine :is(.keys, .tpad, .tbtns) { opacity: 0.22; }
+
+/* the town's signs and its one line of what to do now (src/main.js townSigns, townTask) */
+#wbar .tsigns { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#wbar .tsign { touch-action: none; position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 3px 12px 3px 4px; border: 0; border-radius: 99px; background: #fffaf2; color: #4a2e1e; font: 800 14px/1.5 var(--font); white-space: nowrap; pointer-events: auto; box-shadow: 0 2px 0 #d9b391, 0 4px 10px #0005; }
+#wbar .tsign .tsp { width: 36px; height: 36px; flex: none; border-radius: 50%; overflow: hidden; background: #f3e2c8; display: grid; place-items: center; } #wbar .tsign .tsp :is(img, svg) { width: 100%; height: 100%; object-fit: cover; }
+#wbar .tsign u { display: none; } #wbar .tsign.on::after { content: ''; position: absolute; left: 30px; top: 1px; width: 13px; height: 13px; border-radius: 50%; background: #2fa52b; border: 2px solid #fffaf2; }
+#wbar .tsign.edge { padding-right: 38px; } #wbar .tsign.edge u { display: block; position: absolute; right: 12px; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: #d8442e; clip-path: polygon(0 12%, 100% 50%, 0 88%, 26% 50%); transform: rotate(var(--turn, 0rad)); }
+#wbar .ttask { position: absolute; left: 50%; top: max(8px, var(--st, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; min-height: 44px; max-width: min(calc(46 * var(--vw)), 440px); padding: 3px 12px 3px 5px; border: 0; border-radius: 14px; background: #fffaf2; color: #4a2e1e; font: 800 15px/1.5 var(--font); pointer-events: auto; box-shadow: 0 2px 0 #d9b391, 0 4px 10px #0005; text-align: left; }
+#wbar .ttask .ttp { width: 38px; height: 38px; flex: none; display: grid; place-items: center; } #wbar .ttask .ttp > * { width: 100%; height: 100%; } #wbar .ttask .ttp :is(img, svg) { width: 100%; height: 100%; object-fit: contain; }
+#wbar .ttask b { font-weight: 800; } #wbar .ttask u { text-decoration: none; font-size: 22px; line-height: 1; color: #d8442e; }
+body.tasked.intown .goalline.next { visibility: hidden; }
+/* the name of the strike chain's end, and its line on the skill page */
+.num.finword { color: #fff0c4; font-size: max(17px, 1.25em); font-weight: 900; text-shadow: 0 0.1em 0 #3a2200, 0 0 0.3em #3a2200, 0 0 0.7em rgba(0,0,0,.6); }
+.sx-after { margin: calc(var(--x) * 4) 0; padding: calc(var(--x) * 5) calc(var(--x) * 8); border-radius: calc(var(--x) * 6); background: rgba(0,0,0,.06); text-align: left; display: flex; flex-direction: column; gap: calc(var(--x) * 1.5); }
+.sx-after.on { background: #ffeab5; box-shadow: inset 0 0 0 1.5px #f0b53c; }
+.sx-after i { font-style: normal; font-size: max(11.5px, .8em); opacity: .9; } .sx-after b { font-size: 1.05em; } .sx-after span { font-size: max(11.5px, .9em); line-height: 1.5; }
+/* a system notice stands under the town's next-step button, never behind it */
+body.intown.days:has(#wbar .ttask) #ui .sys { top: calc(max(8px, var(--st, 0px)) + 52px) !important; }
