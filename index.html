@@ -1,33 +1,207 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <title>Toppleheart</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=998ec3d">
-</head>
-<body>
-  <div id="app">
-    <canvas id="c"></canvas>
-    <div id="ui"></div>
-    <div id="turn"><b>Turn your phone sideways</b><span>หมุนโทรศัพท์เป็นแนวนอน</span></div>
-    <div id="loader"><h1>Toppleheart</h1><div class="lbar"><div id="lfill"></div></div><div id="ltext">Loading…</div></div>
-  </div>
-  <script>
-    // the loading line in the player's language before game.js arrives (same rule as src/i18n.js; its words are 'loading' there)
-    (function () {
-      var q = new URLSearchParams(location.search).get('lang'), p = null;
-      try { p = localStorage.getItem('toppleheart.lang'); } catch (e) { /* storage blocked */ }
-      var l = q === 'th' || q === 'en' ? q : p === 'th' || p === 'en' ? p : (navigator.language || 'en').toLowerCase().indexOf('th') === 0 ? 'th' : 'en';
-      document.documentElement.lang = l;
-      document.getElementById('ltext').textContent = l === 'th' ? 'กำลังเปิดหุบเขา…' : 'Loading the vale…';
-    })();
-  </script>
-  <script src="game.js?v=998ec3d"></script>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow"><title>TiTanTh ทุ่งล่า ออโต้</title>
+<meta name="claude:search" content="A playable 3D hunting field in Thai for the mobile game TiTanTh, laid out like a Flyff-style mobile MMO screen: groups of creatures wander the meadow with names and levels over them, a minimap shows them as dots, the target frame sits at the top, potions and skills sit by the attack button, loot and quest lines appear as you hunt, and an auto button lets the game hunt and drink potions by itself.">
+<link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#bfe0ea;overflow:hidden}
+body{font:13px/1.5 "IBM Plex Sans Thai","Sukhumvit Set",sans-serif;color:#f3efe4}
+.view{position:fixed;inset:0;user-select:none;-webkit-user-select:none}
+canvas#c{width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+#say{position:absolute;inset:auto 0 48%;text-align:center;font-weight:600;color:#12323d}
+.hp{display:none!important}
+.p{background:rgba(18,26,36,.82);border-radius:10px}
+.tx{text-shadow:0 0 3px #0b1620,0 1px 2px #0b1620}
+button,a.b{font:600 12px/1.2 inherit;font-family:inherit;color:#f3efe4;background:rgba(18,26,36,.86);border:1px solid #56606b;border-radius:10px;min-height:40px;padding:5px 10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #f2b33d;outline-offset:2px}
+
+/* names over every creature */
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:11.5px;font-weight:600;line-height:1.3;color:#fff;text-shadow:0 0 3px #12323d,0 1px 2px #12323d}
+.tag.fierce{color:#ffb4a6}.tag small{font-weight:400;color:#dfe8ee;margin-left:3px}
+
+/* me */
+.me{position:absolute;left:10px;top:8px;display:flex;gap:8px;align-items:flex-start;padding:7px 10px 8px 7px;width:236px}
+.face{position:relative;width:46px;height:46px;flex:none;border-radius:50%;background:radial-gradient(circle at 50% 38%,#e8c9a5 0 30%,#3b4f6b 31%);border:2px solid #f2b33d}
+.face b{position:absolute;left:-5px;bottom:-5px;background:#f2b33d;color:#1b1206;font-size:10.5px;border-radius:9px;padding:0 5px;line-height:17px}
+.me .w{flex:1}.me .n{font-weight:700;font-size:12.5px;line-height:1.3}
+.bar{position:relative;height:13px;border-radius:7px;background:#0b141d;margin-top:3px;overflow:hidden}
+.bar u{position:absolute;inset:0 auto 0 0;background:#d9493f;transition:width .25s}.bar.mp u{background:#3d8fd6}
+.bar span{position:relative;display:block;text-align:right;padding-right:6px;font-size:10px;line-height:13px;font-weight:600}
+.bar span i{float:left;font-style:normal;padding-left:6px;color:#e6edf3}
+.pts{position:absolute;left:10px;top:76px;min-height:30px;padding:2px 10px;font:600 11.5px inherit;border-radius:8px;background:rgba(18,26,36,.82);border:1px solid #3a4450;color:#e8edf2}
+.pts b{display:inline-block;min-width:18px;margin-left:4px;border-radius:7px;background:#3a4450;color:#fff}
+.pts.has{border-color:#f2b33d}.pts.has b{background:#f2b33d;color:#1b1206}
+.set.stat{left:10px;right:auto;top:112px;bottom:auto;width:270px;z-index:5;background:#161d26;border-color:#f2b33d}
+.stat.open~.quest,body:has(.stat.open) .quest{visibility:hidden}
+.stat div{align-items:center}.stat div b{margin-left:auto}.stat button{min-width:44px;min-height:32px;border-radius:7px;border:1px solid #f2b33d;background:#2a2f36;color:#f2b33d;font-weight:700}.stat button:disabled{opacity:.35;border-color:#555;color:#999}
+
+/* quest tracker */
+.quest{position:absolute;left:10px;top:104px;width:200px;padding:7px 10px;font-size:11.5px}
+.quest h3{margin:0 0 2px;font-size:11.5px;color:#f2b33d}
+.quest p{margin:0;display:flex;justify-content:space-between;gap:6px;color:#dfe6ec}.quest p b{color:#fff}
+.quest p.done b{color:#6fd08c}
+
+/* target frame */
+.tgt{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(280px,46vw);padding:5px 10px 7px;display:none}
+.tgt .n{display:flex;justify-content:space-between;font-weight:700;font-size:12px}.tgt .n small{font-weight:600;color:#c6ced6}
+.tgt.fierce .n span{color:#ffb4a6}
+.tgt .bar u{background:#e0a33a}
+
+/* minimap + menu */
+.mapbox{position:absolute;right:10px;top:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.mini{position:relative;width:118px;height:118px;border-radius:50%;background:#3f6b3a;border:3px solid #1b2733;overflow:hidden;box-shadow:0 1px 4px #0006}
+.mini canvas{width:100%;height:100%;display:block}
+.area{font-size:11px;font-weight:600;padding:1px 9px;border-radius:8px}
+.menu{display:flex;gap:5px}.menu button{min-height:36px;padding:4px 10px;font-size:11.5px}
+.menu button.shop{background:#f2b33d;color:#1b1206;border-color:#f2b33d}.menu button.shop:disabled{background:rgba(18,26,36,.86);color:#8f9aa6;border-color:#3a4450;cursor:default}
+
+/* bag + camp shop panels */
+.pan{position:absolute;top:8px;display:none;flex-direction:column;gap:6px;padding:8px 10px 10px;z-index:6;background:rgba(18,26,36,.95);border:1px solid #56606b;max-height:calc(100% - 28px)}
+.pan.open{display:flex}
+.pan header{display:flex;align-items:center;gap:8px}.pan h2{margin:0;font-size:13px;line-height:1.5;flex:1;white-space:nowrap}.pan h2 small{font-size:11px;font-weight:600;color:#c6ced6;margin-left:5px}
+.pan .gold{font-size:12px;font-weight:600;color:#f2d27a;white-space:nowrap}.pan .x{min-height:34px;padding:3px 10px}
+.bagp{right:10px;width:300px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.grid button{min-height:0;height:38px;padding:0;position:relative;border-radius:8px;background:#0f161e;border-color:#3a4450}
+.grid button.empty{cursor:default}
+.grid button em{position:absolute;right:3px;bottom:0;font-style:normal;font-size:10.5px;line-height:1.4;font-weight:700;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}
+.grid button[aria-pressed=true]{border:2px solid #f2b33d}
+.info{margin:0;min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;line-height:1.5;color:#dfe6ec;border-top:1px solid #3a4450;padding-top:6px}
+.info button{min-height:34px;padding:3px 14px;border-color:#f2b33d;color:#f2b33d}
+.shopp{left:50%;transform:translateX(-50%);width:min(350px,46vw)}
+body:has(#bagp.open) .shopp{left:auto;right:318px;transform:none}
+.tabs{display:flex;gap:5px}.tabs button{flex:1;min-height:34px}.tabs button[aria-selected=true]{background:#f2b33d;color:#1b1206;border-color:#f2b33d}
+#shopList{list-style:none;margin:0;padding:0;overflow:auto;display:flex;flex-direction:column;gap:4px}
+#shopList li{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;background:#0f161e}
+#shopList li i{width:26px;display:flex;justify-content:center;flex:none}
+#shopList li span{flex:1;display:flex;flex-direction:column;line-height:1.4}#shopList li b{font-size:12.5px}#shopList li small{font-size:11px;color:#c6ced6}
+#shopList li button{min-height:34px;padding:3px 8px;font-size:11.5px;flex:none}
+#shopList li.none{color:#9aa6b2;font-size:12px;line-height:1.5;padding:8px}
+.tag.npc{color:#9fe3ff}
+
+/* loot + system lines */
+.log{position:absolute;left:50%;transform:translateX(-50%);bottom:112px;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;width:min(360px,70vw)}
+.log div{font-size:11.5px;padding:1px 10px;border-radius:7px;background:rgba(18,26,36,.7);transition:opacity .6s}
+.log .m{color:#9aa6b2}.log .c{color:#ffb347;font-weight:700}.log .g{color:#f2d27a}.log .q{color:#9fe0b4}.log .s{color:#c6ced6}
+
+/* quick slots */
+.slots{position:absolute;left:50%;transform:translateX(-50%);bottom:24px;display:flex;gap:5px;padding:5px;border-radius:12px}
+.slots button{width:56px;height:56px;padding:2px;flex-direction:column;gap:0;font-size:10.5px;line-height:1.2;position:relative;border-radius:9px}
+.slots button em{position:absolute;right:4px;top:2px;font-style:normal;font-size:10.5px;color:#fff}
+.slots .r{border-color:#e0574f}.slots .bl{border-color:#4fb3d9}.slots .y{border-color:#e0b64f}
+.slots .key{font-size:9px;color:#8f9aa6}
+
+/* attack cluster */
+.act{position:absolute;right:14px;bottom:26px;width:222px;height:178px}
+.act button{position:absolute;border-radius:50%;padding:2px;font-size:11.5px}
+.act .hit{right:0;bottom:0;width:86px;height:86px;background:#b8401f;border:3px solid #6e220c;font-size:15px}
+.act .s1{right:96px;bottom:0;width:54px;height:54px}
+.act .s2{right:86px;bottom:62px;width:54px;height:54px}
+.act .s3{right:22px;bottom:96px;width:54px;height:54px}
+#auto{left:0;bottom:0;width:62px;height:62px;border:3px solid #f2b33d;flex-direction:column;gap:0;font-size:12px}
+#auto small{font-size:9.5px;font-weight:600}
+#auto[aria-pressed=true]{background:#f2b33d;color:#1b1206}
+#gear{left:6px;bottom:70px;width:48px;height:40px;border-radius:10px;font-size:10.5px}
+.set{position:absolute;right:14px;bottom:214px;width:250px;padding:10px 12px;display:none;flex-direction:column;gap:5px}
+.set.open{display:flex}
+.set h2{margin:0;font-size:12.5px}
+.set div{display:flex;justify-content:space-between;gap:8px;font-size:11.5px}.set div span{color:#c6ced6}
+.set p{margin:2px 0 0;font-size:10.5px;color:#9aa6b2;border-top:1px solid #3a4450;padding-top:5px}
+
+/* exp line */
+.exp{position:absolute;left:0;right:0;bottom:0;height:16px;background:rgba(11,20,29,.88)}
+.exp u{position:absolute;inset:0 auto 0 0;background:#b58cf0;transition:width .4s}
+.exp span{position:absolute;right:8px;top:0;font-size:10.5px;line-height:16px;font-weight:600}
+.exp i{position:absolute;left:8px;top:0;font-size:10.5px;line-height:16px;font-style:normal;color:#c6ced6}
+.hint{position:absolute;left:50%;transform:translateX(-50%);top:62px;padding:4px 12px;font-size:11.5px;border-radius:12px;background:rgba(18,26,36,.8);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .8s}
+
+@media (max-width:760px){.quest{display:none}.slots button:nth-child(n+5){display:none}.log{bottom:100px}}
+@media (max-width:560px){.me{width:178px;padding:5px 8px 6px 5px}.face{width:38px;height:38px}.mini{width:84px;height:84px}.menu a{padding:4px 7px;font-size:11px}.buffs{top:66px}
+  .tgt{top:196px;width:62vw}.act{transform:scale(.86);transform-origin:right bottom}.slots{left:10px;transform:none;bottom:26px;flex-direction:column}.slots button{width:52px;height:52px}.log{bottom:262px;width:80vw}.set{bottom:190px}.hint{display:none}}
+@media (max-height:430px){.quest{top:100px;width:180px;font-size:11px}.buffs{top:72px}.act{transform:scale(.82);transform-origin:right bottom}.log{bottom:88px}}
+@media (max-height:360px){.quest{display:none}}
+</style></head><body>
+<div class="view"><canvas id="c" aria-label="ทุ่งล่า มอนเดินอยู่เป็นกลุ่มรอบทุ่ง แตะมอนเพื่อเดินเข้าไปตี แตะพื้นเพื่อเดิน ลากเพื่อหมุนกล้อง"></canvas><div id="say">กำลังโหลด…</div>
+<div id="tags"></div>
+
+<div class="me p"><div class="face"><b id="lv">Lv 1</b></div><div class="w">
+<div class="n" id="who">ผู้ถือดาบใหญ่</div>
+<div class="bar"><u id="hpU" style="width:100%"></u><span><i>เลือด</i><b id="hpT">420 / 420</b></span></div>
+<div class="bar mp"><u id="mpU" style="width:100%"></u><span><i>มานา</i><b id="mpT">160 / 160</b></span></div>
+</div></div>
+<button type="button" class="pts" id="pts" aria-expanded="false" aria-controls="stat">ค่าพลัง <b id="ptsN">0</b></button>
+
+<div class="quest p" aria-label="ภารกิจที่ทำอยู่">
+<h3>ภารกิจทุ่งรุ่งอรุณ</h3>
+<p id="q1"><span>ล้มหมาหิน</span><b>0 / 8</b></p>
+<p id="q2"><span>ล้มด้วงหินถ่าน</span><b>0 / 5</b></p>
+<p id="q3"><span>เก็บเศษหินคม</span><b>0 / 6</b></p>
+</div>
+
+<div class="tgt p" id="tgt" aria-live="polite"><div class="n"><span id="tgtN">—</span><small id="tgtL"></small></div>
+<div class="bar"><u id="tgtU" style="width:100%"></u><span><b id="tgtT"></b></span></div></div>
+
+<div class="mapbox">
+<div class="mini" aria-label="แผนที่ย่อ จุดเหลืองคือมอน จุดแดงคือมอนที่ตีก่อน ลูกศรขาวคือเรา"><canvas id="mini" width="236" height="236"></canvas></div>
+<div class="area p">ทุ่งรุ่งอรุณ · <span id="cnt">0</span> ตัว</div>
+<div class="menu"><button type="button" id="bagBtn" aria-expanded="false" aria-controls="bagp">กระเป๋า</button><button type="button" id="shopBtn" class="shop" aria-expanded="false" aria-controls="shopp" disabled title="เดินไปใกล้พ่อค้าที่แคมป์ก่อน">ร้านค้า</button></div>
+</div>
+
+<div class="pan bagp p" id="bagp" role="dialog" aria-label="กระเป๋า">
+<header><h2>กระเป๋า<small id="bagUsed">0/24</small></h2><span class="gold">ทอง <b id="bagGold">0</b></span><button type="button" class="x" id="bagX">ปิด</button></header>
+<div class="grid" id="grid"></div>
+<p class="info" id="bagInfo">แตะช่องเพื่อดูของ</p>
+</div>
+
+<div class="pan shopp p" id="shopp" role="dialog" aria-label="ร้านแคมป์">
+<header><h2>ร้านแคมป์<small>ป้าจันทร์</small></h2><span class="gold">ทอง <b id="shopGold">0</b></span><button type="button" class="x" id="shopX">ปิด</button></header>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="tabBuy" aria-selected="true">ซื้อ</button><button type="button" role="tab" id="tabSell" aria-selected="false">ขายวัตถุดิบ</button></div>
+<ul id="shopList"></ul>
+</div>
+
+<div class="hint tx" id="hint">แตะมอนตัวไหนก็ได้ = เดินไปตีเอง (ออโต้หยุด) · กดออโต้ให้เกมล่าต่อ</div>
+<div class="log" id="log" aria-live="polite"></div>
+
+<div class="slots p" aria-label="ช่องของใช้ด่วน">
+<button class="r" type="button" id="useRed"><em id="redN">10</em><svg aria-hidden="true" width="16" height="20" viewBox="0 0 16 20"><rect x="5" y="1" width="6" height="4" fill="#c6ced6"/><path d="M4 6H12L14 11C14 16 12 19 8 19C4 19 2 16 2 11Z" fill="#e0574f"/></svg>ยาแดง</button>
+<button class="bl" type="button" id="useBlue"><em id="blueN">5</em><svg aria-hidden="true" width="16" height="20" viewBox="0 0 16 20"><rect x="5" y="1" width="6" height="4" fill="#c6ced6"/><path d="M4 6H12L14 11C14 16 12 19 8 19C4 19 2 16 2 11Z" fill="#4fb3d9"/></svg>ยาฟ้า</button>
+<button class="y" type="button" id="useFood"><em id="foodN">5</em><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="10" r="7" fill="#d79a4e"/><circle cx="9" cy="10" r="4" fill="#f2d27a"/></svg>ขนมปัง</button>
+<button type="button" id="useHome" disabled title="เมืองยังไม่มีในชิ้นนี้"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M2 9L9 3L16 9V16H11V11H7V16H2Z" fill="#c6ced6"/></svg>กลับเมือง</button>
+<button type="button" disabled><span class="key">ว่าง</span></button>
+<button type="button" disabled><span class="key">ว่าง</span></button>
+</div>
+
+<div class="set p" id="set" aria-label="ตั้งค่าออโต้">
+<h2>ตั้งค่าออโต้</h2>
+<div><span>ตีตัวไหน</span><b>ตัวใกล้สุดในทุ่งนี้</b></div>
+<div><span>ดื่มยาแดงเมื่อเลือดต่ำกว่า</span><b>40%</b></div>
+<div><span>ดื่มยาฟ้าเมื่อมานาต่ำกว่า</span><b>30%</b></div>
+<div><span>ยาหมด</span><b>สู้ต่อโดยไม่ดื่ม</b></div>
+<div><span>ของที่ตก</span><b>เก็บเข้ากระเป๋าให้เลย</b></div>
+<p id="sum">รอบนี้ล้มไป 0 ตัว</p>
+</div>
+
+<div class="set stat p" id="stat" aria-label="ลงแต้มค่าพลัง">
+<h2>ค่าพลัง · เหลือ <b id="free">0</b> แต้ม</h2>
+<div data-s="str"><span>STR แรง (ตีแรงขึ้น)</span><b>10</b><button type="button">+1</button></div>
+<div data-s="sta"><span>STA อึด (เลือดมากขึ้น)</span><b>10</b><button type="button">+1</button></div>
+<div data-s="dex"><span>DEX ไว (ตีโดนและคริติคอล)</span><b>10</b><button type="button">+1</button></div>
+<div data-s="int"><span>INT ปัญญา (มานามากขึ้น)</span><b>10</b><button type="button">+1</button></div>
+<p id="der"></p>
+</div>
+
+<div class="act" id="act">
+<button type="button" id="auto" aria-pressed="true">ออโต้<small id="autoS">เปิดอยู่</small></button>
+<button type="button" id="gear" aria-expanded="false" aria-controls="set">ตั้งค่า</button>
+<button type="button" class="s3" data-k="fin">ปิดท่า</button>
+<button type="button" class="s2" data-k="cast">ร่าย</button>
+<button type="button" class="s1" data-k="roll">กลิ้ง</button>
+<button type="button" class="hit" data-k="hit">ตี</button>
+</div>
+
+<div class="exp"><u id="expU" style="width:0%"></u><i>ค่าประสบการณ์</i><span id="expT">0.00%</span></div>
+</div>
+<script src="bundle.js"></script></body></html>
