@@ -196,7 +196,7 @@ body:has(#bagp.open) .skills,body:has(.set.open) .skills{visibility:hidden}   /*
 .set.open{display:flex}
 .set h2{margin:0;font-size:15px;color:var(--paper)}
 .set div{display:flex;justify-content:space-between;gap:8px;font-size:13px}.set div span{color:var(--mute)}
-.set .views{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.set .views button{min-height:44px;font-size:14px}.set .views button[aria-pressed=true]{background:var(--amber);color:#2a1d0c;border-color:var(--amber)}
+.set .views{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.set .snd{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.set .snd button{min-height:44px;font-size:14px;justify-content:center;gap:6px}.set .snd button[aria-pressed=true]{background:var(--amber);color:#2a1d0c;border-color:var(--amber)}.set .views button{min-height:44px;font-size:14px}.set .views button[aria-pressed=true]{background:var(--amber);color:#2a1d0c;border-color:var(--amber)}
 .set p.vhelp{border:0;padding:0;margin:0 0 6px}
 .set p{margin:2px 0 0;font-size:12px;color:var(--mute);border-top:1px solid #4d4038;padding-top:6px}
 
@@ -213,7 +213,30 @@ body:has(#bagp.open) .skills,body:has(.set.open) .skills{visibility:hidden}   /*
 @media (max-height:430px){.me{top:8px}.pts{top:93px}.quest{top:145px;width:300px;font-size:12.5px}.set.stat{top:145px}.log{bottom:96px}.mini{width:88px;height:88px}.mapbox{top:8px;gap:8px}.set{top:226px;max-height:calc(100% - 236px)}.tgt{top:8px}
   .slots{bottom:calc(12px + var(--sb))}.act{bottom:calc(12px + var(--sb))}.skills{bottom:calc(112px + var(--sb));gap:7px}.skills i{width:46px;height:46px}}
 /* the skill row is still empty: where it would sit over the hero (a short, narrow landscape phone) it waits until a skill exists, like the empty quick slots */
-.skills{display:none}   /* no skill exists yet: the row waits until one does, like the empty quick slots */
+/* the skill row (client/src/skillbar.js): learned skills only; it waits hidden until one is learned, like the empty quick slots */
+.skills{display:none;pointer-events:auto}.skills.has{display:flex}
+.skills .sk{position:relative;width:58px;height:58px;min-height:0;padding:0;border-radius:12px;border:1.5px solid rgba(255,246,223,.55);background:rgba(40,34,30,.55);overflow:hidden}
+.skills .sk img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.skills .sk b{position:absolute;left:4px;top:1px;font-size:12px;font-weight:800;color:#fff;text-shadow:0 0 2px #000,0 0 3px #000;pointer-events:none}
+.skills .sk .lb{position:absolute;inset:auto 0 0;font-size:11px;font-weight:700;line-height:1.35;color:#fff;background:rgba(30,24,20,.55);text-align:center;white-space:nowrap;overflow:hidden;pointer-events:none}
+.skills .sk .cd{position:absolute;inset:0;background:conic-gradient(rgba(20,14,10,.62) var(--cd,0deg),transparent 0);pointer-events:none}
+.skills .sk.low img{filter:saturate(.25) brightness(.6)}
+.skills .sk.combo{border-color:var(--amber);box-shadow:0 0 0 2px rgba(242,196,92,.55),0 0 14px #f2c45c}
+.skills .sk.charging{border-color:#fff6df;box-shadow:0 0 0 2px rgba(255,246,223,.6),0 0 16px #fff6df}
+.skills .sk.aura{width:46px;height:46px;border-radius:50%}.skills .sk.aura .lb{font-size:10px}
+.skills .sk.aura.on{border-color:#fff6df;box-shadow:0 0 12px rgba(255,246,223,.8)}
+.skills .pg{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font-size:12px;font-weight:700}
+@media (max-height:500px){.skills{bottom:calc(98px + var(--sb));gap:6px}.skills .sk{width:50px;height:50px}.skills .sk .lb{display:none}.skills .sk.aura{width:44px;height:44px}}
+/* the skill panel: what each skill does, its rank, and a button to learn the next rank */
+.skillp{left:50%;transform:translateX(-50%);width:min(460px,60vw);max-height:calc(100% - 100px)}
+.skillp header{display:flex;align-items:center;justify-content:space-between;gap:8px}.skillp h2{margin:0;font-size:16px}.skillp h2 b{color:var(--amber)}
+.skillp .who{margin:0;font-size:13px;color:var(--soft)}
+.skillp .sl{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:6px}
+.skillp h3{margin:6px 0 0;font-size:14px;color:var(--amber)}
+.srow{display:grid;grid-template-columns:44px 1fr auto;gap:9px;align-items:center;padding:4px 0;border-bottom:1px solid #4d4038}
+.srow img{border-radius:9px}.srow small{color:var(--mute);font-size:12px}
+.srow p{margin:1px 0 0;font-size:12.5px;line-height:1.5;color:var(--soft)}.srow p.cb{color:#f3d7b4}.srow p.nd{color:#ffb4a8}
+.srow button{min-width:56px;min-height:44px;border-color:var(--amber);color:var(--amber);font-weight:700}
 @media (max-height:360px){.quest{display:none}}
 body:has(#pts:not(.has)) .quest,body:has(#pts:not(.has)) .set.stat{top:96px}
 @media (max-height:430px){body:has(#pts:not(.has)) .quest{top:93px}#qSide{display:none}}
@@ -285,7 +308,7 @@ body:has(#pts:not(.has)) .quest,body:has(#pts:not(.has)) .set.stat{top:79px}
 <div id="tags"></div>
 
 <div class="me p"><div class="face" role="img" aria-label="หน้าฮีโร่"><b id="lv">Lv 1</b></div><div class="w">
-<div class="n" id="who">ผู้ถือดาบใหญ่</div>
+<div class="n" id="who">ผู้เริ่มต้น</div>
 <div class="bar"><u id="hpU" style="width:100%"></u><span><i>เลือด</i><b id="hpT">420 / 420</b></span></div>
 <div class="bar mp"><u id="mpU" style="width:100%"></u><span><i>มานา</i><b id="mpT">160 / 160</b></span></div>
 </div></div>
@@ -304,7 +327,7 @@ body:has(#pts:not(.has)) .quest,body:has(#pts:not(.has)) .set.stat{top:79px}
 <div class="mapbox">
 <div class="mini" aria-label="แผนที่ย่อ จุดเหลืองคือมอน จุดแดงคือมอนที่ตีก่อน วงฟ้าคือประตู สี่เหลี่ยมฟ้าคือคน ข้าวหลามตัดสีทองคือเป้าภารกิจ ลูกศรขาวคือเรา"><canvas id="mini" width="236" height="236"></canvas></div>
 <div class="area p"><span id="areaN">ทุ่งรุ่งอรุณ</span> · <span id="cnt">0</span></div>
-<div class="menu"><div class="more p" id="moreP" hidden><button type="button" id="questBtn" aria-label="ภารกิจ" aria-expanded="false" aria-controls="qlog"><img src="s/ui/quest.png" alt="" width="44" height="44"><span class="lb">ภารกิจ</span></button><button type="button" id="bagBtn" aria-label="กระเป๋า" aria-expanded="false" aria-controls="bagp"><img src="s/ui/bag.png" alt="" width="44" height="44"><span class="lb">กระเป๋า</span></button><button type="button" id="shopBtn" class="shop" aria-label="ร้านค้า" aria-expanded="false" aria-controls="shopp" disabled title="ร้านค้าอยู่ที่เมือง"><img src="s/ui/shop.png" alt="" width="44" height="44"><span class="lb">ร้านค้า</span></button><button type="button" id="useHome" aria-label="กลับเมือง" disabled title="อยู่ในเมืองแล้ว"><img src="s/ui/home.png" alt="" width="50" height="50"><span class="lb">กลับเมือง</span></button><button type="button" id="guideBtn" aria-label="วิธีเล่น" aria-expanded="false" aria-controls="guide"><i class="qm" aria-hidden="true">?</i><span class="lb">วิธีเล่น</span></button><button type="button" id="gear" aria-label="ตั้งค่า" aria-expanded="false" aria-controls="set"><img src="s/ui/settings.png" alt="" width="44" height="44"><span class="lb">ตั้งค่า</span></button></div><button type="button" id="auto" aria-label="ออโต้" aria-pressed="false"><img src="s/ui/auto.png" alt="" width="44" height="44"><span class="lb">ออโต้</span><small id="autoS">แตะเปิด</small></button><button type="button" id="moreBtn" aria-label="เมนู" aria-expanded="false" aria-controls="moreP"><i class="burger" aria-hidden="true"></i><span class="lb">เมนู</span></button></div>
+<div class="menu"><div class="more p" id="moreP" hidden><button type="button" id="skillBtn" aria-label="สกิล" aria-expanded="false" aria-controls="skillp"><img src="s/ui/skills.png" alt="" width="44" height="44"><span class="lb">สกิล</span></button><button type="button" id="questBtn" aria-label="ภารกิจ" aria-expanded="false" aria-controls="qlog"><img src="s/ui/quest.png" alt="" width="44" height="44"><span class="lb">ภารกิจ</span></button><button type="button" id="bagBtn" aria-label="กระเป๋า" aria-expanded="false" aria-controls="bagp"><img src="s/ui/bag.png" alt="" width="44" height="44"><span class="lb">กระเป๋า</span></button><button type="button" id="shopBtn" class="shop" aria-label="ร้านค้า" aria-expanded="false" aria-controls="shopp" disabled title="ร้านค้าอยู่ที่เมือง"><img src="s/ui/shop.png" alt="" width="44" height="44"><span class="lb">ร้านค้า</span></button><button type="button" id="useHome" aria-label="กลับเมือง" disabled title="อยู่ในเมืองแล้ว"><img src="s/ui/home.png" alt="" width="50" height="50"><span class="lb">กลับเมือง</span></button><button type="button" id="guideBtn" aria-label="วิธีเล่น" aria-expanded="false" aria-controls="guide"><i class="qm" aria-hidden="true">?</i><span class="lb">วิธีเล่น</span></button><button type="button" id="gear" aria-label="ตั้งค่า" aria-expanded="false" aria-controls="set"><img src="s/ui/settings.png" alt="" width="44" height="44"><span class="lb">ตั้งค่า</span></button></div><button type="button" id="auto" aria-label="ออโต้" aria-pressed="false"><img src="s/ui/auto.png" alt="" width="44" height="44"><span class="lb">ออโต้</span><small id="autoS">แตะเปิด</small></button><button type="button" id="moreBtn" aria-label="เมนู" aria-expanded="false" aria-controls="moreP"><i class="burger" aria-hidden="true"></i><span class="lb">เมนู</span></button></div>
 </div>
 <div class="autobar" id="autoBar" aria-live="polite"></div>
 <div class="death" id="death" role="dialog" aria-label="ล้มลง"><div>
@@ -333,6 +356,7 @@ body:has(#pts:not(.has)) .quest,body:has(#pts:not(.has)) .set.stat{top:79px}
 <ul class="rows" id="warpList"></ul>
 </div>
 
+<div class="pan skillp p" id="skillp" role="dialog" aria-label="สกิล"></div>
 <div class="pan qlog p" id="qlog" role="dialog" aria-label="สมุดภารกิจ">
 <header><h2>สมุดภารกิจ<small id="qlogN"></small></h2><button type="button" class="x" id="qlogX">ปิด</button></header>
 <div class="body"><div id="qlogMain"></div><h4>ภารกิจรอง (ทำซ้ำได้ แลกทอง)</h4><ul id="qlogSide"></ul></div>
@@ -382,6 +406,8 @@ body:has(#pts:not(.has)) .quest,body:has(#pts:not(.has)) .set.stat{top:79px}
 <h2>มุมกล้อง</h2>
 <div class="views" role="group" aria-label="มุมกล้อง"><button type="button" data-v="0" aria-pressed="false">ใกล้</button><button type="button" data-v="0.55" aria-pressed="false">กลาง</button><button type="button" data-v="1" aria-pressed="false">ไกล</button></div>
 <p class="vhelp">บีบสองนิ้ว · ลากขึ้นลง · ล้อเมาส์ · ปุ่ม + − ก็ซูมได้</p>
+<h2>เสียง</h2>
+<div class="snd" role="group" aria-label="เสียง"><button type="button" data-k="music" aria-pressed="true">เพลง <b>เปิด</b></button><button type="button" data-k="sound" aria-pressed="true">เสียงในเกม <b>เปิด</b></button></div>
 <h2>ตั้งค่าออโต้</h2>
 <div><span>ตีตัวไหน</span><b>ตัวใกล้สุดที่เลเวลพอดี · ตัวที่ภารกิจต้องการก่อน</b></div>
 <div><span>ดื่มยาแดงเมื่อเลือดต่ำกว่า</span><b>40%</b></div>
@@ -405,7 +431,7 @@ body:has(#pts:not(.has)) .quest,body:has(#pts:not(.has)) .set.stat{top:79px}
 <button type="button" class="dodge" id="dodgeBtn" data-b="2" aria-label="หลบ"><svg width="30" height="26" viewBox="0 0 40 34" aria-hidden="true"><path d="M36 3C20 4 9 13 6 29l4 1C13 18 22 10 36 3Z" fill="#FFF6DF"/><path d="M36 3C31 15 22 23 9 28" stroke="#376E9F" stroke-width="1.6" fill="none"/></svg>หลบ<span aria-hidden="true"><i></i><i></i></span></button>
 <button type="button" class="hit" id="hitBtn" aria-label="ตี"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M33 4h3v3L19 24l-3-3Z" fill="#FFF6DF"/><path d="M9 20l11 11-2.5 2.5-3.5-3.5-5 5-2.5-2.5 5-5-3.5-3.5Z" fill="#FFF6DF"/></svg><span>ตี</span></button>
 </div>
-<div class="skills" id="skills" aria-hidden="true"><em>สกิล</em><i><b>1</b></i><i><b>2</b></i><i><b>3</b></i><i><b>4</b></i><i><b>5</b></i><i><b>6</b></i></div>
+<div class="skills" id="skills" aria-hidden="true"></div>
 
 <div class="exp"><u id="expU" style="width:0%"></u><i>ค่าประสบการณ์</i><span id="expT">0.00%</span></div>
 </div>
