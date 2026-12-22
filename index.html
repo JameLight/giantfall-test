@@ -4,435 +4,266 @@
 <meta name="claude:search" content="A playable 3D hunting field in Thai for the mobile game TiTanTh, laid out like a classic mobile MMO screen: groups of creatures wander the meadow with names and levels over them, a minimap shows them as dots, the target frame sits at the top, potions and skills sit by the attack button, loot and quest lines appear as you hunt, and an auto button lets the game hunt and drink potions by itself.">
 <link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
-<style>
-/* Lantern & Slate (docs/design-all/codex-design/lantern-slate/tokens.json): warm charcoal slate panels with a thin brass seam,
-   paper text, lantern amber only for what matters now, coral only for strike and danger, blue for dodge and mana */
-:root{--sl:max(12px,env(safe-area-inset-left));--sr:max(12px,env(safe-area-inset-right));--sb:env(safe-area-inset-bottom,0px);--meW:262px;--ink:#1F2933;--slate:#2E2824;--slate2:#3B332E;--panel:#403631;--raised:#51443C;--seam:#8C6B3F;--paper:#EAD9B4;--text:#FFF6DF;--soft:#D9CBB0;--mute:#A99C86;
-  --amber:#F2C45C;--amber2:#C69242;--coral:#D95A48;--coral2:#B74639;--blue:#4E8CC6;--blue2:#376E9F;--moss:#6F8C48}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:#a9d6ee;overflow:hidden}
-body{font:14px/1.45 "IBM Plex Sans Thai","Sukhumvit Set",sans-serif;color:var(--text)}
-.view{position:fixed;inset:0;user-select:none;-webkit-user-select:none}
-canvas#c{width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
-#say{position:absolute;inset:auto 0 48%;text-align:center;font-weight:600;color:#12323d}
-.hp{display:none!important}
-/* one slate: dark warm body, a 1.5px brass seam, a faint top light */
-.p{background:linear-gradient(180deg,rgba(62,53,47,.94),rgba(40,34,30,.94));border:1.5px solid var(--seam);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,236,200,.12),0 3px 8px rgba(20,14,10,.35)}
-.tx{text-shadow:0 0 3px #2a1f17,0 1px 2px #2a1f17}
-button,a.b{font:600 14px/1.2 inherit;font-family:inherit;color:var(--text);background:linear-gradient(180deg,var(--raised),var(--slate2));border:1.5px solid var(--seam);border-radius:12px;min-height:44px;padding:5px 10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;box-shadow:inset 0 1px 0 rgba(255,236,200,.14),0 2px 4px rgba(20,14,10,.35);transition:transform 80ms}
-button:active:not(:disabled){transform:scale(.96)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-button img{display:block;pointer-events:none}
+<link rel="stylesheet" href="ui.css"></head><body>
+<div class="view"><canvas id="c" aria-label="โลกของเกม อสูรเดินอยู่เป็นกลุ่มรอบทุ่ง แตะอสูรเพื่อเดินเข้าไปตี แตะพื้นเพื่อเดิน ลากเพื่อหมุนกล้อง"></canvas><div id="say">กำลังโหลด…</div>
+<div class="wind-lines" aria-hidden="true"></div>
+<div class="map-ov" id="mapOv" aria-hidden="true"><canvas id="mapOvCan" width="440" height="440"></canvas></div>
+<div class="alt-badge" id="altBadge" aria-live="polite"><b id="altVal">สูง 0 ม.</b><span id="altZone" hidden></span></div>
+<div id="tags"></div><div id="pops" aria-hidden="true"></div>
 
-/* names over every creature */
-#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.tag{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:13px;font-weight:700;line-height:1.3;color:#fff;text-shadow:0 0 3px #2a1f17,0 1px 2px #2a1f17}
-.tag.fierce{color:#ffc2b3}.tag small{font-weight:600;color:#f3e7cf;margin-left:3px}
-
-/* me: the face sits on the slate's left end, two thick bars */
-.me{position:absolute;left:var(--sl);top:10px;display:flex;gap:10px;align-items:center;padding:6px 12px 6px 6px;width:var(--meW);border-radius:40px 16px 16px 40px}
-.face{position:relative;width:62px;height:62px;flex:none;border-radius:50%;background:#f2e4c8 url(s/face.png) center/cover;border:3px solid var(--amber2);box-shadow:0 0 0 2px #2a221d,inset 0 0 0 1px rgba(255,255,255,.3)}
-.face b{position:absolute;left:50%;transform:translateX(-50%);bottom:-8px;background:var(--amber);color:#2a1d0c;font-size:12px;border-radius:9px;padding:0 6px;line-height:17px;white-space:nowrap;border:1.5px solid #2a221d}
-.me .w{flex:1}.me .n{font-weight:700;font-size:14px;line-height:1.25;color:var(--paper)}
-.bar{position:relative;height:17px;border-radius:9px;background:#1b1612;margin-top:4px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
-.bar u{position:absolute;inset:0 auto 0 0;background:linear-gradient(180deg,#ec7a66,var(--coral) 55%,var(--coral2));border-radius:9px;transition:width .25s}
-.bar.mp u{background:linear-gradient(180deg,#7fb3e2,var(--blue) 55%,var(--blue2))}
-.bar span{position:relative;display:block;text-align:right;padding-right:8px;font-size:12px;line-height:17px;font-weight:700;text-shadow:0 1px 1px rgba(0,0,0,.55)}
-.bar span i{float:left;font-style:normal;padding-left:8px;color:#fff3dd}
-.pts{position:absolute;left:var(--sl);top:96px;min-height:44px;padding:2px 12px;font:600 14px inherit;border-radius:12px}
-.pts b{display:inline-block;min-width:22px;margin-left:6px;border-radius:8px;background:var(--panel);color:var(--text)}
-.pts:not(.has){display:none}   /* shown only when points wait to be spent (Apple HIG: hide what is not available) */
-.pts.has{border-color:var(--amber)}.pts.has b{background:var(--amber);color:#2a1d0c}
-.set.stat{left:var(--sl);right:auto;top:148px;bottom:auto;width:280px;z-index:5;border-color:var(--amber)}
-.stat.open~.quest,body:has(.stat.open) .quest{visibility:hidden}
-.stat div{align-items:center}.stat div b{margin-left:auto}.stat button{min-width:44px;min-height:44px;border-color:var(--amber);color:var(--amber);font-weight:700}.stat button:disabled{opacity:.4;border-color:#5d5148;color:var(--mute)}
-
-/* quest tracker: a small scroll and two lines */
-.quest{position:absolute;left:var(--sl);top:148px;width:300px;padding:8px 12px 9px 50px;font-size:13px;cursor:pointer;min-height:56px}
-.quest::before{content:"";position:absolute;left:9px;top:10px;width:34px;height:34px;background:url(s/ui/quest.png) center/cover;border-radius:8px}
-.quest #qStep span{line-height:1.4}.quest p b{flex:none;white-space:nowrap}.quest #qSide p{color:var(--mute)}.quest #qSide p b{color:#b9de8a}
-.quest h3{margin:0 0 2px;font-size:13px;color:var(--amber);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.quest #qStepT{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.quest p{margin:0;display:flex;justify-content:space-between;gap:6px;color:var(--soft)}.quest p b{color:var(--text)}
-.quest p.done b{color:#b9de8a}
-
-/* target frame: ◀ name + amber bar ▶ ✕ */
-.tgt{--tw:clamp(250px,calc(100vw - 2 * (var(--sl) + var(--meW) + 8px)),360px);position:absolute;left:max(calc(50% - var(--tw) / 2),calc(var(--sl) + var(--meW) + 8px));top:10px;width:var(--tw);display:none;align-items:center;gap:6px;padding:6px}
-.tgt .body{flex:1;min-width:0;padding:0 4px}
-.tgt .n{display:flex;justify-content:space-between;font-weight:700;font-size:14px;line-height:1.3;color:var(--paper)}.tgt .n small{font-weight:600;color:var(--mute);font-size:13px}
-.tgt.fierce .n span{color:#ffb7a6}
-.tgt .bar{height:15px;margin-top:3px}.tgt .bar span{line-height:15px}
-.tgt .bar u{background:linear-gradient(180deg,#f9d98a,var(--amber) 55%,var(--amber2))}
-.tgt button{min-width:46px;min-height:46px;padding:0;font-size:17px;line-height:1;color:var(--paper)}
-.tgt.none .body .bar{visibility:hidden}.tgt.none #tgtX,.tgt.none #tgtBack{display:none}
-
-/* minimap + menu */
-.mapbox{position:absolute;right:var(--sr);top:10px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.mini{position:relative;width:118px;height:118px;border-radius:50%;background:#5f8f3e;border:5px solid #2e2824;overflow:hidden;box-shadow:0 0 0 1.5px var(--seam),0 3px 8px rgba(20,14,10,.4)}
-.mini canvas{width:100%;height:100%;display:block}
-.area{font-size:13px;font-weight:600;padding:1px 12px;border-radius:999px;color:var(--paper)}
-.menu{display:flex;gap:6px;padding-bottom:18px;position:relative}
-/* one menu button holds what is not needed every second (Ragnarok M "More", Honkai Star Rail phone button): auto stays out, the rest opens beside it */
-.more{position:absolute;right:calc(100% + 6px);top:0;display:flex;gap:6px;padding:2px 5px 20px;border-radius:14px;z-index:7}.more[hidden]{display:none}
-.menu .burger{display:block;width:26px;height:20px;background:linear-gradient(var(--paper),var(--paper)) 0 0/100% 3px no-repeat,linear-gradient(var(--paper),var(--paper)) 0 50%/100% 3px no-repeat,linear-gradient(var(--paper),var(--paper)) 0 100%/100% 3px no-repeat;border-radius:2px}
-#moreBtn[aria-expanded=true]{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber)}   /* the labels hang below the buttons: count them in the box, so name tags keep off them */
-.menu button{width:52px;height:52px;min-height:0;padding:3px;border-radius:12px;position:relative}
-.menu button img{width:44px;height:44px;border-radius:9px}
-.menu button.shop:disabled{cursor:default}.menu button.shop:disabled img{filter:grayscale(.85) brightness(.7)}
-.menu button .lb{position:absolute;inset:auto -4px -18px;font-size:12px;line-height:1.45;text-align:center;font-weight:600;color:var(--text);text-shadow:0 0 3px #2a1f17,0 1px 2px #2a1f17;white-space:nowrap;pointer-events:none}
-
-/* bag + camp shop panels */
-.pan{position:absolute;top:10px;display:none;flex-direction:column;gap:8px;padding:10px 12px 12px;z-index:6;max-height:calc(100% - 28px);border-radius:20px}
-.pan.open{display:flex}
-.pan header{display:flex;align-items:center;gap:8px}.pan h2{margin:0;font-size:17px;line-height:1.4;flex:1;white-space:nowrap;color:var(--paper)}.pan h2 small{font-size:13px;font-weight:600;color:var(--mute);margin-left:6px}
-.pan .gold{font-size:14px;font-weight:600;color:var(--amber);white-space:nowrap}.pan .x{min-height:44px;min-width:56px;padding:3px 12px}
-.bagp{right:var(--sr);width:316px}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-.grid button{min-height:0;height:46px;padding:0;position:relative;border-radius:10px;background:#1f1a16;border-color:#4d4038;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
-.grid button.empty{cursor:default}
-.grid button img{width:40px;height:40px;border-radius:8px}
-.grid button em{position:absolute;right:3px;bottom:0;font-style:normal;font-size:12px;line-height:1.4;font-weight:700;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}
-.grid button[aria-pressed=true]{border:2px solid var(--amber)}
-.info{margin:0;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;line-height:1.45;color:var(--soft);border-top:1px solid #4d4038;padding-top:8px}
-.info button{min-height:44px;padding:3px 16px;border-color:var(--amber);color:var(--amber)}
-.shopp{left:50%;transform:translateX(-50%);width:min(370px,48vw)}
-body:has(#bagp.open) .shopp{left:auto;right:336px;transform:none}
-.tabs{display:flex;gap:6px}.tabs button{flex:1;min-height:44px}.tabs button[aria-selected=true]{background:var(--amber);color:#2a1d0c;border-color:var(--amber)}
-#shopList{list-style:none;margin:0;padding:0;overflow:auto;display:flex;flex-direction:column;gap:5px}
-#shopList li{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:12px;background:#1f1a16}
-#shopList li i{width:36px;display:flex;justify-content:center;flex:none}#shopList li i img{width:36px;height:36px;border-radius:8px}
-#shopList li span{flex:1;display:flex;flex-direction:column;line-height:1.35}#shopList li b{font-size:14px}#shopList li small{font-size:12px;color:var(--mute)}
-#shopList li button{min-height:44px;padding:3px 10px;font-size:13px;flex:none}
-#shopList li.none{color:var(--mute);font-size:13px;line-height:1.5;padding:8px}
-.tag.npc,.tag.gate{pointer-events:auto;cursor:pointer;color:#fff3d6;text-align:center;min-height:44px;min-width:64px;padding:3px 10px;border-radius:12px;background:rgba(46,40,36,.72);border:1px solid rgba(140,107,63,.8);display:flex;flex-direction:column;justify-content:flex-end}
-.tag.npc small,.tag.gate small{margin:0;font-size:12px}
-.tag.npc i{display:none;font-style:normal;font-size:12px;font-weight:700;color:#2a1d0c;background:var(--amber);border-radius:6px;padding:0 6px;align-self:center;margin-bottom:1px}
-.tag.npc.ask i{display:block}.tag.npc.ask{box-shadow:0 0 0 2px var(--amber)}
-.tag.gate{color:#d8efff;background:rgba(40,62,84,.75);border-color:#7fb3e2}.tag.stone{color:#efe0ff}
-.tag.boss{color:#ff9f8f;font-size:15px}
-/* the quest arrow over the hero */
-#arrow{position:absolute;display:none;pointer-events:none;transform:translate(-50%,-50%);z-index:2}
-#arrow svg{display:block;filter:drop-shadow(0 1px 2px #0008)}
-#arrow span{position:absolute;left:50%;top:32px;transform:translateX(-50%);font-size:12px;font-weight:700;color:#ffe3a3;white-space:nowrap;text-shadow:0 0 3px #1b1206,0 1px 2px #1b1206}
-/* talk, warp stone, quest log */
-.talk,.warp,.qlog{left:50%;transform:translateX(-50%);width:min(420px,54vw)}
-.qlog{width:min(450px,58vw)}
-.talk,.warp,.qlog{max-height:calc(100% - 100px)}   /* end above the quick slots */
-.rows li{padding-top:2px;padding-bottom:2px}
-.talk .say{margin:0;font-size:14px;line-height:1.6;color:#2b2118;background:var(--paper);border-radius:12px;padding:8px 11px}
-.talk .do{display:flex;flex-direction:column;gap:6px;overflow:auto}
-.talk .do button{min-height:44px;justify-content:flex-start;text-align:left;line-height:1.4;padding:5px 12px}
-.talk .do button.main{background:var(--amber);color:#2a1d0c;border-color:var(--amber)}.talk .do button.main:disabled{background:var(--slate2);color:var(--mute);border-color:#4d4038}
-.talk .do button.side{border-color:var(--moss)}
-.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;overflow:auto}
-.rows li{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 10px;border-radius:12px;background:#1f1a16}
-.rows li span{flex:1;display:flex;flex-direction:column;line-height:1.35}.rows li b{font-size:14px}.rows li small{font-size:12px;color:var(--mute)}
-.rows li button{min-height:44px;min-width:72px;flex:none}
-.qlog .body{overflow:auto;display:flex;flex-direction:column;gap:5px;font-size:14px;line-height:1.55}
-.qlog h3{margin:0;font-size:15px;color:var(--amber)}.qlog h4{margin:6px 0 0;font-size:13px;color:var(--mute);border-top:1px solid #4d4038;padding-top:6px}
-.qlog p{margin:0}.qlog p.story{color:var(--soft)}.qlog p.wait{color:#ffd58a}.qlog p.gift{color:var(--amber)}
-.qlog ol,.qlog ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:2px;color:var(--mute)}
-.qlog li.now{color:var(--text);font-weight:600}.qlog li.did{color:#b9de8a}
-/* loading between areas */
-.load{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#241e1a;z-index:20}
-.load.open{display:flex}
-.load div{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text)}
-.load small{font-size:13px;color:var(--mute)}.load b{font-size:22px;color:var(--amber)}.load span{font-size:13px;color:var(--soft)}
-
-/* loot + system lines */
-.log{position:absolute;left:31%;transform:translateX(-50%);bottom:118px;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;width:min(360px,70vw)}
-.log div{font-size:13px;padding:1px 12px;border-radius:9px;background:rgba(46,40,36,.78);transition:opacity .6s}
-.log .m{color:var(--mute)}.log .c{color:#ffb347;font-weight:700}.log .g{color:var(--amber)}.log .q{color:#b9de8a}.log .s{color:var(--soft)}
-
-/* quick slots: one slate tray left of dodge (attack cluster 168px wide + 16px edge + 12px gap), the left of the screen stays free for the stick */
-.slots{position:absolute;right:calc(var(--sr) + 184px);bottom:calc(18px + var(--sb));display:flex;gap:6px;padding:6px;border-radius:16px}
-.slots button:not([id]){display:none}   /* empty slots stay hidden until something can go in them */
-.slots button{width:58px;height:58px;min-height:0;padding:2px;flex-direction:column;gap:0;position:relative;border-radius:12px}
-.slots button img{width:50px;height:50px;border-radius:9px}
-.slots button em{position:absolute;right:3px;top:1px;font-style:normal;font-size:12px;font-weight:700;color:#fff;text-shadow:0 0 2px #000,0 0 3px #000}
-.slots button .lb{position:absolute;inset:auto 0 1px;font-size:12px;font-weight:600;line-height:1.2;color:#fff;text-shadow:0 0 2px #000,0 0 3px #000}
-.slots button:disabled img{opacity:.45}
-
-/* attack cluster: strike (88) in the corner, dodge (66) to its left (01-COMBAT.md part 12) */
-.act{position:absolute;right:calc(var(--sr) + 4px);bottom:calc(16px + var(--sb));width:168px;height:88px}
-.act button{position:absolute;border-radius:50%;padding:0;flex-direction:column;gap:0;font-size:13px;line-height:1.1}
-.act svg{display:block;pointer-events:none}
-.act .hit{right:0;bottom:0;width:88px;height:88px;background:radial-gradient(circle at 50% 35%,#ec7a66,var(--coral) 60%,var(--coral2));border:4px solid #f3d7b4;box-shadow:0 0 0 2px #6b2a1c,0 4px 10px rgba(60,20,10,.45);color:var(--text);font-size:15px;font-weight:700}
-/* after a perfect dodge the strike button is the counter button for a moment */
-.act .hit.counter{background:radial-gradient(circle at 50% 35%,#fff8e6,#f3dfb4 60%,#d9bd84);border-color:var(--amber);color:#2a1d0c;box-shadow:0 0 0 4px rgba(242,196,92,.5),0 0 22px #f2c45c}
-.act .hit.counter svg path{fill:#2a1d0c}
-.act .dodge{right:100px;bottom:4px;width:66px;height:66px;background:radial-gradient(circle at 50% 35%,#7fb3e2,var(--blue) 60%,var(--blue2));border:3px solid #d8e7f3;box-shadow:0 0 0 2px #1d3a55,0 4px 8px rgba(20,30,50,.4);font-size:13px;font-weight:700}
-.act .dodge span{display:flex;gap:5px;margin-top:2px}.act .dodge i{width:7px;height:7px;border-radius:50%;background:#fff6df;border:1px solid #1d3a55}
-.act .dodge[data-b="1"] i:nth-child(2),.act .dodge[data-b="0"] i{background:transparent;border-color:#a9c4dc}
-.act .dodge[data-b="0"]{background:#5b6670;border-color:#a9b4bd;color:#e5e9ec}
-/* the floating stick: appears where a finger lands on the left of the screen */
-.joy{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid rgba(255,246,223,.6);background:rgba(46,40,36,.28);display:none;pointer-events:none}
-.joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(255,246,223,.8)}
-/* a perfect dodge: the screen's edge flashes once */
-.edge{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 70px 18px #ffe9b0}
-.edge.on{animation:edge .45s ease-out}@keyframes edge{0%{opacity:.95}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.edge.on{animation-duration:.01s}}
-/* the skill row: six places over the fight cluster, keys 1-6. No skill is made yet, so the places are faint frosted marks, not buttons */
-.skills{position:absolute;right:calc(var(--sr) + 4px);bottom:calc(124px + var(--sb));display:flex;align-items:center;gap:9px;pointer-events:none}
-.skills em{font-style:normal;font-size:13px;font-weight:700;color:var(--text);text-shadow:0 0 3px #2a1f17}
-.skills i{position:relative;width:58px;height:58px;border-radius:12px;border:1.5px solid rgba(255,246,223,.42);background:rgba(255,246,223,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-.skills i b{position:absolute;left:6px;top:2px;font-size:12px;font-weight:700;color:rgba(255,246,223,.75)}
-body:has(#bagp.open) .skills,body:has(.set.open) .skills{visibility:hidden}   /* a panel reaches down over the skill row on a landscape phone */
-/* auto sits in the menu row, small: a helper, not the main button */
-#auto[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber),0 0 12px rgba(242,196,92,.6)}
-#auto[aria-pressed=true]::after{content:"";position:absolute;inset:-6px;border-radius:15px;border:2px dashed var(--amber);opacity:.6;animation:spin 2.4s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#auto::after{animation:none!important}}
-#auto small{display:none}
-/* the helper's thin line under the target frame */
-.autobar{position:absolute;left:50%;transform:translateX(-50%);top:76px;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#2a1d0c;background:rgba(242,196,92,.94);display:none;pointer-events:none;white-space:nowrap}
-.autobar.on{display:block}.autobar.wait{background:rgba(234,217,180,.94)}
-/* fallen: what hit the hero, how to read it next time, what was lost, and the way back */
-.death{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(36,30,26,.5);z-index:8}
-.death.open{display:flex}
-.me.low{box-shadow:0 0 0 2px var(--coral),0 0 14px rgba(217,90,72,.6)}   /* blood under 30% while playing by hand */
-.death div{width:min(380px,88vw);padding:16px 18px;display:flex;flex-direction:column;gap:9px;text-align:center;background:linear-gradient(180deg,#3e352f,#2b2420);border:1.5px solid var(--seam);border-radius:20px}
-.death h2{margin:0;font-size:19px;color:#ffb7a6}.death p{margin:0;font-size:14px;line-height:1.55;color:var(--soft)}.death p.lost{color:var(--amber)}
-.death button[hidden]{display:none}.death button{min-height:48px;font-size:15px}.death button.main{background:var(--amber);color:#2a1d0c;border-color:var(--amber)}
-.set{position:absolute;right:var(--sr);top:246px;width:270px;padding:12px 14px;display:none;flex-direction:column;gap:6px;max-height:calc(100% - 256px);overflow:auto;z-index:6}
-.set.open{display:flex}
-.set h2{margin:0;font-size:15px;color:var(--paper)}
-.set div{display:flex;justify-content:space-between;gap:8px;font-size:13px}.set div span{color:var(--mute)}
-.set .views{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.set .snd{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.set .snd button{min-height:44px;font-size:14px;justify-content:center;gap:6px}.set .snd button[aria-pressed=true]{background:var(--amber);color:#2a1d0c;border-color:var(--amber)}.set .views button{min-height:44px;font-size:14px}.set .views button[aria-pressed=true]{background:var(--amber);color:#2a1d0c;border-color:var(--amber)}
-.set p.vhelp{border:0;padding:0;margin:0 0 6px}
-.set p{margin:2px 0 0;font-size:12px;color:var(--mute);border-top:1px solid #4d4038;padding-top:6px}
-
-/* exp line */
-.exp{position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(36,30,26,.8)}
-.exp u{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--amber2),var(--amber));transition:width .4s}
-.exp span,.exp i{display:none}
-.hint{position:absolute;left:50%;transform:translateX(-50%);top:70px;padding:4px 14px;font-size:13px;border-radius:999px;background:rgba(46,40,36,.82);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .8s;pointer-events:none}
-
-@media (max-width:760px){.quest{display:none}.talk,.warp,.qlog{width:min(420px,92vw)}.slots button:nth-child(n+5){display:none}.log{bottom:104px}}
-@media (max-width:560px){.me{width:190px;padding:4px 8px 4px 4px}.face{width:46px;height:46px}.me .n{font-size:13px}.mini{width:88px;height:88px}.menu .more{right:0;top:100%;padding-top:7px;flex-wrap:wrap;justify-content:flex-end;width:186px;row-gap:22px}.menu button{width:50px;height:50px}.menu button img{width:42px;height:42px}
-  .tgt{top:auto;bottom:calc(104px + var(--sb));left:90px;--tw:calc(100vw - 102px)}.autobar{top:auto;bottom:calc(172px + var(--sb))}.act{transform:scale(.86);transform-origin:right bottom}.slots{left:10px;right:auto;bottom:22px;flex-direction:column}.slots button{width:54px;height:54px}.slots button img{width:46px;height:46px}.log{left:50%;bottom:440px;width:80vw}.set{top:284px}.hint{display:none}
-  .skills{bottom:112px;display:grid;grid-template-columns:repeat(3,48px);gap:8px}.skills em{display:none}.skills i{width:48px;height:48px}}
-@media (max-height:430px){.me{top:8px}.pts{top:93px}.quest{top:145px;width:300px;font-size:12.5px}.set.stat{top:145px}.log{bottom:96px}.mini{width:88px;height:88px}.mapbox{top:8px;gap:8px}.set{top:226px;max-height:calc(100% - 236px)}.tgt{top:8px}
-  .slots{bottom:calc(12px + var(--sb))}.act{bottom:calc(12px + var(--sb))}.skills{bottom:calc(112px + var(--sb));gap:7px}.skills i{width:46px;height:46px}}
-/* the skill row is still empty: where it would sit over the hero (a short, narrow landscape phone) it waits until a skill exists, like the empty quick slots */
-/* the skill row (client/src/skillbar.js): learned skills only; it waits hidden until one is learned, like the empty quick slots */
-.skills{display:none;pointer-events:auto}.skills.has{display:flex}
-.skills .sk{position:relative;width:58px;height:58px;min-height:0;padding:0;border-radius:12px;border:1.5px solid rgba(255,246,223,.55);background:rgba(40,34,30,.55);overflow:hidden}
-.skills .sk img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.skills .sk b{position:absolute;left:4px;top:1px;font-size:12px;font-weight:800;color:#fff;text-shadow:0 0 2px #000,0 0 3px #000;pointer-events:none}
-.skills .sk .lb{position:absolute;inset:auto 0 0;font-size:11px;font-weight:700;line-height:1.35;color:#fff;background:rgba(30,24,20,.55);text-align:center;white-space:nowrap;overflow:hidden;pointer-events:none}
-.skills .sk .cd{position:absolute;inset:0;background:conic-gradient(rgba(20,14,10,.62) var(--cd,0deg),transparent 0);pointer-events:none}
-.skills .sk.low img{filter:saturate(.25) brightness(.6)}
-.skills .sk.combo{border-color:var(--amber);box-shadow:0 0 0 2px rgba(242,196,92,.55),0 0 14px #f2c45c}
-.skills .sk.charging{border-color:#fff6df;box-shadow:0 0 0 2px rgba(255,246,223,.6),0 0 16px #fff6df}
-.skills .sk.aura{width:46px;height:46px;border-radius:50%}.skills .sk.aura .lb{font-size:10px}
-.skills .sk.aura.on{border-color:#fff6df;box-shadow:0 0 12px rgba(255,246,223,.8)}
-.skills .pg{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font-size:12px;font-weight:700}
-@media (max-height:500px){.skills{bottom:calc(98px + var(--sb));gap:6px}.skills .sk{width:50px;height:50px}.skills .sk .lb{display:none}.skills .sk.aura{width:44px;height:44px}}
-/* the skill panel: what each skill does, its rank, and a button to learn the next rank */
-.skillp{left:50%;transform:translateX(-50%);width:min(460px,60vw);max-height:calc(100% - 100px)}
-.skillp header{display:flex;align-items:center;justify-content:space-between;gap:8px}.skillp h2{margin:0;font-size:16px}.skillp h2 b{color:var(--amber)}
-.skillp .who{margin:0;font-size:13px;color:var(--soft)}
-.skillp .sl{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:6px}
-.skillp h3{margin:6px 0 0;font-size:14px;color:var(--amber)}
-.srow{display:grid;grid-template-columns:44px 1fr auto;gap:9px;align-items:center;padding:4px 0;border-bottom:1px solid #4d4038}
-.srow img{border-radius:9px}.srow small{color:var(--mute);font-size:12px}
-.srow p{margin:1px 0 0;font-size:12.5px;line-height:1.5;color:var(--soft)}.srow p.cb{color:#f3d7b4}.srow p.nd{color:#ffb4a8}
-.srow button{min-width:56px;min-height:44px;border-color:var(--amber);color:var(--amber);font-weight:700}
-@media (max-height:360px){.quest{display:none}}
-body:has(#pts:not(.has)) .quest,body:has(#pts:not(.has)) .set.stat{top:96px}
-@media (max-height:430px){body:has(#pts:not(.has)) .quest{top:93px}#qSide{display:none}}
-/* landscape phone: sizes follow 10 popular mobile games measured on a grid (docs/layer0/HUD-RESEARCH.md):
-   main attack 12-20% of screen height (median about 15%), other round buttons 8-13%, quick items 7-9%,
-   self card no wider than about 19% of the screen, panels see-through or none */
-@media (max-height:500px){
-:root{--meW:206px}
-.me{padding:4px 10px 4px 4px;gap:8px}
-.face{width:48px;height:48px;border-width:2px}
-.me .n{font-size:13px;line-height:1.2}
-.bar{height:15px;margin-top:3px}.bar span{line-height:15px}
-.pts{top:79px}
-.quest{top:131px;width:258px;padding:6px 10px 7px 44px;min-height:0;background:rgba(40,34,30,.66);border-color:rgba(255,236,200,.14);box-shadow:none}
-.set.stat{top:131px}
-body:has(#pts:not(.has)) .quest,body:has(#pts:not(.has)) .set.stat{top:79px}
-.slots{right:calc(var(--sr) + 152px);background:none;border-color:transparent;box-shadow:none;padding:0;gap:6px}
-.slots button{width:46px;height:46px}
-.slots button img{width:40px;height:40px}
-.slots button .lb{display:none}
-.act{width:140px;height:72px}
-.act .hit{width:72px;height:72px;border-width:3px}
-.act .hit svg{width:32px;height:32px}
-.act .dodge{width:54px;height:54px;right:82px;bottom:2px}
-.menu button{width:44px;height:44px;padding:2px}
-.menu button img{width:38px;height:38px}
-}
-/* red dot: Menu shows one when an entry inside holds something new; the entry itself says ใหม่ (client/src/dots.js) */
-.menu button[data-dot]::after{content:'';position:absolute;top:-3px;right:-3px;width:13px;height:13px;border-radius:50%;background:#e0503c;border:2px solid #2a1d17;pointer-events:none}
-.more button[data-dot]::after{content:'ใหม่';width:auto;height:auto;top:-8px;right:-6px;padding:0 5px;border-radius:9px;font-size:12px;font-weight:700;line-height:17px;color:#fff}
-.menu .qm{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#4a3e35,#2c241f);border:2px solid var(--amber2);color:var(--amber);font-size:23px;font-weight:800;line-height:1;font-style:normal}
-.guide h3{margin:4px 0 0;font-size:14px;color:var(--amber)}.guide p{margin:0;color:var(--soft)}
-/* the first new item: a ring on Menu, then on Bag, once */
-.coach{position:absolute;z-index:8;pointer-events:none;width:0;height:0}
-.coach[hidden]{display:none}
-.coach i{position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;border:3px solid var(--amber);box-shadow:0 0 14px var(--amber);animation:coach 1.2s ease-in-out infinite}
-.coach p{position:absolute;right:-20px;top:40px;margin:0;padding:5px 12px;white-space:nowrap;font-size:13px;font-weight:600;border-radius:12px;background:rgba(46,40,36,.94);border:1.5px solid var(--amber);color:var(--text)}
-@keyframes coach{50%{transform:scale(1.12);opacity:.7}}
-/* points waiting for the first time: the button breathes until it is opened once */
-.pts.has.first{animation:ptsPulse 1.6s ease-in-out infinite}@keyframes ptsPulse{50%{box-shadow:0 0 0 3px var(--amber),0 0 16px var(--amber)}}
-@media (prefers-reduced-motion:reduce){.coach i,.pts.has.first{animation:none}}
-/* quick items: red stays out, blue and bread wait behind the arrow (Epic: no more than 5-6 controls at once) */
-.slots:not(.open) #useBlue,.slots:not(.open) #useFood{display:none}
-.slots .more1{width:44px;min-width:44px}
-.slots .chev{display:block;width:0;height:0;border-style:solid;border-width:9px 12px 9px 0;border-color:transparent var(--paper) transparent transparent}
-.slots.open .chev{border-width:9px 0 9px 12px;border-color:transparent transparent transparent var(--paper)}
-@media (max-width:560px){.slots .chev{border-width:0 9px 12px 9px;border-color:transparent transparent var(--paper)}.slots.open .chev{border-width:12px 9px 0 9px;border-color:var(--paper) transparent transparent}}
-/* worn gear: six slots above the bag (rules/wear.js) */
-.worn{display:flex;flex-direction:column;gap:4px;border-bottom:1px solid #4d4038;padding-bottom:7px}
-.wsum{margin:0;font-size:13px;line-height:1.4;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wsum b{color:var(--amber);font-weight:700}
-.wrow{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-.wrow button{min-height:0;height:46px;padding:0;position:relative;border-radius:10px;background:#2a221c;border-color:#6b5a4a}
-.wrow button img{width:40px;height:40px;border-radius:8px}
-.wrow button.empty span{font-size:11px;line-height:1.2;color:var(--mute)}
-.grid button em.tier,i em.tier{left:2px;right:auto;top:0;bottom:auto;position:absolute;font-style:normal;font-size:11px;line-height:1.3;font-weight:800;color:#ffe9b8;text-shadow:0 0 2px #000,0 0 2px #000}.rows li>i{position:relative}
-.wrow button em,.grid button em.up{position:absolute;right:3px;bottom:0;font-style:normal;font-size:12px;line-height:1.4;font-weight:800;color:#ffd58a;text-shadow:0 0 2px #000,0 0 2px #000}
-.wrow button[aria-pressed=true]{border:2px solid var(--amber)}
-.bagp .grid{overflow:auto;min-height:0;flex:1 1 auto;grid-auto-rows:46px}
-.grid button.low img{opacity:.55}
-.info .stats{display:flex;flex-direction:column;line-height:1.4}.info .stats small{font-size:12px;color:var(--mute)}.info .stats small.up{color:#b9de8a}.info .stats small.dn{color:#ffb4a8}
-.info .btns{display:flex;gap:6px;flex:none}.info button{min-height:44px;padding:3px 12px}
-.smith header h2{flex:none}.smith header h2 small{display:block;margin:0;line-height:1.2}.smith header .tabs{flex:1}.smith header .tabs button{padding:3px 8px}
-.smith .rows li.note{background:none;color:var(--soft);font-size:13px;line-height:1.5;padding:4px 6px}
-.smith .rows li i{width:40px;display:flex;justify-content:center;flex:none;font-style:normal}.smith .rows li i img{width:40px;height:40px;border-radius:8px}
-.smith .rows li small.short{color:#ffb4a8}
-.info button:disabled,.rows li button:disabled,#shopList li button:disabled{opacity:.45;cursor:default}
-</style></head><body>
-<div class="view"><canvas id="c" aria-label="โลกของเกม มอนเดินอยู่เป็นกลุ่มรอบทุ่ง แตะมอนเพื่อเดินเข้าไปตี แตะพื้นเพื่อเดิน ลากเพื่อหมุนกล้อง"></canvas><div id="say">กำลังโหลด…</div>
-<div id="tags"></div>
-
-<div class="me p"><div class="face" role="img" aria-label="หน้าฮีโร่"><b id="lv">Lv 1</b></div><div class="w">
-<div class="n" id="who">ผู้เริ่มต้น</div>
-<div class="bar"><u id="hpU" style="width:100%"></u><span><i>เลือด</i><b id="hpT">420 / 420</b></span></div>
-<div class="bar mp"><u id="mpU" style="width:100%"></u><span><i>มานา</i><b id="mpT">160 / 160</b></span></div>
+<div class="me p"><div class="face" role="img" aria-label="หน้าผู้บำเพ็ญเซียน"><b id="lv">ขั้น 1</b></div><div class="w">
+<div class="n" id="who">ศิษย์เบ็ดเตล็ด · ปราณก่อเกิด</div>
+<div class="bar"><u id="hpU" style="width:100%"></u><span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2 2.2 8.7A3.8 3.8 0 0 1 7.6 3.4L8 3.8l.4-.4a3.8 3.8 0 0 1 5.4 5.3Z" fill="#ffd9d2"/></svg>โลหิต</i><b id="hpT">420 / 420</b></span></div>
+<div class="bar mp"><u id="mpU" style="width:100%"></u><span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5C5.2 5.4 3.5 7.9 3.5 10.3a4.5 4.5 0 0 0 9 0C12.5 7.9 10.8 5.4 8 1.5Z" fill="#d9eeff"/></svg>ปราณ</i><b id="mpT">160 / 160</b></span></div>
 </div></div>
-<button type="button" class="pts" id="pts" aria-expanded="false" aria-controls="stat">ค่าพลัง <b id="ptsN">0</b></button>
+<button type="button" class="pts" id="pts" aria-expanded="false" aria-controls="stat" aria-label="มีแต้มค่าพลังให้ลง"><img src="a/ui/dantian-diagram.png?v=xian4" alt=""><b id="ptsN">0</b></button>
 
-<div class="quest p" id="quest" role="button" tabindex="0" aria-label="ภารกิจที่ทำอยู่ แตะเพื่อเปิดสมุดภารกิจ">
+<div class="quest p" id="quest" role="button" tabindex="0" aria-label="ภารกิจที่ทำอยู่ แตะเพื่อนำทางอัตโนมัติ">
 <h3 id="qName">ภารกิจ</h3>
 <p id="qStep"><span id="qStepT"></span><b id="qStepN"></b></p>
 <div id="qSide"></div>
+<i class="qgo" aria-hidden="true">›</i>
 </div>
-<div id="arrow" aria-hidden="true"><svg width="34" height="34" viewBox="-17 -17 34 34"><path d="M15 0L-7 -10L-3 0L-7 10Z" fill="#F2C45C" stroke="#2a1d0c" stroke-width="2" stroke-linejoin="round"/></svg><span id="arrowT"></span></div>
+<div class="zban" id="zoneBanner" aria-live="polite"><b id="zbName"></b><small id="zbSub"></small></div>
+<div class="esp-hud" id="esportsHud" aria-live="polite">
+<div class="esp-top"><div class="esp-card jade"><img class="esp-face" src="a/icons/ui/hud_hero_portrait.png" alt=""><div class="esp-in"><div class="row"><span>คุณ</span><span class="esp-pips" id="espPPips"><i class="on"></i><i class="on"></i><i class="on"></i></span></div><div class="esp-bar hp"><u id="espPHp" style="width:100%"></u></div><div class="esp-bar sh"><u id="espPSh" style="width:100%"></u></div></div><b class="esp-score" id="espPScore">0</b></div><div class="esp-clock"><strong id="espClock">01:30</strong><small id="espRound">ยก 1</small></div><div class="esp-card crim"><img class="esp-face" src="a/icons/npcs/npc_scout.png" alt=""><div class="esp-in"><div class="row"><span>ศิษย์สำนักอัคคี</span><span class="esp-pips" id="espEPips"><i class="on"></i><i class="on"></i><i class="on"></i></span></div><div class="esp-bar hp"><u id="espEHp" style="width:100%"></u></div><div class="esp-bar sh"><u id="espESh" style="width:100%"></u></div></div><b class="esp-score" id="espEScore">0</b></div></div>
+<div class="esp-call gold" id="espCallout"></div>
+<div class="esp-leg"><button type="button" id="espRematch">เริ่มใหม่</button><button type="button" id="espExit">ออก</button></div>
+</div>
 
 <div class="tgt p" id="tgt"><button type="button" id="tgtBack" aria-label="เป้าก่อนหน้า (Shift+Tab)">◀</button><div class="body" aria-live="polite"><div class="n"><span id="tgtN">—</span><small id="tgtL"></small></div>
 <div class="bar"><u id="tgtU" style="width:100%"></u><span><b id="tgtT"></b></span></div></div><button type="button" id="tgtNext" aria-label="เป้าถัดไป (Tab)">▶</button><button type="button" id="tgtX" aria-label="ปล่อยเป้า (Esc)">✕</button></div>
 
 <div class="mapbox">
-<div class="mini" aria-label="แผนที่ย่อ จุดเหลืองคือมอน จุดแดงคือมอนที่ตีก่อน วงฟ้าคือประตู สี่เหลี่ยมฟ้าคือคน ข้าวหลามตัดสีทองคือเป้าภารกิจ ลูกศรขาวคือเรา"><canvas id="mini" width="236" height="236"></canvas></div>
-<div class="area p"><span id="areaN">ทุ่งรุ่งอรุณ</span> · <span id="cnt">0</span></div>
-<div class="menu"><div class="more p" id="moreP" hidden><button type="button" id="skillBtn" aria-label="สกิล" aria-expanded="false" aria-controls="skillp"><img src="s/ui/skills.png" alt="" width="44" height="44"><span class="lb">สกิล</span></button><button type="button" id="questBtn" aria-label="ภารกิจ" aria-expanded="false" aria-controls="qlog"><img src="s/ui/quest.png" alt="" width="44" height="44"><span class="lb">ภารกิจ</span></button><button type="button" id="bagBtn" aria-label="กระเป๋า" aria-expanded="false" aria-controls="bagp"><img src="s/ui/bag.png" alt="" width="44" height="44"><span class="lb">กระเป๋า</span></button><button type="button" id="shopBtn" class="shop" aria-label="ร้านค้า" aria-expanded="false" aria-controls="shopp" disabled title="ร้านค้าอยู่ที่เมือง"><img src="s/ui/shop.png" alt="" width="44" height="44"><span class="lb">ร้านค้า</span></button><button type="button" id="useHome" aria-label="กลับเมือง" disabled title="อยู่ในเมืองแล้ว"><img src="s/ui/home.png" alt="" width="50" height="50"><span class="lb">กลับเมือง</span></button><button type="button" id="guideBtn" aria-label="วิธีเล่น" aria-expanded="false" aria-controls="guide"><i class="qm" aria-hidden="true">?</i><span class="lb">วิธีเล่น</span></button><button type="button" id="gear" aria-label="ตั้งค่า" aria-expanded="false" aria-controls="set"><img src="s/ui/settings.png" alt="" width="44" height="44"><span class="lb">ตั้งค่า</span></button></div><button type="button" id="auto" aria-label="ออโต้" aria-pressed="false"><img src="s/ui/auto.png" alt="" width="44" height="44"><span class="lb">ออโต้</span><small id="autoS">แตะเปิด</small></button><button type="button" id="moreBtn" aria-label="เมนู" aria-expanded="false" aria-controls="moreP"><i class="burger" aria-hidden="true"></i><span class="lb">เมนู</span></button></div>
+<div class="mini" id="miniBtn" role="button" tabindex="0" aria-label="แผนที่ย่อ แตะเพื่อเปิดแผนที่เมืองและโลก"><canvas id="mini" width="236" height="236"></canvas></div>
+<div class="area p"><span id="areaN">สำนักประตูรุ่ง</span> · <span id="cnt">ปลอดภัย</span> · <span id="skyN">ฟ้าใส</span></div>
+
+<i class="mini-ring" aria-hidden="true"></i><div class="menu"><button type="button" id="auto" aria-label="ฝึกออโต้" aria-pressed="false"><img src="a/icons/ui/act_auto.png" alt="" width="44" height="44"><span class="lb">ออโต้</span><small id="autoS">แตะเปิด</small></button><button type="button" id="moreBtn" aria-label="เมนู" aria-expanded="false" aria-controls="moreP"><img src="a/icons/ui/act_menu.png" alt="" width="44" height="44"><span class="lb">เมนู</span></button></div>
 </div>
+<div class="more p" id="moreP" hidden><header><h2>เมนู</h2><button type="button" class="x" id="moreX" aria-label="ปิดเมนู">✕</button></header><div class="more-grid"><button type="button" id="skillBtn" aria-label="เคล็ดวิชา" aria-expanded="false" aria-controls="skillp"><img src="a/icons/skills/sw_chain.png" alt="" width="44" height="44"><span class="lb">วิชา</span></button><button type="button" id="questBtn" aria-label="ภารกิจสำนัก" aria-expanded="false" aria-controls="qlog"><img src="a/icons/ui/hud_quest.png" alt="" width="44" height="44"><span class="lb">ภารกิจ</span></button><button type="button" id="bagBtn" aria-label="ถุงเฉียนคุน" aria-expanded="false" aria-controls="bagp"><img src="a/icons/ui/hud_bag.png" alt="" width="44" height="44"><span class="lb">ถุงเฉียนคุน</span></button><button type="button" id="statBtn" aria-label="ค่าพลัง"><img src="a/ui/meridian-str.png" alt="" width="48" height="48"><span class="lb">ค่าพลัง</span></button><button type="button" id="sectBtn" aria-label="สำนัก" aria-expanded="false" aria-controls="sectp"><img src="a/icons/ui/btn_sect.png" alt="" width="48" height="48"><span class="lb">สำนัก</span></button><button type="button" id="wardBtn" aria-label="แต่งตัว" aria-expanded="false" aria-controls="wardp"><img src="a/icons/ui/btn_wardrobe.png" alt="" width="48" height="48"><span class="lb">แต่งตัว</span></button><button type="button" id="emoteBtn" aria-label="อาการ" aria-expanded="false" aria-controls="emoteBar"><img src="a/icons/ui/btn_emote.png" alt="" width="48" height="48"><span class="lb">อาการ</span></button><button type="button" id="arenaBtn" aria-label="ประลอง"><img src="a/icons/ui/btn_duel.png" alt="" width="48" height="48"><span class="lb">ประลอง</span></button><button type="button" id="mapBtn" aria-label="แผนที่"><img src="a/ui/kit/m-map.png" alt="" width="48" height="48"><span class="lb">แผนที่</span></button><button type="button" id="ovMiniBtn" hidden aria-label="แผนที่ลอย" aria-pressed="false"><img src="a/icons/ui/hud_map.png" alt="" width="48" height="48"><span class="lb">แผนที่ลอย</span></button><button type="button" id="shopBtn" class="shop" aria-label="หอโอสถ" aria-expanded="false" aria-controls="shopp" disabled><img src="s/items/red.png" alt="" width="44" height="44"><span class="lb">หอโอสถ</span></button><button type="button" id="useHome" aria-label="กลับสำนัก" disabled><img src="s/items/btwing.png" alt="" width="50" height="50"><span class="lb">กลับสำนัก</span></button><button type="button" id="guideBtn" aria-label="คัมภีร์ฝึกตน" aria-expanded="false" aria-controls="guide"><img src="a/ui/kit/m-guide.png" alt="" width="44" height="44"><span class="lb">วิธีฝึก</span></button><button type="button" id="gear" aria-label="ตั้งค่า" aria-expanded="false" aria-controls="set"><img src="a/ui/kit/m-gear.png" alt="" width="44" height="44"><span class="lb">ตั้งค่า</span></button></div></div>
 <div class="autobar" id="autoBar" aria-live="polite"></div>
 <div class="death" id="death" role="dialog" aria-label="ล้มลง"><div>
-<h2 id="deathN">แพ้ให้มอน</h2>
+<h2 id="deathN">พ่ายแพ้แก่อสูร</h2>
 <p id="deathTip"></p>
 <p class="lost" id="deathLost"></p>
-<button type="button" class="main" id="deathHome">กลับเมือง</button>
-<button type="button" id="deathEasy" hidden>ไปทุ่งที่เลเวลต่ำกว่า</button>
+<button type="button" class="main" id="deathHome">กลับสำนักประตูรุ่ง</button>
+<button type="button" id="deathEasy" hidden>ไปแดนบำเพ็ญที่ระดับต่ำกว่า</button>
 </div></div>
 
-<div class="pan bagp p" id="bagp" role="dialog" aria-label="กระเป๋า">
-<header><h2>กระเป๋า<small id="bagUsed">0/24</small></h2><span class="gold">ทอง <b id="bagGold">0</b></span><button type="button" class="x" id="bagX">ปิด</button></header>
-<div class="worn"><p class="wsum" id="wornSum"></p><div class="wrow" id="worn" aria-label="ที่สวมอยู่"></div></div>
+<div class="pan bagp p" id="bagp" role="dialog" aria-label="ถุงเฉียนคุน">
+<header><h2>ถุงเฉียนคุน<small id="bagUsed">0/36</small></h2><div class="bag-tabs" id="bagTabs" role="tablist" aria-label="กรองหมวดหมู่ในถุงเฉียนคุน">
+<button type="button" role="tab" data-bf="all" aria-selected="true">ทั้งหมด</button>
+<button type="button" role="tab" data-bf="gear" aria-selected="false">ศาสตรา</button>
+<button type="button" role="tab" data-bf="use" aria-selected="false">โอสถ</button>
+<button type="button" role="tab" data-bf="mat" aria-selected="false">วัตถุดิบ</button>
+</div>
+<span class="purse"><img src="s/items/coin.png" alt="ศิลาวิญญาณ"><b id="bagGold">0</b></span><button type="button" class="x" id="bagX">✕</button></header>
+<div class="worn"><img class="worn-hero" src="a/icons/ui/hud_hero_portrait.png" alt=""><div class="wrow" id="worn" aria-label="ศาสตราและอาภรณ์ที่สวม"></div><p class="wsum" id="wornSum"></p></div>
 <div class="grid" id="grid"></div>
-<p class="info" id="bagInfo">แตะช่องเพื่อดูของ</p>
+<p class="info" id="bagInfo">แตะของเพื่อดู</p>
 </div>
 
-<div class="pan talk p" id="talk" role="dialog" aria-label="คุยกับคนในพื้นที่">
-<header><h2><span id="talkN"></span><small id="talkR"></small></h2><button type="button" class="x" id="talkX">ปิด</button></header>
-<p class="say" id="talkSay"></p>
-<div class="do" id="talkDo"></div>
+<div class="pan talk p" id="talk" role="dialog" aria-label="สนทนากับผู้อาวุโส">
+<header><h2><span id="talkN"></span><small id="talkR"></small></h2><button type="button" class="x" id="talkX" aria-label="ปิด">✕</button></header>
+<div class="npc-side"><img id="talkFace" src="a/icons/npcs/npc_mekha.png?v=xian3" alt=""></div>
+<div class="talk-r"><p class="say" id="talkSay"></p><div class="do" id="talkDo"></div></div>
 </div>
 
-<div class="pan warp p" id="warp" role="dialog" aria-label="หินวาร์ป">
-<header><h2>หินวาร์ป<small>ไปที่ที่เคยไปแล้ว</small></h2><button type="button" class="x" id="warpX">ปิด</button></header>
+<div class="pan warp p" id="warp" role="dialog" aria-label="ค่ายกลเคลื่อนย้าย">
+<header><h2>ค่ายกลเคลื่อนย้าย</h2><button type="button" class="x" id="warpX" aria-label="ปิด">✕</button></header>
 <ul class="rows" id="warpList"></ul>
 </div>
 
-<div class="pan skillp p" id="skillp" role="dialog" aria-label="สกิล"></div>
+<div class="pan mapp p" id="mapp" role="dialog" aria-label="แผนที่แดนเซียน 1:1">
+<header><h2><span id="mapTitle">แผนที่แดนเซียน</span><small id="mapSub" hidden></small></h2><div class="map-stabs" id="mapSideTabs" role="tablist">
+<button type="button" role="tab" data-mt="realms" class="on" aria-selected="true">แดน</button>
+<button type="button" role="tab" data-mt="pins" aria-selected="false">จุดสำคัญ</button>
+</div>
+<button type="button" class="x" id="mapX">✕</button></header>
+<div class="mapbody">
+<div class="mapstage">
+<div class="mapcan-wrap"><canvas id="mapCan" width="600" height="420"></canvas></div>
+<div class="mapzoom" aria-label="ซูมแผนที่">
+<button type="button" id="mapZoomOut" aria-label="ซูมออก">−</button>
+<input type="range" id="mapZoomRng" min="0.85" max="3.4" step="0.05" value="1.15" aria-label="ระดับซูมแผนที่">
+<button type="button" id="mapZoomIn" aria-label="ซูมเข้า">+</button>
+<button type="button" class="mcenter" id="mapCenter">หาตัวเรา</button><button type="button" class="mfloat" id="mapOvBtn" aria-pressed="false">แผนที่ลอย</button>
+</div>
+<div class="mapleg" id="mapLeg" role="group" aria-label="กรองหมุดบนแผนที่">
+<button type="button" data-mf="all" aria-pressed="true">ทั้งหมด</button>
+<button type="button" data-mf="quest" aria-pressed="false"><i style="background:#f2c45c"></i>ภารกิจ</button>
+<button type="button" data-mf="npc" aria-pressed="false"><i style="background:#6ecaf5"></i>ผู้บำเพ็ญ</button>
+<button type="button" data-mf="warp" aria-pressed="false"><i style="background:#59d2ff"></i>เคลื่อนย้าย</button>
+<button type="button" data-mf="boss" aria-pressed="false"><i style="background:#e83e32"></i>อสูร</button>
+<button type="button" data-mf="sky" aria-pressed="false"><i style="background:#9cf2ff"></i>ยอดเขา</button>
+</div>
+</div>
+<div class="mapside" id="mapSideBox" data-mtab="realms">
+<h3 id="mapListHead">จุดสำคัญในแดนนี้</h3><ul id="mapPins"></ul>
+<h3 id="mapAreasHead">สำนัก 5 แดน &amp; ยอดเขาเมฆา</h3><ul id="mapAreas"></ul>
+</div>
+</div>
+</div>
+<div class="pan skillp p" id="skillp" role="dialog" aria-label="เคล็ดวิชา"></div>
+<div class="pan awaken p" id="awaken" role="dialog" aria-label="แท่นเลือกสายเซียน">
+<header><h2>เลือกสายเซียน</h2><button type="button" class="x" id="awakenX" aria-label="ปิด">✕</button></header>
+<div class="awk-cards" id="awakenCards"></div>
+</div>
+<div class="pan wardp p" id="wardp" role="dialog" aria-label="หออาภรณ์ แต่งตัวโมดูลาร์">
+<header><h2>หออาภรณ์</h2><button type="button" class="x" id="wardX" aria-label="ปิด">✕</button></header>
+<div class="ward-body">
+<div class="ward-sec"><h4><span>ทรงผมเซียน</span></h4><div class="ward-pills" id="wHairs"></div></div>
+<div class="ward-sec"><h4><span>สีผมเซียน</span><small id="wHairColorN">น้ำตาลเข้ม</small></h4><div class="ward-swatches" id="wHairColors"></div></div>
+<div class="ward-sec"><h4><span>อาภรณ์สำนัก</span></h4><div class="ward-pills" id="wBodies"></div></div>
+<div class="ward-sec"><h4><span>อาภรณ์ตามขั้น</span><small id="wRankN"></small></h4><div class="ward-ranks" id="wRanks"></div><p class="ward-rt" id="wRankT"></p></div>
+<div class="ward-sec"><h4><span>ย้อมสีอาภรณ์</span><small id="wBodyColorN">สีของสาย</small></h4><div class="ward-swatches" id="wBodyColors"></div></div>
+<div class="ward-sec"><h4><span>ศาสตราประดับหลัง</span></h4><div class="ward-pills four" id="wBacks"></div></div>
+</div>
+<div class="ward-actions">
+<button type="button" id="wSpin">หมุนดูตัว</button>
+<button type="button" id="wCheer">ท่าดีใจ</button>
+<button type="button" id="wMed">บำเพ็ญตบะ</button>
+</div>
+</div>
+<div class="pan sectp p" id="sectp" data-stab="rank" role="dialog" aria-label="หอสำนักประตูรุ่ง ยศสำนักและระดับพลัง">
+<header><h2>หอสำนัก</h2><div class="sect-tabs" id="sectTabs" role="tablist">
+<button type="button" role="tab" data-st="rank" class="on" aria-selected="true">ยศสำนัก</button>
+<button type="button" role="tab" data-st="root" aria-selected="false">รากวิญญาณ</button>
+<button type="button" role="tab" data-st="sfx" aria-selected="false">หอเสียง</button>
+</div>
+<button type="button" class="x" id="sectX">✕</button></header>
+<div class="sect-pane" data-sp="rank">
+<div class="sect-col"><div class="sect-hero" id="sectHero"></div></div>
+<div class="sect-col"><ul class="sect-ladder" id="sectLadder"></ul></div>
+</div>
+<div class="sect-pane" data-sp="root">
+<div class="sfx-box">
+<h4><span>รากวิญญาณห้าธาตุ</span><small id="rootEl">ทอง (เอกธาตุ)</small></h4>
+<div class="root-pills" id="rootPills"></div>
+<p class="root-desc" id="rootDesc"></p>
+</div>
+<div class="sfx-box">
+<h4><span>ขั้นของเคล็ดวิชา</span></h4>
+<div class="tier-grid" id="tierLegend"></div>
+</div>
+</div>
+<div class="sect-pane" data-sp="sfx">
+<div class="sfx-box">
+<div class="sfx-grid" id="sfxGrid"></div>
+</div>
+</div>
+</div>
 <div class="pan qlog p" id="qlog" role="dialog" aria-label="สมุดภารกิจ">
-<header><h2>สมุดภารกิจ<small id="qlogN"></small></h2><button type="button" class="x" id="qlogX">ปิด</button></header>
-<div class="body"><div id="qlogMain"></div><h4>ภารกิจรอง (ทำซ้ำได้ แลกทอง)</h4><ul id="qlogSide"></ul></div>
+<header><h2>สมุดภารกิจ<small id="qlogN"></small></h2><button type="button" class="x" id="qlogX" aria-label="ปิด">✕</button></header>
+<div class="qbody">
+<div class="qcol" id="qlogMain"></div>
+<div class="qmap-col">
+<div class="qmap-wrap"><canvas id="qmapCan" width="320" height="210"></canvas></div>
+<div class="qside-box"><h4>งานรอง (ทำซ้ำได้)</h4><ul id="qlogSide"></ul></div>
+</div>
+</div>
 </div>
 
-<div class="pan warp smith p" id="smith" role="dialog" aria-label="ร้านช่าง">
-<header><h2>ร้านช่าง<small id="smithGold"></small></h2><div class="tabs" role="tablist"><button type="button" role="tab" id="smithUp" aria-selected="true">ตีบวก</button><button type="button" role="tab" id="smithMake" aria-selected="false">สร้างของ</button><button type="button" role="tab" id="smithHole" aria-selected="false">การ์ด</button></div><button type="button" class="x" id="smithX">ปิด</button></header>
+<div class="pan warp smith p" id="smith" role="dialog" aria-label="หอหลอมศาสตรา">
+<header><h2>หอหลอมศาสตรา</h2><div class="tabs" role="tablist"><button type="button" role="tab" id="smithUp" aria-selected="true">เสริมจิต</button><button type="button" role="tab" id="smithMake" aria-selected="false">หลอมศาสตรา</button><button type="button" role="tab" id="smithHole" aria-selected="false">หยกจารึก</button></div>
+<span class="purse"><img src="s/items/coin.png" alt="ศิลาวิญญาณ"><b id="smithGold">0</b></span><button type="button" class="x" id="smithX">✕</button></header>
+<div class="npc-side"><img src="a/icons/npcs/npc_krud.png?v=xian3" alt=""><b>ผู้อาวุโสกรวด</b></div>
 <ul class="rows" id="smithList"></ul>
 </div>
-<div class="pan qlog guide p" id="guide" role="dialog" aria-label="วิธีเล่น">
-<header><h2>วิธีเล่น<small>เปิดดูซ้ำได้ทุกเมื่อจากเมนู</small></h2><button type="button" class="x" id="guideX">ปิด</button></header>
-<div class="body">
-<h3>เดิน</h3><p>แตะพื้นเพื่อเดินไปตรงนั้น · หรือวางนิ้วบนจอฝั่งซ้ายแล้วลาก เดินแบบจอย · คีย์บอร์ด W A S D</p>
-<h3>ตี</h3><p>แตะมอน ฮีโร่จะเดินเข้าไปตีเอง · หรือกดปุ่ม "ตี" กดค้างไว้เพื่อตีต่อเนื่อง</p>
-<h3>หลบ</h3><p>กด "หลบ" ตอนมอนเงื้อ · หลบทันจังหวะ ปุ่มตีจะกลายเป็น "สวน" ชั่วครู่ · จุดใต้ปุ่มหลบบอกว่าหลบได้อีกกี่ครั้ง</p>
-<h3>ออโต้</h3><p>กด "ออโต้" ฮีโร่จะล่ามอนเอง · กดตีหรือหลบช่วยได้โดยไม่ปิดออโต้ · กดอีกครั้งเพื่อเล่นเอง</p>
-<h3>ยาและอาหาร</h3><p>ยาแดงอยู่ข้างปุ่มหลบ · แตะลูกศรข้างยาแดงเพื่อดูยาฟ้ากับขนมปัง · คีย์บอร์ด R F G</p>
-<h3>อุปกรณ์</h3><p>มอนดรอปหมวก เสื้อ ถุงมือ รองเท้า อาวุธ เครื่องประดับ · เปิดกระเป๋า แตะของแล้วกด "สวม" · ช่องแถวบนคือของที่สวมอยู่ · ลุงช่างในเมืองตีบวกให้แรงขึ้น และสร้างของใหม่จากวัตถุดิบได้</p><h3>การ์ด</h3><p>มอนดรอปการ์ดนานๆ ครั้ง · ลุงช่างเจาะช่องให้อาวุธกับเสื้อ · แตะการ์ดในกระเป๋าแล้วกด "ใส่" · การ์ดชนิดเดียวกันหลายใบรวมเป็นขั้นที่แรงกว่าได้ที่ลุงช่าง</p>
-<h3>ภารกิจ</h3><p>การ์ดภารกิจด้านซ้ายบอกว่าต้องทำอะไรต่อ แตะเพื่อเปิดสมุด · ลูกศรเหลืองเหนือหัวชี้ทางไปเป้าหมาย</p>
-<h3>กล้อง</h3><p>ลากจอซ้ายขวาเพื่อหมุน · ลากขึ้นลง บีบสองนิ้ว หรือล้อเมาส์เพื่อซูม · ตั้งมุมใกล้ กลาง ไกล ได้ในตั้งค่า</p>
-<h3>เมนู</h3><p>กระเป๋า ร้านค้า กลับเมือง ตั้งค่า อยู่ในปุ่มเมนู · จุดแดงบนเมนูแปลว่ามีของใหม่ให้ดู</p>
+<div class="pan qlog guide p" id="guide" role="dialog" aria-label="คัมภีร์ฝึกตน">
+<header><h2>คัมภีร์ฝึกตน</h2><button type="button" class="x" id="guideX" aria-label="ปิด">✕</button></header>
+<div class="guide-grid">
+<div class="gcard"><img src="a/icons/ui/act_fly.png?v=xian3" alt=""><div class="gcard-b"><h3>เดินและบิน</h3><p>แตะพื้นหรือลากจอยเพื่อเดิน กด "เหินฟ้า" เพื่อขึ้นกระบี่</p></div></div>
+<div class="gcard"><img src="a/icons/ui/act_attack.png?v=xian3" alt=""><div class="gcard-b"><h3>ต่อสู้</h3><p>แตะ "ตี" คือฟันไว กดค้างคือรวมปราณ ปล่อยตอนเต็มแรงสุด ลากปุ่มวิชาเพื่อเล็งทิศ</p></div></div>
+<div class="gcard"><img src="a/icons/ui/act_dodge.png?v=xian3" alt=""><div class="gcard-b"><h3>อ่านสีท่าศัตรู</h3><p>แถบแดง = คมเบา หลบหรือรวมปราณฝ่าไป · แถบทอง = แรงหนัก หลบหรือยืมแรงคืนให้เจ้าของ</p></div></div>
+<div class="gcard"><img src="a/icons/ui/btn_sect.png?v=xian3" alt=""><div class="gcard-b"><h3>เลื่อนขั้น</h3><p>เก็บคุณูปการสำนัก แล้วทะลวงด่านที่หอสำนัก</p></div></div>
+<div class="gcard"><img src="s/items/red.png?v=xian3" alt=""><div class="gcard-b"><h3>โอสถและยันต์</h3><p>ดื่มโอสถฟื้นเลือด ซื้อเพิ่มที่แม่เฒ่าจันทร์</p></div></div>
+<div class="gcard"><img src="a/icons/ui/hud_bag.png?v=xian3" alt=""><div class="gcard-b"><h3>ของสวมใส่</h3><p>สวมจากถุงเฉียนคุน หลอมเสริมที่ผู้อาวุโสกรวด</p></div></div>
 </div>
 </div>
 <div class="coach" id="coach" hidden aria-live="polite"><i></i><p id="coachT"></p></div>
 
-<div class="load" id="load" role="status" aria-live="polite"><div><small>กำลังเดินทางไป</small><b id="loadN"></b><span id="loadB"></span></div></div>
+<div class="load" id="load" role="status" aria-live="polite"><div><small>กำลังเดินทางสู่</small><b id="loadN"></b><span id="loadB"></span></div></div>
 
-<div class="pan shopp p" id="shopp" role="dialog" aria-label="ร้านค้า">
-<header><h2>ร้านค้า<small>ป้าจันทร์</small></h2><span class="gold">ทอง <b id="shopGold">0</b></span><button type="button" class="x" id="shopX">ปิด</button></header>
-<div class="tabs" role="tablist"><button type="button" role="tab" id="tabBuy" aria-selected="true">ซื้อ</button><button type="button" role="tab" id="tabSell" aria-selected="false">ขายของ</button></div>
+<div class="pan shopp p" id="shopp" role="dialog" aria-label="หอหลอมโอสถ">
+<header><h2>หอหลอมโอสถ</h2><div class="tabs" role="tablist"><button type="button" role="tab" id="tabBuy" aria-selected="true">แลกโอสถ</button><button type="button" role="tab" id="tabSell" aria-selected="false">ขายวัตถุดิบ</button></div>
+<span class="purse"><img src="s/items/coin.png" alt="ศิลาวิญญาณ"><b id="shopGold">0</b></span><button type="button" class="x" id="shopX">✕</button></header>
+<div class="npc-side"><img src="a/icons/npcs/npc_chan.png?v=xian3" alt=""><b>แม่เฒ่าจันทร์</b></div>
 <ul id="shopList"></ul>
 </div>
 
-<div class="hint tx" id="hint">ลูกศรสีทองเหนือหัวชี้ไปที่ภารกิจ · แตะคนหรือป้ายชื่อเพื่อคุย · แตะมอนเพื่อตี</div>
+
+
+
+
+
+<div class="emote-bar p" id="emoteBar" role="region" aria-label="อาการและอิโมจิ">
+<div class="emote-hd"><div class="emote-hd-t"><b>อาการ</b></div><button type="button" class="x" id="emoteX" aria-label="ปิด">✕</button></div>
+<div class="emote-grid" id="emoteGrid"></div>
+<div class="emoji-row" id="emojiRow" aria-label="ตราอารมณ์เหนือหัว"></div>
+</div>
+<div class="hint tx" id="hint">แตะพื้นเพื่อเดิน · แตะอสูรเพื่อสู้</div>
 <div class="log" id="log" aria-live="polite"></div>
 
 <div class="slots p" id="slots" aria-label="ช่องของใช้ด่วน">
-<button type="button" id="useBlue" aria-label="ยาฟ้า"><img src="s/ui/item-potion-blue.png" alt="" width="50" height="50"><em id="blueN">5</em><span class="lb">ยาฟ้า</span></button>
-<button type="button" id="useFood" aria-label="ขนมปัง"><img src="s/ui/item-bread.png" alt="" width="50" height="50"><em id="foodN">5</em><span class="lb">ขนมปัง</span></button>
-<button type="button" id="slotsMore" class="more1" aria-label="ของใช้อื่น ยาฟ้า ขนมปัง" aria-expanded="false" aria-controls="useBlue useFood"><i class="chev" aria-hidden="true"></i></button>
-<button type="button" id="useRed" aria-label="ยาแดง"><img src="s/ui/item-potion-red.png" alt="" width="50" height="50"><em id="redN">10</em><span class="lb">ยาแดง</span></button>
-<button type="button" disabled><span class="key">ว่าง</span></button>
-<button type="button" disabled><span class="key">ว่าง</span></button>
+<button type="button" id="useBlue" aria-label="โอสถรวมปราณ"><img src="s/items/blue.png" alt="" width="50" height="50"><em id="blueN">5</em><span class="lb">โอสถปราณ</span></button>
+<button type="button" id="useFood" aria-label="ซาลาเปาสมุนไพร"><img src="s/items/food.png" alt="" width="50" height="50"><em id="foodN">5</em><span class="lb">ซาลาเปา</span></button>
+<button type="button" id="slotsMore" class="more1" aria-label="โอสถปราณและสมุนไพร" aria-expanded="false" aria-controls="useBlue useFood"><i class="chev" aria-hidden="true"></i></button>
+<button type="button" id="useRed" aria-label="โอสถโลหิต"><img src="s/items/red.png" alt="" width="50" height="50"><em id="redN">10</em><span class="lb">โอสถเลือด</span></button>
+<button type="button" id="useFlyWing" class="wing-slot" aria-label="ยันต์เคลื่อนพริบตา (X)"><img src="s/items/flywing.png" alt="" width="50" height="50"><em id="flyN">10</em><span class="lb">ยันต์พริบตา</span></button>
+<button type="button" id="useBtWing" class="wing-slot" aria-label="ยันต์กลับสำนัก (V)"><img src="s/items/btwing.png" alt="" width="50" height="50"><em id="btN">3</em><span class="lb">กลับสำนัก</span></button>
+</div>
+<button type="button" class="fly-btn" id="flyBtn" aria-label="บินอิสระ 3 มิติ (G)"><img class="btn-art" src="a/icons/ui/act_fly.png" alt=""><span id="flyBtnT">บิน</span></button>
+<div class="flight-arc" id="flightArc" aria-label="ควบคุมการบิน">
+<button type="button" id="flyUp" aria-label="บินขึ้น (Space)">▲<span>ขึ้น</span></button>
+<button type="button" id="flyDown" aria-label="บินลง (C)">▼<span>ลง</span></button>
+<button type="button" id="flyStyleBtn" class="fmode" aria-label="สลับพาหนะเซียน กระบี่บิน เมฆมงคล บัวหยก">กระบี่</button>
+<button type="button" id="flyLand" class="fland" aria-label="ลงจอด (G)">ลงจอด</button>
 </div>
 
 <div class="set p" id="set" aria-label="ตั้งค่า">
-<h2>มุมกล้อง</h2>
+<header><h2>ตั้งค่า</h2><button type="button" class="x" id="setX" aria-label="ปิด">✕</button></header>
+<div class="set-card">
+<h3>มุมกล้อง</h3>
 <div class="views" role="group" aria-label="มุมกล้อง"><button type="button" data-v="0" aria-pressed="false">ใกล้</button><button type="button" data-v="0.55" aria-pressed="false">กลาง</button><button type="button" data-v="1" aria-pressed="false">ไกล</button></div>
-<p class="vhelp">บีบสองนิ้ว · ลากขึ้นลง · ล้อเมาส์ · ปุ่ม + − ก็ซูมได้</p>
-<h2>เสียง</h2>
-<div class="snd" role="group" aria-label="เสียง"><button type="button" data-k="music" aria-pressed="true">เพลง <b>เปิด</b></button><button type="button" data-k="sound" aria-pressed="true">เสียงในเกม <b>เปิด</b></button></div>
-<h2>ตั้งค่าออโต้</h2>
-<div><span>ตีตัวไหน</span><b>ตัวใกล้สุดที่เลเวลพอดี · ตัวที่ภารกิจต้องการก่อน</b></div>
-<div><span>ดื่มยาแดงเมื่อเลือดต่ำกว่า</span><b>40%</b></div>
-<div><span>ดื่มยาฟ้าเมื่อมานาต่ำกว่า</span><b>30%</b></div>
-<div><span>ยาหมด</span><b>สู้ต่อโดยไม่ดื่ม</b></div>
-<div><span>ของที่ตก</span><b>เก็บเข้ากระเป๋าให้เลย</b></div>
-<p id="sum">รอบนี้ล้มไป 0 ตัว</p>
+<p class="vhelp">บีบสองนิ้วเพื่อซูมได้</p>
+</div>
+<div class="set-card">
+<h3>เสียง &amp; ดนตรี</h3>
+<div class="snd" role="group" aria-label="เสียง"><button type="button" data-k="music" aria-pressed="true">เพลง <b>เปิด</b></button><button type="button" data-k="sound" aria-pressed="true">เสียงเกม <b>เปิด</b></button></div><div class="snd" role="group" aria-label="แสงวิชา"><button type="button" id="liteBtn">แสงวิชา <b>เต็ม</b></button></div>
+</div>
+<div class="set-card">
+<h3>กฎฝึกตนอัตโนมัติ</h3>
+<div class="auto-grid">
+<div class="auto-tile"><span>เป้าหมายอสูร</span><b>ใกล้สุด + ภารกิจก่อน</b></div>
+<div class="auto-tile"><span>ดื่มโอสถโลหิต</span><b>ต่ำกว่า 40%</b></div>
+<div class="auto-tile"><span>ดื่มโอสถปราณ</span><b>ต่ำกว่า 30%</b></div>
+<div class="auto-tile"><span>เก็บสมบัติ</span><b>เข้าถุงอัตโนมัติ</b></div>
+</div>
+</div>
+<p class="set-sum" id="sum">รอบนี้ปราบอสูร 0 ตัว</p>
 </div>
 
-<div class="set stat p" id="stat" aria-label="ลงแต้มค่าพลัง">
-<h2>ค่าพลัง · เหลือ <b id="free">0</b> แต้ม</h2>
-<div data-s="str"><span>STR แรง (ตีแรงขึ้น)</span><b>10</b><button type="button">+1</button></div>
-<div data-s="sta"><span>STA อึด (เลือดมากขึ้น)</span><b>10</b><button type="button">+1</button></div>
-<div data-s="dex"><span>DEX ไว (ตีโดนและคริติคอล)</span><b>10</b><button type="button">+1</button></div>
-<div data-s="int"><span>INT ปัญญา (มานามากขึ้น)</span><b>10</b><button type="button">+1</button></div>
-<p id="der"></p>
+<div class="set stat p" id="stat" aria-label="ลงแต้มปราณค่าพลัง">
+<header><h2>ค่าพลัง <span class="stat-free-pill">เหลือ <b id="free">0</b> แต้ม</span></h2><button type="button" class="x" id="statX" aria-label="ปิด">✕</button></header>
+<div class="stat-dantian"><img src="a/ui/dantian-diagram.png?v=xian4" alt="แผนภาพชีพจรปราณตันเถียน"></div>
+<div class="stat-rows">
+<div class="stat-row" data-s="str"><img class="stat-ic" src="a/ui/meridian-str.png?v=xian4" alt=""><div class="stat-txt"><strong>พลังกายา</strong><small>เพิ่มพลังโจมตีปราณ</small></div><b>10</b><button type="button">+1</button></div>
+<div class="stat-row" data-s="sta"><img class="stat-ic" src="a/ui/meridian-sta.png?v=xian4" alt=""><div class="stat-txt"><strong>ธาตุโลหิต</strong><small>เพิ่มโลหิตและกายาป้องกัน</small></div><b>10</b><button type="button">+1</button></div>
+<div class="stat-row" data-s="dex"><img class="stat-ic" src="a/ui/meridian-dex.png?v=xian4" alt=""><div class="stat-txt"><strong>ก้าวพริ้ว</strong><small>เพิ่มความแม่นยำและจุดตาย</small></div><b>10</b><button type="button">+1</button></div>
+<div class="stat-row" data-s="int"><img class="stat-ic" src="a/ui/meridian-int.png?v=xian4" alt=""><div class="stat-txt"><strong>จิตวิญญาณ</strong><small>เพิ่มปราณสูงสุดและฟื้นปราณ</small></div><b>10</b><button type="button">+1</button></div>
+</div>
+<div class="der-grid" id="der"></div>
 </div>
 
-<div class="joy" id="joy" aria-hidden="true"><i></i></div><div class="edge" id="edge" aria-hidden="true"></div>
+<div class="joyHint" id="joyHint" aria-hidden="true"><i></i></div><div class="joy" id="joy" aria-hidden="true"><i></i></div><div class="edge" id="edge" aria-hidden="true"></div>
 <div class="act" id="act">
-<button type="button" class="dodge" id="dodgeBtn" data-b="2" aria-label="หลบ"><svg width="30" height="26" viewBox="0 0 40 34" aria-hidden="true"><path d="M36 3C20 4 9 13 6 29l4 1C13 18 22 10 36 3Z" fill="#FFF6DF"/><path d="M36 3C31 15 22 23 9 28" stroke="#376E9F" stroke-width="1.6" fill="none"/></svg>หลบ<span aria-hidden="true"><i></i><i></i></span></button>
-<button type="button" class="hit" id="hitBtn" aria-label="ตี"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M33 4h3v3L19 24l-3-3Z" fill="#FFF6DF"/><path d="M9 20l11 11-2.5 2.5-3.5-3.5-5 5-2.5-2.5 5-5-3.5-3.5Z" fill="#FFF6DF"/></svg><span>ตี</span></button>
+<button type="button" class="dodge" id="dodgeBtn" data-b="2" aria-label="หลบ (3 เม็ดปราณ)"><img class="btn-art" src="a/icons/ui/act_dodge.png" alt=""><span class="d-lbl">หลบ</span><span class="dpips" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<button type="button" class="borrow" id="borrowBtn" aria-label="ยืมแรง"><img class="btn-art" src="a/icons/ui/act_borrow.png" alt=""><span class="d-lbl">ยืมแรง</span></button>
+<button type="button" class="hit" id="hitBtn" aria-label="ตี"><img class="btn-art" src="a/icons/ui/act_attack.png" alt=""><svg class="ic-sword" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M33 4h3v3L19 24l-3-3Z" fill="#FFF6DF"/></svg><svg class="ic-talk" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M16 7a4 4 0 0 1 8 0h2l2 4H12l2-4h2Z" fill="#2a1d0c"/></svg><span>ตี</span></button>
 </div>
 <div class="skills" id="skills" aria-hidden="true"></div>
 
-<div class="exp"><u id="expU" style="width:0%"></u><i>ค่าประสบการณ์</i><span id="expT">0.00%</span></div>
+<div class="exp"><u id="expU" style="width:0%"></u><i>ตบะบำเพ็ญ</i><span id="expT">0.00%</span></div>
 </div>
 <script src="bundle.js"></script></body></html>
