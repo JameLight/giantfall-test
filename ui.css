@@ -411,3 +411,6 @@ body.in-trial :is(#tags,.zban,.quest,.slots,.mapbox,.tgt){visibility:hidden}
 
 .gr-info .root{font-size:12.5px;line-height:1.55;color:var(--soft)}.gr-info .root b{color:var(--gold2);font-weight:700}
 .gr-duel{color:#cfe3df}.gr-duel b{color:var(--gold2);font-weight:600}
+/* held upright: ask for the phone to be turned; whoever has its turning locked may go on, with the row of remedies kept on the screen */
+#turn{display:none;position:fixed;inset:0;z-index:60;place-items:center;text-align:center;background:rgba(7,26,28,.94);padding:24px}#turn b{font-size:22px;color:var(--gold2)}#turn p{margin:8px 0 20px;font-size:15px;color:var(--soft)}
+@media (orientation:portrait) and (max-width:600px){#turn{display:grid}.slots{left:8px!important;right:auto!important;transform:none!important}}
