@@ -23,6 +23,8 @@
   --amber:#9a6224;--amber2:#b98a58;--moss:#5d6488;--mute:#5a504b;--paper:#2a2424}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#f3e7de;overflow:hidden}
+/* Safari on an iPhone that lies makes the words of a wide line larger by itself: the owner's picture of 27 Dec 2026 shows a line of 13.5 points as 20, and the rows under it pushed off the glass. The sizes written here are the sizes meant */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font:14px/1.45 "IBM Plex Sans Thai","Sukhumvit Set",sans-serif;color:var(--text)}
 .view{position:fixed;inset:0;user-select:none;-webkit-user-select:none}
 canvas#c{background:#f6ebe2;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
@@ -85,7 +87,7 @@ button img{pointer-events:none}
 .pts{position:absolute;left:calc(var(--sl) + 224px);top:11px;width:var(--tap);padding:0;border-radius:50%;z-index:3;background:var(--lac);border:1.5px solid var(--gold)}
 .pop.heal{color:#2f7a4a}.pts:not(.has){display:none}.pts img{width:38px;height:38px;object-fit:contain}
 .pts b{position:absolute;right:-5px;top:-4px;min-width:20px;padding:0 5px;border-radius:10px;background:var(--goldplate);color:var(--ink);font-size:12px;line-height:19px}
-.pts.first{animation:breathe 1.6s ease-in-out infinite}@keyframes breathe{50%{box-shadow:0 0 0 4px rgba(200,81,47,.45)}}
+.pts.first{animation:breathe 1.6s ease-in-out 8}@keyframes breathe{50%{box-shadow:0 0 0 4px rgba(200,81,47,.45)}}
 .quest{position:absolute;left:var(--sl);top:68px;width:236px;min-height:var(--tap);display:flex;flex-direction:column;justify-content:center;padding:3px 22px 3px 46px;z-index:3;cursor:pointer;border:solid transparent;border-width:0;background:var(--plate);border:1px solid var(--line);border-radius:22px 8px 8px 22px;box-shadow:var(--drop)}
 .quest::before{content:"";position:absolute;left:3px;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:url(a/icons/ui/hud_quest.webp?v=ink1) center/cover;box-shadow:0 0 0 1px var(--gold)}
 .quest h3{font-size:12px;line-height:16px;font-weight:700;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -125,7 +127,7 @@ button img{pointer-events:none}
 .fly-btn.air{box-shadow:0 0 0 3px var(--red2),0 0 10px rgba(200,81,47,.55)}
 
 /* ---------- menu sheet ---------- */
-.more{position:absolute;right:0;top:0;bottom:0;width:404px;padding:10px calc(var(--sr) + 4px) 10px 16px;z-index:36;display:flex;flex-direction:column;gap:6px;background:#fcf3ec url(a/ink/ui/paper.webp);border-left:7px solid #565b78;box-shadow:-1.5px 0 0 var(--gold),inset 1.5px 0 0 var(--gold),0 0 0 100vmax rgba(240,227,217,.66)}
+/* the notch of a phone that lies takes its points besides: inside a fixed width it cut the fifth picture of every row (27 Dec 2026) */.more{position:absolute;right:0;top:0;bottom:0;width:calc(392px + var(--sr));padding:10px calc(var(--sr) + 4px) 10px 16px;z-index:36;display:flex;flex-direction:column;gap:6px;background:#fcf3ec url(a/ink/ui/paper.webp);border-left:7px solid #565b78;box-shadow:-1.5px 0 0 var(--gold),inset 1.5px 0 0 var(--gold),0 0 0 100vmax rgba(240,227,217,.66)}
 .more header{display:flex;align-items:center;justify-content:space-between}.more h2{font-size:18px}
 .more-grid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:4px 2px;align-items:center;justify-items:center;overflow:auto}
 .more-grid button{position:relative;flex-direction:column;gap:4px;width:70px;height:auto;min-height:80px;padding:0;border:0;background:none;font-size:12px}
@@ -151,7 +153,7 @@ button img{pointer-events:none}
 .fit-pan{position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);width:min(340px,100vw - 24px);padding:14px 18px 16px;display:flex;flex-direction:column;gap:9px;text-align:center;border:0 solid transparent;border-radius:5px;background:#fcf3ec url(a/ink/ui/paper.webp);border-image:url(a/ink/ui/frame.webp) 116/22px round}.fit-pan h2{font-size:17px;line-height:24px}.fit-pan p{font-size:13.5px;line-height:1.5;min-height:41px;color:var(--text)}.fit-row{display:flex;gap:8px}.fit-row button{flex:1;padding:0 6px;font-size:13.5px}.fit-row button[aria-pressed=true]{border-color:var(--jade);background:#fffaf5;box-shadow:0 0 0 1.5px var(--jade);font-weight:700}
 @media (max-height:480px){.fit-pan{gap:5px;padding:9px 16px 11px}.fit-pan p{min-height:0}}
 /* once, on the first visit: the offer to make the buttons fit, just above them */
-/* a note stands over the stick, at the hand that has no other buttons: over the arts it lay on the great one and under the button that changes the songs (the owner's two pictures, 27 Dec 2026) */.fit-tip{position:absolute;left:var(--sl);bottom:calc(var(--jy) + 66px + var(--sb));z-index:5;min-height:44px;max-width:min(300px,46vw);padding:0 14px;font-size:13px;font-weight:600;white-space:nowrap}.lefty .fit-tip{left:auto;right:var(--sr)}@media (max-height:480px){.fit-tip{left:auto;right:calc(var(--sr) + 210px);bottom:14px}.lefty .fit-tip{right:auto;left:calc(var(--sl) + 210px)}}
+/* a note stands over the stick, at the hand that has no other buttons: over the arts it lay on the great one and under the button that changes the songs (the owner's two pictures, 27 Dec 2026) */.fit-tip{position:absolute;left:var(--sl);bottom:calc(var(--jy) + 66px + var(--sb));z-index:5;min-height:44px;max-width:min(300px,46vw);padding:0 14px;font-size:13px;font-weight:600;white-space:nowrap}.lefty .fit-tip{left:auto;right:var(--sr)}@media (max-height:480px){.fit-tip{left:auto;right:calc(var(--sr) + 210px);bottom:calc(8px + var(--sb))}.lefty .fit-tip{right:auto;left:calc(var(--sl) + 210px)}}
 /* a press is answered at once: the button gives way, a drop of ink spreads from it (onehand.js feel) */
 .act button,.skills .gr-sk,.slots #useRed{transition:transform .13s cubic-bezier(.3,1.7,.5,1)}.act button.dn,.skills .gr-sk.dn,.slots #useRed.dn{transform:scale(.88);transition:transform .03s}
 .rip{position:absolute;inset:-2px;border-radius:50%;border:3px solid var(--w,var(--gold));pointer-events:none;z-index:1;animation:rip .32s ease-out forwards}@keyframes rip{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.5)}}
@@ -180,12 +182,12 @@ body.in-town:not(.flying) :is(.skills,.beads){display:none}
 .gr-sk.low img{filter:saturate(.1) opacity(.42)}
 .gr-sk.air-on{box-shadow:0 0 0 3px var(--jade),0 0 12px rgba(84,90,120,.6)}
 .gr-sk.ult.ready{box-shadow:0 0 0 3px #c8512f,0 0 18px rgba(214,140,80,.95)}
-.gr-sk.ult.ready{animation:ready .9s infinite alternate}@keyframes ready{to{transform:scale(1.06)}}
+.gr-sk.ult.ready{animation:ready .9s 10 alternate}@keyframes ready{to{transform:scale(1.06)}}
 .gr-sk.aiming{transform:scale(1.12);z-index:25;box-shadow:0 0 0 3px var(--jade),0 0 20px var(--jade)}
 .gr-sk.aim-charge-max{box-shadow:0 0 0 3.5px #c8301a,0 0 22px #c8301a}.gr-sk.aim-cancel-hot{opacity:.7}
 .aim-bagua{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);opacity:0;pointer-events:none;z-index:10;transition:opacity .12s,transform .15s}.aiming .aim-bagua{opacity:1;transform:rotate(35deg)}
 .aim-nub{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(circle,#fff,#d6a975);opacity:0;z-index:12;pointer-events:none}.aiming .aim-nub{opacity:.96}
-/* calling an art off: beside the hand, farther from every art than a full drag reaches */.aim-cancel-zone{--ox:136px;--oy:174px;position:fixed;right:calc(var(--sr) + var(--hx) + var(--ox)*var(--k) - 30px);bottom:calc(8px + var(--sb) + var(--hy) + var(--oy)*var(--k) - 30px);width:60px;height:60px;border-radius:50%;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#b8472b,#8e2f1b);box-shadow:0 0 0 2px var(--gold);color:var(--silk);font-size:12px;line-height:1.1;text-align:center;pointer-events:none}
+/* calling an art off: beside the hand, farther from every art than a full drag reaches */.aim-cancel-zone{--ox:136px;--oy:174px;position:fixed;right:calc(var(--sr) + var(--hx) + var(--ox)*var(--k) - 30px);bottom:min(calc(8px + var(--sb) + var(--hy) + var(--oy)*var(--k) - 30px),calc(100% - 68px));width:60px;height:60px;border-radius:50%;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#b8472b,#8e2f1b);box-shadow:0 0 0 2px var(--gold);color:var(--silk);font-size:12px;line-height:1.1;text-align:center;pointer-events:none}
 .aim-cancel-zone[hidden]{display:none}.aim-cancel-zone i{font-size:18px;line-height:1}.aim-cancel-zone.hot{transform:scale(1.15);background:radial-gradient(circle,#e05a35,#a8301a)}
 /* the three ways of a fight: one colour, one mark and one word each, on a button, in a window and on the ground alike (rules/ways; the same colours in arts/way.js) */
 .kom{--w:#a8280f}.kai{--w:#7d5a00}.kuen{--w:#1f4f94}
@@ -227,8 +229,8 @@ body.fighting .log{left:var(--sl);transform:none;bottom:auto;top:max(124px,calc(
 .log div:nth-last-child(n+3){display:none}.log .m{color:var(--soft)}.log .c,.log .g{color:var(--gold2)}.log .q{color:var(--jade)}
 .hint{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .8s}
 .coach{position:absolute;z-index:37;width:0;height:0;pointer-events:none}
-.coach i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid var(--red2);animation:coach 1.2s ease-in-out infinite}@keyframes coach{50%{transform:scale(1.12);opacity:.7}}
-.coach p{position:absolute;right:-22px;top:36px;padding:3px 12px;white-space:nowrap;font-size:13px;font-weight:600;border-radius:9px;background:var(--lac);border:1px solid var(--gold)}
+.coach i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid var(--red2);animation:coach 1.2s ease-in-out 12}@keyframes coach{50%{transform:scale(1.12);opacity:.7}}
+.coach.over p{top:auto;bottom:32px;right:auto;left:50%;transform:translateX(-50%)}.coach p{position:absolute;right:-22px;top:36px;padding:3px 12px;white-space:nowrap;font-size:13px;font-weight:600;border-radius:9px;background:var(--lac);border:1px solid var(--gold)}
 .edge{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 70px 14px rgba(84,86,106,.55);z-index:2}.edge.on{animation:edge .45s ease-out}@keyframes edge{0%{opacity:1}100%{opacity:0}}
 .map-ov{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,76vh);height:min(300px,76vh);pointer-events:none;z-index:1;display:none;opacity:.85}.map-ov.on{display:block}.map-ov canvas{width:100%;height:100%;display:block}
 
@@ -349,20 +351,21 @@ body:has(.more:not([hidden])) :is(.act,.skills,.slots,.mapbox,.fly-btn,.tgt,.log
 .stat{grid-template-columns:minmax(0,210px) minmax(0,1.5fr) minmax(0,1fr)}
 
 /* emotes: a strip along the bottom, the hero stays in view */
-.emote-bar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:none;align-items:center;gap:6px;max-width:calc(100vw - 24px);padding:6px 10px;border-radius:14px;background:#fcf3ec url(a/ink/ui/paper.webp);border:1.5px solid var(--gold);box-shadow:var(--drop);z-index:35}.emote-bar.open{display:flex}
+.emote-bar{position:absolute;left:50%;bottom:calc(8px + var(--sb));transform:translateX(-50%);display:none;align-items:center;gap:6px;max-width:calc(100vw - 24px);padding:6px 10px;border-radius:14px;background:#fcf3ec url(a/ink/ui/paper.webp);border:1.5px solid var(--gold);box-shadow:var(--drop);z-index:35}.emote-bar.open{display:flex}
 .emote-hd{order:3;display:flex}.emote-hd-t{display:none}.emote-grid,.emoji-row{display:flex;gap:4px}.emoji-row{padding-left:8px;border-left:1px solid var(--hair)}
 .emote-bar button:not(.x){flex-direction:column;gap:0;padding:0;border:0;background:none;font-size:12px}.emote-grid button{width:56px;height:58px}.emote-grid .on{color:var(--jade)}.em-ic{width:42px;height:42px;object-fit:contain}.rx-ic{width:36px;height:36px;object-fit:contain}
 body:has(.emote-bar.open) :is(.act,.skills,.slots,.joyHint,.log,.exp,.flight-arc){visibility:hidden}body:has(.emote-bar.open) :is(.act,.skills) *{visibility:hidden}
 
 /* fallen, loading */
 .death{position:absolute;inset:0;display:none;place-items:center;z-index:38;background:radial-gradient(circle,rgba(250,238,230,.55),rgba(214,178,160,.90))}.death.open{display:grid}
-.death>div{position:relative;width:min(460px,90vw);padding:26px 34px 24px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;border:0 solid transparent;border-radius:5px;background:#fcf3ec url(a/ink/ui/paper.webp);border-image:url(a/ink/ui/frame.webp) 116/34px round}
-.death h2{font-size:21px;color:var(--red)}.death p{font-size:13.5px;color:var(--text)}.death p:empty{display:none}.death .lost{color:var(--red)}.death .by{font-size:16px;font-weight:700;padding:2px 14px;border-radius:12px}.death .by.red{color:#a8341a;background:#f6ddd2}.death .by.gold{color:#7a5a08;background:#f5e6bd}.death #deathTip{font-size:15px;line-height:1.55;color:var(--ink)}.death .sip{color:#2c4e96}.death button{width:min(280px,100%)}
+/* what is said scrolls when it must, the ways back always lie on the glass: on an iPhone that lies, Safari leaves 290 to 405 points of height, and the button that takes one back lay half below the edge (the owner's picture, 27 Dec 2026) */.death>div{position:relative;width:min(460px,90vw);max-height:calc(100dvh - 10px);padding:26px 34px 22px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;text-align:center;border:0 solid transparent;border-radius:5px;background:#fcf3ec url(a/ink/ui/paper.webp);border-image:url(a/ink/ui/frame.webp) 116/34px round}
+.death h2{font-size:21px;color:var(--red)}.death p{font-size:13.5px;color:var(--text)}.death p:empty{display:none}.death .lost{color:var(--red)}.death .by{font-size:16px;font-weight:700;padding:2px 14px;border-radius:12px}.death .by.red{color:#a8341a;background:#f6ddd2}.death .by.gold{color:#7a5a08;background:#f5e6bd}.death #deathTip{font-size:15px;line-height:1.55;color:var(--ink)}.death .sip{color:#2c4e96}.death button{width:min(280px,100%)}.d-mid{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;gap:10px}.d-say{display:flex;flex-direction:column;align-items:center;gap:10px}.d-do{display:flex;flex-direction:column;align-items:center;gap:8px}
+@media (max-height:560px){.death>div{width:min(780px,calc(100vw - 20px - env(safe-area-inset-left) - env(safe-area-inset-right)));padding:20px 28px 16px;gap:8px;border-image-width:24px}.d-mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px 20px}.d-mid:has(#deathWays:empty){grid-template-columns:minmax(0,1fr)}.d-say{gap:6px}.death h2{font-size:19px}.death #deathTip{font-size:14px;line-height:1.45}.d-do{flex-direction:row;justify-content:center;gap:12px}.d-do button{width:auto;flex:1 1 0;max-width:270px}}
 .load{position:fixed;inset:0;display:none;place-items:center;z-index:55;background:radial-gradient(circle at 50% 45%,#fdf6f0,#efe0d5 75%)}.load.open{display:grid}.load div{display:flex;flex-direction:column;align-items:center;gap:4px}.load small{color:var(--soft)}.load b{font-size:24px;color:var(--gold2)}.load span{font-size:13px}.load div::before{content:"";width:240px;height:36px;margin-bottom:8px;background:url(a/ink/ui/head.webp) center/contain no-repeat}
 
 /* bigger screens: the same screen, larger */
 @media (min-height:640px) and (min-width:1000px){
-  :is(.me,.pts,.quest,.tgt,.autobar,.alt-badge,.zban,.mapbox,.fly-btn,.fmode,.act,.skills,.slots,.log,.hint,.flight-arc,.emote-bar,.more-grid,.aim-cancel-zone){zoom:1.22}.more{width:492px}
+  :is(.me,.pts,.quest,.tgt,.autobar,.alt-badge,.zban,.mapbox,.fly-btn,.fmode,.act,.skills,.slots,.log,.hint,.flight-arc,.emote-bar,.more-grid,.aim-cancel-zone){zoom:1.22}.more{width:calc(480px + var(--sr))}
   .pan,.set{zoom:1.25;width:min(960px,80vw - 32px);height:min(540px,80vh - 24px);box-shadow:0 0 0 100vmax rgba(240,227,217,.74)}.wardp{width:min(470px,44vw);box-shadow:none}
 }
 /* small phones: the target drops under the top row, windows give the middle more room */
@@ -516,6 +519,7 @@ body.in-trial :is(#tags,.zban,.quest,.slots,.mapbox,.tgt){visibility:hidden}
 .sg-new{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:8px;padding:2px 6px}.sg-new h3{font-size:25px;line-height:1.45;color:var(--w);text-align:center}.sg-new .sg-how{text-align:center;font-size:15px}.sg-new ul{display:flex;flex-direction:column;gap:4px;list-style:none;margin:4px 0 0;padding:0}.sg-new li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:13px;align-items:center;padding:8px 2px;border-top:1px solid var(--hair)}.sg-new li img{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 2px var(--w)}.sg-new li p{line-height:1.55;font-size:14px;text-align:left}.sg-new li b{font-size:16px}.sg-new li i{font-style:normal;font-size:12.5px;color:var(--w);font-weight:700}.sg-new li span{display:block}
 .set-btn{position:absolute;right:calc(10px + env(safe-area-inset-right));bottom:330px;width:56px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;border:1.5px solid var(--gold);border-radius:14px;background:var(--plate);box-shadow:var(--drop);color:var(--ink);font-size:12px;font-weight:700;line-height:1.3;white-space:nowrap;z-index:20;touch-action:none}.set-btn i{font-style:normal;font-size:16px;line-height:1}.set-btn[hidden],body.in-town:not(.flying) .set-btn,body.flying .set-btn{display:none}.set-btn:active{transform:scale(.94)}body:has(.pan.open,.set.open,.death.open) .set-btn,.opening .set-btn{visibility:hidden}.lefty .set-btn{right:auto;left:calc(10px + env(safe-area-inset-left))}
 @media (max-height:560px){.skillp{height:calc(100dvh - 20px)!important}.set-btn{bottom:auto;top:96px;right:calc(96px + env(safe-area-inset-right))}}
+/* a phone that lies: the great art at the end of the thumb's row (fit.js at()), the button that changes the songs above it, clear of the map and of the other arts */@media (max-height:480px){.skills .ult{--ox:var(--great-x,146px);--oy:var(--great-y,0px)}.set-btn{top:auto;bottom:calc(8px + var(--sb) + var(--hy) + 52px);right:calc(var(--sr) + var(--hx) + 118px)}.lefty .set-btn{right:auto;left:calc(var(--sl) + var(--hx) + 118px)}}
 
 /* ---- the settings (settings.js): three leaves; what one chooses from lies in a row, how much of a thing is a line one drags */
 #set.set{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--tap) auto minmax(0,1fr);width:min(620px,100vw - var(--sl) - var(--sr) - 8px)}
@@ -539,7 +543,7 @@ body.in-trial :is(#tags,.zban,.quest,.slots,.mapbox,.tgt){visibility:hidden}
 }
 body:has(.more:not([hidden]),.emote-bar.open) .fit-tip{visibility:hidden}.fmode{height:44px!important;border-radius:22px!important;padding:0 16px!important}
 .act .btn-art.held{inset:7%;width:86%;height:86%;border-radius:0;object-fit:contain}
-.quest.ready::after{content:"";position:absolute;inset:-3px;border-radius:24px 10px 10px 24px;box-shadow:0 0 0 2.5px #d6a975,0 3px 14px rgba(200,81,47,.38);pointer-events:none;animation:qready 1s ease-in-out infinite alternate}@keyframes qready{from{opacity:.2}to{opacity:1}}
+.quest.ready::after{content:"";position:absolute;inset:-3px;border-radius:24px 10px 10px 24px;box-shadow:0 0 0 2.5px #d6a975,0 3px 14px rgba(200,81,47,.38);pointer-events:none;animation:qready 1s ease-in-out 8 alternate}   /* it calls a few times and then only shines: what moves for ever on an iPhone keeps the whole glass being put together anew 60 to 120 times a second (27 Dec 2026) */@keyframes qready{from{opacity:.2}to{opacity:1}}
 .fit-tip.dry{display:flex;align-items:center;gap:8px;text-align:left;padding:6px 14px 6px 8px}.fit-tip.dry img{width:34px;height:34px}.fit-tip.dry small{display:block;font-size:12.5px;font-weight:600;color:var(--gold2)}
 #loading.failed u{display:none}#loading.failed span{max-width:300px;white-space:normal;text-align:center;font-size:15px;line-height:1.5;color:var(--text)}
 /* the names under the round buttons are read at arm's length, by the young and the old */
@@ -593,7 +597,7 @@ body.flying-fast .wind-lines{opacity:calc(.35 + var(--rush,0)*.65)}
 .sw-rows p{font-size:13.5px;line-height:1.45;color:var(--gold2);font-weight:600}.sw-rows p span{display:block}.sw-rows p i,.sw-now i{font-style:normal;color:var(--soft)}.sw-rows p b{color:var(--red);font-size:14px;display:inline}
 .sw-step{display:flex;align-items:center;gap:2px}.sw-step em{min-width:30px;text-align:center;font-style:normal;font-size:18px;font-weight:700}
 .sw-step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);background:var(--plate);font-size:22px;font-weight:700;line-height:1;color:var(--ink)}.sw-step button:disabled{opacity:.35}
-.sw h3,.qw h4,.sg-other h3{font-size:14.5px;line-height:1.5;color:var(--gold2);margin-top:3px}
+.sw h3,.qw h4{font-size:14.5px;line-height:1.5;color:var(--gold2);margin-top:3px}
 .sw-now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .sw-now li{padding:6px 8px 7px;border-radius:10px;border:1px solid var(--hair);background:rgba(255,251,248,.5);display:flex;flex-direction:column;min-width:0}
 .sw-now small{font-size:12.5px;color:var(--soft);font-weight:600}.sw-now b{font-size:16px;line-height:1.45;color:var(--text);white-space:nowrap}.sw-now .up{border-color:var(--red2)}.sw-now .up b{color:var(--red);font-size:14.5px}.sw-now span{font-size:12px;line-height:1.4;color:var(--soft)}
@@ -612,8 +616,9 @@ body.flying-fast .wind-lines{opacity:calc(.35 + var(--rush,0)*.65)}
 .sg-rows kbd{display:none;min-width:24px;padding:1px 6px;border:1px solid var(--line);border-radius:6px;font:600 12.5px/1.5 inherit;font-family:inherit;color:var(--soft);text-align:center}body.keys .sg-rows kbd{display:block}
 .sg-few{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}.sg-few span{display:flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.5;color:var(--soft)}.sg-few img{width:34px;height:34px;border-radius:50%;opacity:.7}
 .sg-deep{border-top:1px solid var(--hair);padding-top:7px;display:flex;align-items:center;justify-content:space-between;gap:10px}.sg-deep p{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;text-align:left}.sg-deep p b{font-size:14px}.sg-deep p small{flex:1 1 100%;font-size:12.5px;color:var(--soft)}.sg-from{font-size:12.5px;line-height:1.5;color:var(--soft);text-align:left}
-.skillp{grid-template-rows:auto minmax(0,1fr)!important}.skillp.new{grid-template-rows:auto minmax(0,1fr) auto!important}
-.sg-other{padding:8px 4px 4px;text-align:center}.sg-other p{font-size:12.5px;line-height:1.5;color:var(--soft)}.sg-other .gr-cls-tabs{flex-direction:row!important;justify-content:center;gap:22px;margin-top:6px}
+.skillp{grid-template-rows:auto auto minmax(0,1fr)!important}.skillp.new{grid-template-rows:auto minmax(0,1fr) auto!important}
+/* the four paths lie on top, over the arts of the one he is on: at the foot of the list one had to scroll past every song to find them (the owner, 27 Dec 2026: "เปลี่ยนสายน่าจะเอาขึ้นมาไว้ด้านบน") */.sg-path{text-align:center;padding:0 2px 4px;border-bottom:1px solid var(--hair)}.sg-path p{font-size:12.5px;line-height:1.5;color:var(--soft);margin-top:2px}.sg-path .gr-cls-tabs{flex-direction:row!important;justify-content:space-around;gap:4px}.sg-path .gr-ctab{min-height:62px;min-width:60px}
+@media (max-height:560px){.sg-path{position:absolute;left:0;right:0;top:12px;width:max-content;margin:0 auto;padding:0;border:0}.sg-path p{display:none}.sg-path .gr-cls-tabs{gap:14px!important}.sg-path .gr-ctab{flex-direction:row;gap:6px;width:auto;min-height:44px;padding:0 4px;font-size:14px}.sg-path .gr-ctab img{width:36px;height:36px}.skillp{grid-template-rows:auto minmax(0,1fr)!important}}
 .sg-new{overflow:auto}
 /* the quests */
 .qlog:not(.guide){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}
@@ -629,7 +634,36 @@ body.flying-fast .wind-lines{opacity:calc(.35 + var(--rush,0)*.65)}
 .skillp>header h2{flex:1 1 auto!important}.sg-deep button{flex:none;min-height:46px;padding:0 14px;border-radius:10px;border:1.5px solid var(--w);background:#fffaf5;color:var(--w);font-size:14.5px;font-weight:700;white-space:nowrap}.sg-deep button:disabled{border-color:var(--line);color:var(--soft);opacity:.75}
 @media (orientation:landscape) and (max-height:560px){.qw-now{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px}.qw-now>*{grid-column:1}.qw-now>small,.qw-now>h3,.qw-now>.qw-bar{grid-column:1/-1}.qw-now .qcta,.qw-now .qgo2{grid-column:2;width:auto;min-width:210px;margin:0;align-self:center}.qw-now .qcta{grid-row:4/span 2}.qw-now .qgo2{grid-row:6;justify-self:center;min-width:120px}}
 /* small words on tinted cards and near the inner edge stand out by 4.5 to 1 as well */
-.sg small,.sg .sg-from,.sg-few span,.sw small,.sw-now span,.qw small,.qw dt,.sg-other p{color:#5d5046}.sg.on .sg-h small{color:var(--w)}.sw-ways small{color:#5b3a12}
+.sg small,.sg .sg-from,.sg-few span,.sw small,.sw-now span,.qw small,.qw dt{color:#5d5046}.sg.on .sg-h small{color:var(--w)}.sw-ways small{color:#5b3a12}
 /* one thumb flies him: what up and down do stands in the ring, only while he is in the air */
 :is(.joyHint,.joy) s{display:none;position:absolute;left:50%;transform:translateX(-50%);text-decoration:none;font-size:12px;line-height:1.35;font-weight:700;color:rgba(42,36,36,.86)}:is(.joyHint,.joy) s:nth-of-type(1){top:3px}:is(.joyHint,.joy) s:nth-of-type(2){bottom:3px}:is(.joyHint,.joy) s:nth-of-type(n+3){left:6px;top:50%;transform:translateY(-50%)}:is(.joyHint,.joy) s:nth-of-type(4){left:auto;right:6px}body.flying :is(.joyHint,.joy) s{display:block}
 body.flying .fit-tip{display:none}
+
+/* ---- a phone that lies (the owner played it so on 27 Dec 2026 and sent pictures: "ผมว่าน่าจะต้องเช็คให้ละเอียดทุกจุด"). Safari leaves 290 to 405 points of height, so every row counts: what one came for lies on the glass without scrolling. tools/ui-shots.py --size 932x405 and 874x290, and then by eye */
+@media (orientation:landscape) and (max-height:480px){
+  .pan,.set{height:calc(100% - 10px);padding-top:13px;padding-bottom:20px}
+  .mapleg{gap:3px}.mapleg button{padding:0 6px;font-size:12.5px;flex:1 0 auto}.mapleg button i{margin-right:3px}
+  .alt-badge{top:62px}.emote-bar button{white-space:nowrap}body.flying .log div:nth-last-child(n+2){display:none}   /* under the button of the mount there is room for one note above the stick */
+  /* how strong he is: a ready way is one line, the four rows lie two by two and all four are seen */
+  .set.stat.open{height:auto;max-height:calc(100% - 10px);width:min(880px,calc(100vw - var(--sl) - var(--sr) - 8px));gap:5px;padding-top:12px;padding-bottom:18px;grid-template-rows:auto minmax(0,1fr)}.set.stat.open>header{grid-area:1/1}.set.stat.open>.sw{grid-row:2}.set.stat.open>.sw-go{grid-area:1/1;justify-self:end;align-self:center;margin-right:68px;width:min(380px,54%);margin-top:5px;z-index:1}.sw-go button{min-height:44px;font-size:15px}
+  .sw{gap:6px;padding-top:3px}.sw-rows p span{display:inline-block;margin-right:9px}.sw-say{line-height:1.4}.sw-say u{margin-top:4px;height:5px}
+  .sw-ways button{flex-flow:row wrap;gap:0 10px;min-height:46px;padding:4px 8px}.sw-ways b{line-height:1.4}
+  .sw-rows{gap:6px}.sw-rows li{grid-template-columns:38px minmax(0,1fr) auto;gap:0 9px;padding:3px 6px 3px 8px;min-height:52px}.sw-rows img{width:38px;height:38px;grid-row:1/3}.sw-rows li>div:nth-of-type(1){grid-column:2}.sw-rows div>b{font-size:15.5px;line-height:1.35}.sw-rows p{line-height:1.35}.sw-rows small{grid-column:2;font-size:12.5px;line-height:1.35}.sw-rows li:has(p) small{display:none}.sw-rows .sw-step{grid-column:3;grid-row:1/3}
+  .sw h3{margin-top:0;line-height:1.35}.sw-now li{padding:3px 8px 4px}
+  /* the settings: the three leaves stand in the line of the title, the cards side by side */
+  #set.set{width:min(880px,calc(100vw - var(--sl) - var(--sr) - 8px));grid-template-rows:var(--tap) minmax(0,1fr)}#set>header{grid-area:1/1}#set>.set-tabs{grid-area:1/1;justify-self:center;z-index:1}#set>.set-leaf{grid-row:2}#set>.set-leaf:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+  /* the arts: two by two, so one sees all four of a song */
+  .bagp .wrow:not(.four)>button:first-child{grid-column:1/-1}   /* the weapon in a row of its own, then three by three: ten in threes left one alone */
+  .sg-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}.sg-rows li:nth-child(2){border-top:0}.sg-rows p{line-height:1.4}.sg .sg-h{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:10px;padding-top:9px}
+}
+/* and with all of Safari's bars on it: a smaller map; what is worn lies five to a row, and the button under a thing is seen */
+@media (orientation:landscape) and (max-height:345px){
+  .more{padding-top:5px;padding-bottom:calc(4px + var(--sb));gap:0}.more-grid{gap:0 2px}.more-grid button{min-height:70px;gap:1px}.more-grid button img{width:46px;height:46px}
+  .mini{width:64px;height:64px}.menu{right:76px}.fly-btn{right:calc(var(--sr) + 186px)}
+  /* one note, in one line, between the errand's card and the stick; the button of the mount beside the card */
+  body .log,body.fighting .log,body.flying .log{top:calc(var(--qb,116px) + 5px);width:min(430px,50vw);max-width:none}.log div{-webkit-line-clamp:1}.log div:nth-last-child(n+2){display:none}body.flying .fmode,body.flying.aimed .fmode{left:calc(var(--sl) + 246px);top:70px}.lefty.flying .fmode{left:calc(var(--sl) + 246px)}
+  .bagp{grid-template-columns:252px minmax(0,1fr) 160px}.bagp .grid{grid-template-columns:repeat(auto-fill,minmax(max(45px,calc((100% - 34px)/6)),1fr));grid-auto-rows:46px;gap:6px}.bagp .wrow:not(.four)>button:first-child{grid-column:auto}.bagp .worn{padding:4px 6px}.bagp .wrow{grid-template-columns:repeat(5,minmax(0,1fr))}.bagp .wrow button,.bagp .wrow.four button{height:44px;min-width:0;font-size:12px}
+  .bagp .info{padding:7px 10px;gap:4px}.bagp .info .info-art{width:62px;height:62px}
+}
+/* the smallest iPhone that lies (667 wide) */
+@media (orientation:landscape) and (max-height:345px) and (max-width:700px){.bagp{grid-template-columns:204px minmax(0,1fr) 150px}.bagp .wrow{grid-template-columns:repeat(4,minmax(0,1fr))}.alt-badge{left:63%}}

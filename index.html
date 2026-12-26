@@ -4,7 +4,7 @@
 <meta name="claude:search" content="A playable 3D hunting field in Thai for the mobile game TiTanTh, laid out like a classic mobile MMO screen: groups of creatures wander the meadow with names and levels over them, a minimap shows them as dots, the target frame sits at the top, potions and skills sit by the attack button, loot and quest lines appear as you hunt, and an auto button lets the game hunt and drink potions by itself.">
 <link rel="icon" type="image/png" href="a/app/icon-48.png"><link rel="apple-touch-icon" href="a/app/icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TiTanTh"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f3e7de"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" as="font" type="font/woff2" href="f/plex-thai-500-thai.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="f/plex-thai-700-thai.woff2" crossorigin>
-<link rel="stylesheet" href="ui.css?v=2dd4583c"></head><body>
+<link rel="stylesheet" href="ui.css?v=7caeb371"></head><body>
 <div class="view"><div id="loading" role="status" aria-live="polite"><i aria-hidden="true"></i><b>สำนักเทพเมฆา</b><u aria-hidden="true"></u><span>กำลังคลี่ม้วนภาพ</span></div><noscript><p class="nojs">เกมนี้ต้องเปิด JavaScript ในเบราว์เซอร์ก่อน</p></noscript><canvas id="c" aria-label="โลกของเกม อสูรเดินอยู่เป็นกลุ่มรอบทุ่ง แตะอสูรเพื่อเดินเข้าไปตี แตะพื้นเพื่อเดิน ลากเพื่อหมุนกล้อง"></canvas><div id="say">กำลังโหลด…</div>
 <div class="wind-lines" aria-hidden="true"></div>
 <div class="map-ov" id="mapOv" aria-hidden="true"><canvas id="mapOvCan" width="440" height="440"></canvas></div>
@@ -38,15 +38,16 @@
 <div class="more p" id="moreP" hidden><header><h2>เมนู</h2><button type="button" class="x" id="moreX" aria-label="ปิดเมนู">✕</button></header><div class="more-grid"><button type="button" id="skillBtn" aria-label="เคล็ดวิชา" aria-expanded="false" aria-controls="skillp"><img loading="lazy" decoding="async" src="a/icons/skills/sw_chain.webp?v=ink1" alt="" width="44" height="44"><span class="lb">วิชา</span></button><button type="button" id="questBtn" aria-label="ภารกิจสำนัก" aria-expanded="false" aria-controls="qlog"><img loading="lazy" decoding="async" src="a/icons/ui/hud_quest.webp?v=ink1" alt="" width="44" height="44"><span class="lb">ภารกิจ</span></button><button type="button" id="bagBtn" aria-label="ถุงเฉียนคุน" aria-expanded="false" aria-controls="bagp"><img loading="lazy" decoding="async" src="a/icons/ui/hud_bag.webp?v=ink1" alt="" width="44" height="44"><span class="lb">ถุงเฉียนคุน</span></button><button type="button" id="statBtn" aria-label="ค่าพลัง"><img loading="lazy" decoding="async" src="a/ui/meridian-str.webp?v=ink1" alt="" width="48" height="48"><span class="lb">ค่าพลัง</span></button><button type="button" id="sectBtn" aria-label="สำนัก" aria-expanded="false" aria-controls="sectp"><img loading="lazy" decoding="async" src="a/icons/ui/btn_sect.webp?v=ink1" alt="" width="48" height="48"><span class="lb">สำนัก</span></button><button type="button" id="wardBtn" aria-label="แต่งตัว" aria-expanded="false" aria-controls="wardp"><img loading="lazy" decoding="async" src="a/icons/ui/btn_wardrobe.webp?v=ink1" alt="" width="48" height="48"><span class="lb">แต่งตัว</span></button><button type="button" id="emoteBtn" aria-label="อาการ" aria-expanded="false" aria-controls="emoteBar"><img loading="lazy" decoding="async" src="a/icons/ui/btn_emote.webp?v=ink1" alt="" width="48" height="48"><span class="lb">อาการ</span></button><button type="button" id="arenaBtn" aria-label="ประลอง"><img loading="lazy" decoding="async" src="a/icons/ui/btn_duel.webp?v=ink1" alt="" width="48" height="48"><span class="lb">ประลอง</span></button><button type="button" id="mapBtn" aria-label="แผนที่"><img loading="lazy" decoding="async" src="a/icons/ui/pin.webp" alt="" width="48" height="48"><span class="lb">แผนที่</span></button><button type="button" id="ovMiniBtn" hidden aria-label="แผนที่ลอย" aria-pressed="false"><img loading="lazy" decoding="async" src="a/icons/ui/hud_map.webp?v=ink1" alt="" width="48" height="48"><span class="lb">แผนที่ลอย</span></button><button type="button" id="shopBtn" class="shop" aria-label="หอโอสถ" aria-expanded="false" aria-controls="shopp" disabled><img loading="lazy" decoding="async" src="s/items/red.webp?v=ink3" alt="" width="44" height="44"><span class="lb">หอโอสถ</span></button><button type="button" id="useHome" aria-label="กลับสำนัก" disabled><img loading="lazy" decoding="async" src="s/items/btwing.webp?v=ink3" alt="" width="50" height="50"><span class="lb">กลับสำนัก</span></button><button type="button" id="guideBtn" aria-label="คัมภีร์ฝึกตน" aria-expanded="false" aria-controls="guide"><img loading="lazy" decoding="async" src="a/icons/ui/guide.webp" alt="" width="44" height="44"><span class="lb">วิธีฝึก</span></button><button type="button" id="gear" aria-label="ตั้งค่า" aria-expanded="false" aria-controls="set"><img loading="lazy" decoding="async" src="a/icons/ui/gear.webp" alt="" width="44" height="44"><span class="lb">ตั้งค่า</span></button></div></div>
 <div class="autobar" id="autoBar" aria-live="polite"></div>
 <div class="death" id="death" role="dialog" aria-label="สลบ"><div>
+<div class="d-mid"><div class="d-say">
 <h2 id="deathN">พ่ายแพ้แก่อสูร</h2>
 <p class="by" id="deathBy"></p>
 <p id="deathTip"></p>
 <p class="sip" id="deathSip"></p>
 <p class="lost" id="deathLost"></p>
-<div id="deathWays"></div>
-<button type="button" class="main" id="deathAgain">กลับไปแก้มือ</button>
+</div><div id="deathWays"></div></div>
+<div class="d-do"><button type="button" class="main" id="deathAgain">กลับไปแก้มือ</button>
 <button type="button" id="deathHome">กลับสำนักเทพเมฆา</button>
-<button type="button" id="deathEasy" hidden>ไปแดนบำเพ็ญที่ระดับต่ำกว่า</button>
+<button type="button" id="deathEasy" hidden>ไปแดนบำเพ็ญที่ระดับต่ำกว่า</button></div>
 </div></div>
 
 <div class="pan bagp p" id="bagp" role="dialog" aria-label="ถุงเฉียนคุน">
@@ -255,4 +256,4 @@
 <div class="exp"><u id="expU" style="width:0%"></u><i>ตบะบำเพ็ญ</i><span id="expT">0.00%</span></div>
 </div>
 
-<script src="bundle.js?v=9ccc6533"></script></body></html>
+<script src="bundle.js?v=839d5d46"></script></body></html>
