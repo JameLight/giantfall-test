@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-  <meta name="robots" content="noindex, nofollow"><title>TiTanTh</title>
+  <meta name="robots" content="noindex, nofollow"><!--ahead--><script>(function(){var A=window.AHEAD={},f=function(u){return fetch(u,{priority:"high"}).then(function(r){return r.ok?r.arrayBuffer():null},function(){return null})};A["a/shots/hero-sd.bin?v=2f5311"]=f("a/shots/hero-sd.bin?v=2f5311");A["a/hero-sd-xian.glb"]=f("a/hero-sd-xian.glb");A["a/clips.json"]=f("a/clips.json");})()</script><!--/ahead--><title>TiTanTh</title>
 <meta name="claude:search" content="A playable 3D hunting field in Thai for the mobile game TiTanTh, laid out like a classic mobile MMO screen: groups of creatures wander the meadow with names and levels over them, a minimap shows them as dots, the target frame sits at the top, potions and skills sit by the attack button, loot and quest lines appear as you hunt, and an auto button lets the game hunt and drink potions by itself.">
-<link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="ui.css"></head><body>
-<div class="view"><canvas id="c" aria-label="โลกของเกม อสูรเดินอยู่เป็นกลุ่มรอบทุ่ง แตะอสูรเพื่อเดินเข้าไปตี แตะพื้นเพื่อเดิน ลากเพื่อหมุนกล้อง"></canvas><div id="say">กำลังโหลด…</div>
+<link rel="icon" type="image/png" href="a/app/icon-48.png"><link rel="apple-touch-icon" href="a/app/icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TiTanTh"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f3e7de"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" as="font" type="font/woff2" href="f/plex-thai-500-thai.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="f/plex-thai-700-thai.woff2" crossorigin>
+<link rel="stylesheet" href="ui.css?v=2dd4583c"></head><body>
+<div class="view"><div id="loading" role="status" aria-live="polite"><i aria-hidden="true"></i><b>สำนักเทพเมฆา</b><u aria-hidden="true"></u><span>กำลังคลี่ม้วนภาพ</span></div><noscript><p class="nojs">เกมนี้ต้องเปิด JavaScript ในเบราว์เซอร์ก่อน</p></noscript><canvas id="c" aria-label="โลกของเกม อสูรเดินอยู่เป็นกลุ่มรอบทุ่ง แตะอสูรเพื่อเดินเข้าไปตี แตะพื้นเพื่อเดิน ลากเพื่อหมุนกล้อง"></canvas><div id="say">กำลังโหลด…</div>
 <div class="wind-lines" aria-hidden="true"></div>
 <div class="map-ov" id="mapOv" aria-hidden="true"><canvas id="mapOvCan" width="440" height="440"></canvas></div>
 <div class="alt-badge" id="altBadge" aria-live="polite"><b id="altVal">สูง 0 ม.</b><span id="altZone" hidden></span></div>
@@ -13,10 +13,10 @@
 
 <div class="me p"><div class="face" role="img" aria-label="หน้าผู้บำเพ็ญเซียน"><b id="lv">ขั้น 1</b></div><div class="w">
 <div class="n" id="who">ศิษย์เบ็ดเตล็ด · ปราณก่อเกิด</div>
-<div class="bar"><u id="hpU" style="width:100%"></u><span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2 2.2 8.7A3.8 3.8 0 0 1 7.6 3.4L8 3.8l.4-.4a3.8 3.8 0 0 1 5.4 5.3Z" fill="#ffd9d2"/></svg>โลหิต</i><b id="hpT">420 / 420</b></span></div>
+<div class="bar"><u id="hpU" style="width:100%"></u><span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2 2.2 8.7A3.8 3.8 0 0 1 7.6 3.4L8 3.8l.4-.4a3.8 3.8 0 0 1 5.4 5.3Z" fill="#ffd9d2"/></svg>เลือด</i><b id="hpT">420 / 420</b></span></div>
 <div class="bar mp"><u id="mpU" style="width:100%"></u><span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5C5.2 5.4 3.5 7.9 3.5 10.3a4.5 4.5 0 0 0 9 0C12.5 7.9 10.8 5.4 8 1.5Z" fill="#d9eeff"/></svg>ปราณ</i><b id="mpT">160 / 160</b></span></div>
 </div></div>
-<button type="button" class="pts" id="pts" aria-expanded="false" aria-controls="stat" aria-label="มีแต้มค่าพลังให้ลง"><img src="a/ui/dantian-diagram.png?v=xian4" alt=""><b id="ptsN">0</b></button>
+<button type="button" class="pts" id="pts" aria-expanded="false" aria-controls="stat" aria-label="มีแต้มค่าพลังให้ลง"><img src="a/ui/dantian-diagram.webp?v=ink1" alt=""><b id="ptsN">0</b><span class="lb">เพิ่มพลัง</span></button>
 
 <div class="quest p" id="quest" role="button" tabindex="0" aria-label="ภารกิจที่ทำอยู่ แตะเพื่อนำทางอัตโนมัติ">
 <h3 id="qName">ภารกิจ</h3>
@@ -25,28 +25,27 @@
 <i class="qgo" aria-hidden="true">›</i>
 </div>
 <div class="zban" id="zoneBanner" aria-live="polite"><b id="zbName"></b><small id="zbSub"></small></div>
-<div class="esp-hud" id="esportsHud" aria-live="polite">
-<div class="esp-top"><div class="esp-card jade"><img class="esp-face" src="a/icons/ui/hud_hero_portrait.png" alt=""><div class="esp-in"><div class="row"><span>คุณ</span><span class="esp-pips" id="espPPips"><i class="on"></i><i class="on"></i><i class="on"></i></span></div><div class="esp-bar hp"><u id="espPHp" style="width:100%"></u></div><div class="esp-bar sh"><u id="espPSh" style="width:100%"></u></div></div><b class="esp-score" id="espPScore">0</b></div><div class="esp-clock"><strong id="espClock">01:30</strong><small id="espRound">ยก 1</small></div><div class="esp-card crim"><img class="esp-face" src="a/icons/npcs/npc_scout.png" alt=""><div class="esp-in"><div class="row"><span>ศิษย์สำนักอัคคี</span><span class="esp-pips" id="espEPips"><i class="on"></i><i class="on"></i><i class="on"></i></span></div><div class="esp-bar hp"><u id="espEHp" style="width:100%"></u></div><div class="esp-bar sh"><u id="espESh" style="width:100%"></u></div></div><b class="esp-score" id="espEScore">0</b></div></div>
-<div class="esp-call gold" id="espCallout"></div>
-<div class="esp-leg"><button type="button" id="espRematch">เริ่มใหม่</button><button type="button" id="espExit">ออก</button></div>
-</div>
 
 <div class="tgt p" id="tgt"><button type="button" id="tgtBack" aria-label="เป้าก่อนหน้า (Shift+Tab)">◀</button><div class="body" aria-live="polite"><div class="n"><span id="tgtN">—</span><small id="tgtL"></small></div>
 <div class="bar"><u id="tgtU" style="width:100%"></u><span><b id="tgtT"></b></span></div></div><button type="button" id="tgtNext" aria-label="เป้าถัดไป (Tab)">▶</button><button type="button" id="tgtX" aria-label="ปล่อยเป้า (Esc)">✕</button></div>
 
 <div class="mapbox">
 <div class="mini" id="miniBtn" role="button" tabindex="0" aria-label="แผนที่ย่อ แตะเพื่อเปิดแผนที่เมืองและโลก"><canvas id="mini" width="236" height="236"></canvas></div>
-<div class="area p"><span id="areaN">สำนักประตูรุ่ง</span> · <span id="cnt">ปลอดภัย</span> · <span id="skyN">ฟ้าใส</span></div>
+<div class="area p"><span id="areaN">สำนักเทพเมฆา</span> · <span id="cnt">ปลอดภัย</span><span id="hereN"></span><span class="sky"> · <span id="skyN">ฟ้าใส</span></span></div>
 
-<i class="mini-ring" aria-hidden="true"></i><div class="menu"><button type="button" id="auto" aria-label="ฝึกออโต้" aria-pressed="false"><img src="a/icons/ui/act_auto.png" alt="" width="44" height="44"><span class="lb">ออโต้</span><small id="autoS">แตะเปิด</small></button><button type="button" id="moreBtn" aria-label="เมนู" aria-expanded="false" aria-controls="moreP"><img src="a/icons/ui/act_menu.png" alt="" width="44" height="44"><span class="lb">เมนู</span></button></div>
+<i class="mini-ring" aria-hidden="true"></i><div class="menu"><button type="button" id="auto" aria-label="ฝึกออโต้" aria-pressed="false"><img src="a/icons/ui/act_auto.webp?v=ink1" alt="" width="44" height="44"><span class="lb">ออโต้</span><small id="autoS">แตะเปิด</small></button><button type="button" id="moreBtn" aria-label="เมนู" aria-expanded="false" aria-controls="moreP"><img src="a/icons/ui/act_menu.webp?v=ink1" alt="" width="44" height="44"><span class="lb">เมนู</span></button></div>
 </div>
-<div class="more p" id="moreP" hidden><header><h2>เมนู</h2><button type="button" class="x" id="moreX" aria-label="ปิดเมนู">✕</button></header><div class="more-grid"><button type="button" id="skillBtn" aria-label="เคล็ดวิชา" aria-expanded="false" aria-controls="skillp"><img src="a/icons/skills/sw_chain.png" alt="" width="44" height="44"><span class="lb">วิชา</span></button><button type="button" id="questBtn" aria-label="ภารกิจสำนัก" aria-expanded="false" aria-controls="qlog"><img src="a/icons/ui/hud_quest.png" alt="" width="44" height="44"><span class="lb">ภารกิจ</span></button><button type="button" id="bagBtn" aria-label="ถุงเฉียนคุน" aria-expanded="false" aria-controls="bagp"><img src="a/icons/ui/hud_bag.png" alt="" width="44" height="44"><span class="lb">ถุงเฉียนคุน</span></button><button type="button" id="statBtn" aria-label="ค่าพลัง"><img src="a/ui/meridian-str.png" alt="" width="48" height="48"><span class="lb">ค่าพลัง</span></button><button type="button" id="sectBtn" aria-label="สำนัก" aria-expanded="false" aria-controls="sectp"><img src="a/icons/ui/btn_sect.png" alt="" width="48" height="48"><span class="lb">สำนัก</span></button><button type="button" id="wardBtn" aria-label="แต่งตัว" aria-expanded="false" aria-controls="wardp"><img src="a/icons/ui/btn_wardrobe.png" alt="" width="48" height="48"><span class="lb">แต่งตัว</span></button><button type="button" id="emoteBtn" aria-label="อาการ" aria-expanded="false" aria-controls="emoteBar"><img src="a/icons/ui/btn_emote.png" alt="" width="48" height="48"><span class="lb">อาการ</span></button><button type="button" id="arenaBtn" aria-label="ประลอง"><img src="a/icons/ui/btn_duel.png" alt="" width="48" height="48"><span class="lb">ประลอง</span></button><button type="button" id="mapBtn" aria-label="แผนที่"><img src="a/ui/kit/m-map.png" alt="" width="48" height="48"><span class="lb">แผนที่</span></button><button type="button" id="ovMiniBtn" hidden aria-label="แผนที่ลอย" aria-pressed="false"><img src="a/icons/ui/hud_map.png" alt="" width="48" height="48"><span class="lb">แผนที่ลอย</span></button><button type="button" id="shopBtn" class="shop" aria-label="หอโอสถ" aria-expanded="false" aria-controls="shopp" disabled><img src="s/items/red.png" alt="" width="44" height="44"><span class="lb">หอโอสถ</span></button><button type="button" id="useHome" aria-label="กลับสำนัก" disabled><img src="s/items/btwing.png" alt="" width="50" height="50"><span class="lb">กลับสำนัก</span></button><button type="button" id="guideBtn" aria-label="คัมภีร์ฝึกตน" aria-expanded="false" aria-controls="guide"><img src="a/ui/kit/m-guide.png" alt="" width="44" height="44"><span class="lb">วิธีฝึก</span></button><button type="button" id="gear" aria-label="ตั้งค่า" aria-expanded="false" aria-controls="set"><img src="a/ui/kit/m-gear.png" alt="" width="44" height="44"><span class="lb">ตั้งค่า</span></button></div></div>
+<div class="more p" id="moreP" hidden><header><h2>เมนู</h2><button type="button" class="x" id="moreX" aria-label="ปิดเมนู">✕</button></header><div class="more-grid"><button type="button" id="skillBtn" aria-label="เคล็ดวิชา" aria-expanded="false" aria-controls="skillp"><img loading="lazy" decoding="async" src="a/icons/skills/sw_chain.webp?v=ink1" alt="" width="44" height="44"><span class="lb">วิชา</span></button><button type="button" id="questBtn" aria-label="ภารกิจสำนัก" aria-expanded="false" aria-controls="qlog"><img loading="lazy" decoding="async" src="a/icons/ui/hud_quest.webp?v=ink1" alt="" width="44" height="44"><span class="lb">ภารกิจ</span></button><button type="button" id="bagBtn" aria-label="ถุงเฉียนคุน" aria-expanded="false" aria-controls="bagp"><img loading="lazy" decoding="async" src="a/icons/ui/hud_bag.webp?v=ink1" alt="" width="44" height="44"><span class="lb">ถุงเฉียนคุน</span></button><button type="button" id="statBtn" aria-label="ค่าพลัง"><img loading="lazy" decoding="async" src="a/ui/meridian-str.webp?v=ink1" alt="" width="48" height="48"><span class="lb">ค่าพลัง</span></button><button type="button" id="sectBtn" aria-label="สำนัก" aria-expanded="false" aria-controls="sectp"><img loading="lazy" decoding="async" src="a/icons/ui/btn_sect.webp?v=ink1" alt="" width="48" height="48"><span class="lb">สำนัก</span></button><button type="button" id="wardBtn" aria-label="แต่งตัว" aria-expanded="false" aria-controls="wardp"><img loading="lazy" decoding="async" src="a/icons/ui/btn_wardrobe.webp?v=ink1" alt="" width="48" height="48"><span class="lb">แต่งตัว</span></button><button type="button" id="emoteBtn" aria-label="อาการ" aria-expanded="false" aria-controls="emoteBar"><img loading="lazy" decoding="async" src="a/icons/ui/btn_emote.webp?v=ink1" alt="" width="48" height="48"><span class="lb">อาการ</span></button><button type="button" id="arenaBtn" aria-label="ประลอง"><img loading="lazy" decoding="async" src="a/icons/ui/btn_duel.webp?v=ink1" alt="" width="48" height="48"><span class="lb">ประลอง</span></button><button type="button" id="mapBtn" aria-label="แผนที่"><img loading="lazy" decoding="async" src="a/icons/ui/pin.webp" alt="" width="48" height="48"><span class="lb">แผนที่</span></button><button type="button" id="ovMiniBtn" hidden aria-label="แผนที่ลอย" aria-pressed="false"><img loading="lazy" decoding="async" src="a/icons/ui/hud_map.webp?v=ink1" alt="" width="48" height="48"><span class="lb">แผนที่ลอย</span></button><button type="button" id="shopBtn" class="shop" aria-label="หอโอสถ" aria-expanded="false" aria-controls="shopp" disabled><img loading="lazy" decoding="async" src="s/items/red.webp?v=ink3" alt="" width="44" height="44"><span class="lb">หอโอสถ</span></button><button type="button" id="useHome" aria-label="กลับสำนัก" disabled><img loading="lazy" decoding="async" src="s/items/btwing.webp?v=ink3" alt="" width="50" height="50"><span class="lb">กลับสำนัก</span></button><button type="button" id="guideBtn" aria-label="คัมภีร์ฝึกตน" aria-expanded="false" aria-controls="guide"><img loading="lazy" decoding="async" src="a/icons/ui/guide.webp" alt="" width="44" height="44"><span class="lb">วิธีฝึก</span></button><button type="button" id="gear" aria-label="ตั้งค่า" aria-expanded="false" aria-controls="set"><img loading="lazy" decoding="async" src="a/icons/ui/gear.webp" alt="" width="44" height="44"><span class="lb">ตั้งค่า</span></button></div></div>
 <div class="autobar" id="autoBar" aria-live="polite"></div>
-<div class="death" id="death" role="dialog" aria-label="ล้มลง"><div>
+<div class="death" id="death" role="dialog" aria-label="สลบ"><div>
 <h2 id="deathN">พ่ายแพ้แก่อสูร</h2>
+<p class="by" id="deathBy"></p>
 <p id="deathTip"></p>
+<p class="sip" id="deathSip"></p>
 <p class="lost" id="deathLost"></p>
-<button type="button" class="main" id="deathHome">กลับสำนักประตูรุ่ง</button>
+<div id="deathWays"></div>
+<button type="button" class="main" id="deathAgain">กลับไปแก้มือ</button>
+<button type="button" id="deathHome">กลับสำนักเทพเมฆา</button>
 <button type="button" id="deathEasy" hidden>ไปแดนบำเพ็ญที่ระดับต่ำกว่า</button>
 </div></div>
 
@@ -57,15 +56,15 @@
 <button type="button" role="tab" data-bf="use" aria-selected="false">โอสถ</button>
 <button type="button" role="tab" data-bf="mat" aria-selected="false">วัตถุดิบ</button>
 </div>
-<span class="purse"><img src="s/items/coin.png" alt="ศิลาวิญญาณ"><b id="bagGold">0</b></span><button type="button" class="x" id="bagX">✕</button></header>
-<div class="worn"><img class="worn-hero" src="a/icons/ui/hud_hero_portrait.png" alt=""><div class="wrow" id="worn" aria-label="ศาสตราและอาภรณ์ที่สวม"></div><p class="wsum" id="wornSum"></p></div>
+<span class="purse"><img loading="lazy" decoding="async" src="s/items/coin.webp?v=ink3" alt="ศิลาวิญญาณ"><b id="bagGold">0</b></span><button type="button" class="x" id="bagX">✕</button></header>
+<div class="worn"><img loading="lazy" decoding="async" class="worn-hero" src="a/icons/ui/hud_hero_portrait.webp?v=ink1" alt=""><div class="wtop"><div class="bag-tabs" id="wornTabs" role="tablist" aria-label="ชั้นของที่สวม"><button type="button" role="tab" data-wt="power" aria-selected="true">พลัง</button><button type="button" role="tab" data-wt="show" aria-selected="false">โชว์</button></div><p class="wsum" id="wornSum"></p></div><div class="wrow" id="worn" aria-label="ของที่สวม"></div></div>
 <div class="grid" id="grid"></div>
 <p class="info" id="bagInfo">แตะของเพื่อดู</p>
 </div>
 
 <div class="pan talk p" id="talk" role="dialog" aria-label="สนทนากับผู้อาวุโส">
 <header><h2><span id="talkN"></span><small id="talkR"></small></h2><button type="button" class="x" id="talkX" aria-label="ปิด">✕</button></header>
-<div class="npc-side"><img id="talkFace" src="a/icons/npcs/npc_mekha.png?v=xian3" alt=""></div>
+<div class="npc-side"><img loading="lazy" decoding="async" id="talkFace" src="a/icons/npcs/npc_mekha.webp?v=ink1" alt=""></div>
 <div class="talk-r"><p class="say" id="talkSay"></p><div class="do" id="talkDo"></div></div>
 </div>
 
@@ -92,10 +91,10 @@
 <div class="mapleg" id="mapLeg" role="group" aria-label="กรองหมุดบนแผนที่">
 <button type="button" data-mf="all" aria-pressed="true">ทั้งหมด</button>
 <button type="button" data-mf="quest" aria-pressed="false"><i style="background:#f2c45c"></i>ภารกิจ</button>
-<button type="button" data-mf="npc" aria-pressed="false"><i style="background:#6ecaf5"></i>ผู้บำเพ็ญ</button>
-<button type="button" data-mf="warp" aria-pressed="false"><i style="background:#59d2ff"></i>เคลื่อนย้าย</button>
+<button type="button" data-mf="npc" aria-pressed="false"><i style="background:#a7b6e0"></i>ผู้บำเพ็ญ</button>
+<button type="button" data-mf="warp" aria-pressed="false"><i style="background:#99ace1"></i>เคลื่อนย้าย</button>
 <button type="button" data-mf="boss" aria-pressed="false"><i style="background:#e83e32"></i>อสูร</button>
-<button type="button" data-mf="sky" aria-pressed="false"><i style="background:#9cf2ff"></i>ยอดเขา</button>
+<button type="button" data-mf="sky" aria-pressed="false"><i style="background:#d2dbf2"></i>ยอดเขา</button>
 </div>
 </div>
 <div class="mapside" id="mapSideBox" data-mtab="realms">
@@ -104,7 +103,7 @@
 </div>
 </div>
 </div>
-<div class="pan skillp p" id="skillp" role="dialog" aria-label="เคล็ดวิชา"></div>
+<div class="pan skillp p" id="skillp" role="dialog" aria-label="คัมภีร์วิชา"></div>
 <div class="pan awaken p" id="awaken" role="dialog" aria-label="แท่นเลือกสายเซียน">
 <header><h2>เลือกสายเซียน</h2><button type="button" class="x" id="awakenX" aria-label="ปิด">✕</button></header>
 <div class="awk-cards" id="awakenCards"></div>
@@ -117,7 +116,7 @@
 <div class="ward-sec"><h4><span>อาภรณ์สำนัก</span></h4><div class="ward-pills" id="wBodies"></div></div>
 <div class="ward-sec"><h4><span>อาภรณ์ตามขั้น</span><small id="wRankN"></small></h4><div class="ward-ranks" id="wRanks"></div><p class="ward-rt" id="wRankT"></p></div>
 <div class="ward-sec"><h4><span>ย้อมสีอาภรณ์</span><small id="wBodyColorN">สีของสาย</small></h4><div class="ward-swatches" id="wBodyColors"></div></div>
-<div class="ward-sec"><h4><span>ศาสตราประดับหลัง</span></h4><div class="ward-pills four" id="wBacks"></div></div>
+
 </div>
 <div class="ward-actions">
 <button type="button" id="wSpin">หมุนดูตัว</button>
@@ -125,7 +124,7 @@
 <button type="button" id="wMed">บำเพ็ญตบะ</button>
 </div>
 </div>
-<div class="pan sectp p" id="sectp" data-stab="rank" role="dialog" aria-label="หอสำนักประตูรุ่ง ยศสำนักและระดับพลัง">
+<div class="pan sectp p" id="sectp" data-stab="rank" role="dialog" aria-label="หอสำนักเทพเมฆา ยศสำนักและระดับพลัง">
 <header><h2>หอสำนัก</h2><div class="sect-tabs" id="sectTabs" role="tablist">
 <button type="button" role="tab" data-st="rank" class="on" aria-selected="true">ยศสำนัก</button>
 <button type="button" role="tab" data-st="root" aria-selected="false">รากวิญญาณ</button>
@@ -154,31 +153,25 @@
 </div>
 </div>
 <div class="pan qlog p" id="qlog" role="dialog" aria-label="สมุดภารกิจ">
-<header><h2>สมุดภารกิจ<small id="qlogN"></small></h2><button type="button" class="x" id="qlogX" aria-label="ปิด">✕</button></header>
-<div class="qbody">
-<div class="qcol" id="qlogMain"></div>
-<div class="qmap-col">
-<div class="qmap-wrap"><canvas id="qmapCan" width="320" height="210"></canvas></div>
-<div class="qside-box"><h4>งานรอง (ทำซ้ำได้)</h4><ul id="qlogSide"></ul></div>
-</div>
-</div>
+<header><h2>ภารกิจ</h2><div class="tabs" role="tablist" id="qTabs"><button type="button" role="tab" data-q="main" aria-selected="true">เรื่องหลัก</button><button type="button" role="tab" data-q="side" aria-selected="false">งานเสริม</button><button type="button" role="tab" data-q="deed" aria-selected="false">วีรกรรม</button></div><button type="button" class="x" id="qlogX" aria-label="ปิด">✕</button></header>
+<div class="qw" id="qlogMain"></div>
 </div>
 
 <div class="pan warp smith p" id="smith" role="dialog" aria-label="หอหลอมศาสตรา">
 <header><h2>หอหลอมศาสตรา</h2><div class="tabs" role="tablist"><button type="button" role="tab" id="smithUp" aria-selected="true">เสริมจิต</button><button type="button" role="tab" id="smithMake" aria-selected="false">หลอมศาสตรา</button><button type="button" role="tab" id="smithHole" aria-selected="false">หยกจารึก</button></div>
-<span class="purse"><img src="s/items/coin.png" alt="ศิลาวิญญาณ"><b id="smithGold">0</b></span><button type="button" class="x" id="smithX">✕</button></header>
-<div class="npc-side"><img src="a/icons/npcs/npc_krud.png?v=xian3" alt=""><b>ผู้อาวุโสกรวด</b></div>
+<span class="purse"><img loading="lazy" decoding="async" src="s/items/coin.webp?v=ink3" alt="ศิลาวิญญาณ"><b id="smithGold">0</b></span><button type="button" class="x" id="smithX">✕</button></header>
+<div class="npc-side"><img loading="lazy" decoding="async" src="a/icons/npcs/npc_krud.webp?v=ink1" alt=""><b>ผู้อาวุโสกรวด</b></div>
 <ul class="rows" id="smithList"></ul>
 </div>
 <div class="pan qlog guide p" id="guide" role="dialog" aria-label="คัมภีร์ฝึกตน">
 <header><h2>คัมภีร์ฝึกตน</h2><button type="button" class="x" id="guideX" aria-label="ปิด">✕</button></header>
 <div class="guide-grid">
-<div class="gcard"><img src="a/icons/ui/act_fly.png?v=xian3" alt=""><div class="gcard-b"><h3>เดินและบิน</h3><p>แตะพื้นหรือลากจอยเพื่อเดิน กด "เหินฟ้า" เพื่อขึ้นกระบี่</p></div></div>
-<div class="gcard"><img src="a/icons/ui/act_attack.png?v=xian3" alt=""><div class="gcard-b"><h3>ต่อสู้</h3><p>แตะ "ตี" คือฟันไว กดค้างคือรวมปราณ ปล่อยตอนเต็มแรงสุด ลากปุ่มวิชาเพื่อเล็งทิศ</p></div></div>
-<div class="gcard"><img src="a/icons/ui/act_dodge.png?v=xian3" alt=""><div class="gcard-b"><h3>อ่านสีท่าศัตรู</h3><p>แถบแดง = คมเบา หลบหรือรวมปราณฝ่าไป · แถบทอง = แรงหนัก หลบหรือยืมแรงคืนให้เจ้าของ</p></div></div>
-<div class="gcard"><img src="a/icons/ui/btn_sect.png?v=xian3" alt=""><div class="gcard-b"><h3>เลื่อนขั้น</h3><p>เก็บคุณูปการสำนัก แล้วทะลวงด่านที่หอสำนัก</p></div></div>
-<div class="gcard"><img src="s/items/red.png?v=xian3" alt=""><div class="gcard-b"><h3>โอสถและยันต์</h3><p>ดื่มโอสถฟื้นเลือด ซื้อเพิ่มที่แม่เฒ่าจันทร์</p></div></div>
-<div class="gcard"><img src="a/icons/ui/hud_bag.png?v=xian3" alt=""><div class="gcard-b"><h3>ของสวมใส่</h3><p>สวมจากถุงเฉียนคุน หลอมเสริมที่ผู้อาวุโสกรวด</p></div></div>
+<div class="gcard"><img loading="lazy" decoding="async" src="a/icons/ui/act_fly.webp?v=ink1" alt=""><div class="gcard-b"><h3>เดินและบิน</h3><p>แตะพื้นหรือลากจอยเพื่อเดิน กด "เหินฟ้า" เพื่อขึ้นกระบี่ บนฟ้าใช้นิ้วเดียว แตะค้างตรงไหนก็ได้เพื่อบิน ลากไปซ้ายหรือขวาเพื่อเลี้ยว ลากขึ้นหรือลงเพื่อไต่หรือลดระดับ ปล่อยแล้วชะลอ ลงถึงพื้นคือยืน (คีย์บอร์ด Shift เร่ง Space ขึ้น C ลง)</p></div></div>
+<div class="gcard"><img loading="lazy" decoding="async" src="a/icons/ui/act_attack.webp?v=ink1" alt=""><div class="gcard-b"><h3>ตีและวิชา</h3><p>แตะ "ตี" รัวได้ วิชาลั่นทันทีที่แตะ ค้างนิ้วแล้วลากเพื่อหันทิศ</p></div></div>
+<div class="gcard"><img loading="lazy" decoding="async" src="a/icons/arts/x_line.webp?v=1" alt="" data-art-pic="kom"><div class="gcard-b"><h3>กดซ้ำ</h3><p>วิชาโดนแล้ว ปุ่มขึ้นวงกับคำว่ากดซ้ำ แตะปุ่มเดิมอีกครั้ง ท่าที่สองจะตามไป</p></div></div>
+<div class="gcard"><img loading="lazy" decoding="async" src="a/icons/ui/act_dodge.webp?v=ink1" alt=""><div class="gcard-b"><h3>อ่านท่าศัตรู</h3><p>แถบพุ่งมา แตะ "<b data-art-way="kuen">คืน</b>" ตอนแถบวาบ หรือหลบ วงบนพื้น ใช้ "<b data-art-way="kom">คม</b>" ตัด หรือเดินออก</p></div></div>
+<div class="gcard"><img loading="lazy" decoding="async" src="a/icons/ui/btn_sect.webp?v=ink1" alt=""><div class="gcard-b"><h3>เลื่อนขั้น</h3><p>เก็บคุณูปการสำนัก แล้วทะลวงด่านที่หอสำนัก</p></div></div>
+<div class="gcard"><img loading="lazy" decoding="async" src="a/icons/ui/hud_bag.webp?v=ink1" alt=""><div class="gcard-b"><h3>ของใช้และของสวม</h3><p>โอสถซื้อที่แม่เฒ่าจันทร์ ของสวมอยู่ในถุงเฉียนคุน หลอมเสริมที่ผู้อาวุโสกรวด</p></div></div>
 </div>
 </div>
 <div class="coach" id="coach" hidden aria-live="polite"><i></i><p id="coachT"></p></div>
@@ -187,8 +180,8 @@
 
 <div class="pan shopp p" id="shopp" role="dialog" aria-label="หอหลอมโอสถ">
 <header><h2>หอหลอมโอสถ</h2><div class="tabs" role="tablist"><button type="button" role="tab" id="tabBuy" aria-selected="true">แลกโอสถ</button><button type="button" role="tab" id="tabSell" aria-selected="false">ขายวัตถุดิบ</button></div>
-<span class="purse"><img src="s/items/coin.png" alt="ศิลาวิญญาณ"><b id="shopGold">0</b></span><button type="button" class="x" id="shopX">✕</button></header>
-<div class="npc-side"><img src="a/icons/npcs/npc_chan.png?v=xian3" alt=""><b>แม่เฒ่าจันทร์</b></div>
+<span class="purse"><img loading="lazy" decoding="async" src="s/items/coin.webp?v=ink3" alt="ศิลาวิญญาณ"><b id="shopGold">0</b></span><button type="button" class="x" id="shopX">✕</button></header>
+<div class="npc-side"><img loading="lazy" decoding="async" src="a/icons/npcs/npc_chan.webp?v=ink1" alt=""><b>แม่เฒ่าจันทร์</b></div>
 <ul id="shopList"></ul>
 </div>
 
@@ -199,72 +192,67 @@
 
 <div class="emote-bar p" id="emoteBar" role="region" aria-label="อาการและอิโมจิ">
 <div class="emote-hd"><div class="emote-hd-t"><b>อาการ</b></div><button type="button" class="x" id="emoteX" aria-label="ปิด">✕</button></div>
+<div class="say-grid" id="sayGrid" aria-label="คำพูดสำเร็จรูป"></div>
 <div class="emote-grid" id="emoteGrid"></div>
 <div class="emoji-row" id="emojiRow" aria-label="ตราอารมณ์เหนือหัว"></div>
 </div>
 <div class="hint tx" id="hint">แตะพื้นเพื่อเดิน · แตะอสูรเพื่อสู้</div>
 <div class="log" id="log" aria-live="polite"></div>
+<div class="lying p" id="lying" role="status"><b id="lyingT">รอเพื่อนมาพยุง</b><i><u id="lyingBar"></u></i><button type="button" id="lyingGo">ลุกเอง</button></div>
 
-<div class="slots p" id="slots" aria-label="ช่องของใช้ด่วน">
-<button type="button" id="useBlue" aria-label="โอสถรวมปราณ"><img src="s/items/blue.png" alt="" width="50" height="50"><em id="blueN">5</em><span class="lb">โอสถปราณ</span></button>
-<button type="button" id="useFood" aria-label="ซาลาเปาสมุนไพร"><img src="s/items/food.png" alt="" width="50" height="50"><em id="foodN">5</em><span class="lb">ซาลาเปา</span></button>
-<button type="button" id="slotsMore" class="more1" aria-label="โอสถปราณและสมุนไพร" aria-expanded="false" aria-controls="useBlue useFood"><i class="chev" aria-hidden="true"></i></button>
-<button type="button" id="useRed" aria-label="โอสถโลหิต"><img src="s/items/red.png" alt="" width="50" height="50"><em id="redN">10</em><span class="lb">โอสถเลือด</span></button>
-<button type="button" id="useFlyWing" class="wing-slot" aria-label="ยันต์เคลื่อนพริบตา (X)"><img src="s/items/flywing.png" alt="" width="50" height="50"><em id="flyN">10</em><span class="lb">ยันต์พริบตา</span></button>
-<button type="button" id="useBtWing" class="wing-slot" aria-label="ยันต์กลับสำนัก (V)"><img src="s/items/btwing.png" alt="" width="50" height="50"><em id="btN">3</em><span class="lb">กลับสำนัก</span></button>
+<div class="slots p" id="slots" aria-label="ของใช้">
+<div class="tray" id="tray">
+<button type="button" id="useBlue" aria-label="โอสถรวมปราณ"><img loading="lazy" decoding="async" src="s/items/blue.webp?v=ink3" alt="" width="50" height="50"><em id="blueN">5</em><span class="lb">โอสถปราณ</span></button>
+<button type="button" id="useFood" aria-label="ซาลาเปาสมุนไพร"><img loading="lazy" decoding="async" src="s/items/food.webp?v=ink3" alt="" width="50" height="50"><em id="foodN">5</em><span class="lb">ซาลาเปา</span></button>
+<button type="button" id="useFlyWing" class="wing-slot" aria-label="ยันต์เคลื่อนพริบตา (X)"><img loading="lazy" decoding="async" src="s/items/flywing.webp?v=ink3" alt="" width="50" height="50"><em id="flyN">10</em><span class="lb">ยันต์พริบตา</span></button>
+<button type="button" id="useBtWing" class="wing-slot" aria-label="ยันต์กลับสำนัก (V)"><img loading="lazy" decoding="async" src="s/items/btwing.webp?v=ink3" alt="" width="50" height="50"><em id="btN">3</em><span class="lb">กลับสำนัก</span></button>
 </div>
-<button type="button" class="fly-btn" id="flyBtn" aria-label="บินอิสระ 3 มิติ (G)"><img class="btn-art" src="a/icons/ui/act_fly.png" alt=""><span id="flyBtnT">บิน</span></button>
-<div class="flight-arc" id="flightArc" aria-label="ควบคุมการบิน">
-<button type="button" id="flyUp" aria-label="บินขึ้น (Space)">▲<span>ขึ้น</span></button>
-<button type="button" id="flyDown" aria-label="บินลง (C)">▼<span>ลง</span></button>
+<button type="button" id="useRed" aria-label="โอสถเลือด"><img loading="lazy" decoding="async" src="s/items/red.webp?v=ink3" alt="" width="50" height="50"><i class="wait" aria-hidden="true"></i><em id="redN">10</em><span class="lb">โอสถเลือด</span></button>
+<button type="button" id="slotsMore" class="more1" aria-label="เปิดของใช้" aria-expanded="false" aria-controls="tray"><img loading="lazy" decoding="async" src="a/icons/ui/hud_bag.webp?v=ink1" alt="" width="50" height="50"><span class="lb">ของใช้</span></button>
+</div>
+<button type="button" class="fly-btn" id="flyBtn" aria-label="บินอิสระ 3 มิติ (G)"><img class="btn-art" src="a/icons/ui/act_fly.webp?v=ink1" alt=""><span id="flyBtnT">บิน</span></button>
 <button type="button" id="flyStyleBtn" class="fmode" aria-label="สลับพาหนะเซียน กระบี่บิน เมฆมงคล บัวหยก">กระบี่</button>
+<div class="flight-arc" id="flightArc" aria-label="ควบคุมการบิน">
 <button type="button" id="flyLand" class="fland" aria-label="ลงจอด (G)">ลงจอด</button>
 </div>
 
-<div class="set p" id="set" aria-label="ตั้งค่า">
+<div class="set p" id="set" role="dialog" aria-label="ตั้งค่า">
 <header><h2>ตั้งค่า</h2><button type="button" class="x" id="setX" aria-label="ปิด">✕</button></header>
-<div class="set-card">
-<h3>มุมกล้อง</h3>
-<div class="views" role="group" aria-label="มุมกล้อง"><button type="button" data-v="0" aria-pressed="false">ใกล้</button><button type="button" data-v="0.55" aria-pressed="false">กลาง</button><button type="button" data-v="1" aria-pressed="false">ไกล</button></div>
-<p class="vhelp">บีบสองนิ้วเพื่อซูมได้</p>
+<div class="tabs set-tabs" role="tablist" aria-label="หมวดตั้งค่า"><button type="button" role="tab" data-st="see" aria-selected="true">ภาพและเสียง</button><button type="button" role="tab" data-st="play" aria-selected="false">การเล่น</button><button type="button" role="tab" data-st="kept" aria-selected="false">บันทึก</button></div>
+<div class="set-leaf" data-sl="see">
+<div class="set-card"><h3>ความคมของภาพ</h3><div class="pick" data-pick="pace" role="group" aria-label="ความคมของภาพ"><button type="button" data-v="auto">อัตโนมัติ</button><button type="button" data-v="sharp">คมสุด</button><button type="button" data-v="even">สมดุล</button><button type="button" data-v="save">ประหยัดแบต</button></div><p class="vhelp" id="paceNow" aria-live="off"></p></div>
+<div class="set-card"><h3>ความดังของเสียง</h3><label class="slide"><span>เพลง <b></b></span><input type="range" id="volMusic" min="0" max="100" step="5"></label><label class="slide"><span>เสียงเกม <b></b></span><input type="range" id="volGame" min="0" max="100" step="5"></label></div>
+<div class="set-card"><h3>แสงของวิชา</h3><div class="pick three" data-pick="lite" role="group" aria-label="แสงของวิชา"><button type="button" data-v="0">เต็ม</button><button type="button" data-v="1">กลาง</button><button type="button" data-v="2">น้อย</button></div><div class="two"><span>ภาพวาบขาวดำตอนโดนหนัก</span><div class="pick" data-pick="calm" role="group" aria-label="ภาพวาบขาวดำ"><button type="button" data-v="on">เปิด</button><button type="button" data-v="off">ปิด</button></div></div></div>
 </div>
-<div class="set-card">
-<h3>เสียง &amp; ดนตรี</h3>
-<div class="snd" role="group" aria-label="เสียง"><button type="button" data-k="music" aria-pressed="true">เพลง <b>เปิด</b></button><button type="button" data-k="sound" aria-pressed="true">เสียงเกม <b>เปิด</b></button></div><div class="snd" role="group" aria-label="แสงวิชา"><button type="button" id="liteBtn">แสงวิชา <b>เต็ม</b></button></div>
+<div class="set-leaf" data-sl="play" hidden>
+<div class="set-card"><h3>ปุ่มบังคับ</h3><button type="button" class="main" id="fitBtn">จัดปุ่มให้เข้ามือ</button><p class="vhelp">ถนัดซ้ายหรือขวา ขนาด และตำแหน่ง</p><div class="two" data-need="buzz"><span>สั่นเมื่อโดนและเมื่อฟันเข้า</span><div class="pick" data-pick="buzz" role="group" aria-label="สั่น"><button type="button" data-v="on">เปิด</button><button type="button" data-v="off">ปิด</button></div></div></div>
+<div class="set-card"><h3>มุมกล้อง</h3><div class="views pick three" role="group" aria-label="มุมกล้อง"><button type="button" data-v="0" aria-pressed="false">ใกล้</button><button type="button" data-v="0.55" aria-pressed="false">กลาง</button><button type="button" data-v="1" aria-pressed="false">ไกล</button></div><label class="slide"><span>ความไวตอนหมุนมุมมอง <b></b></span><input type="range" id="turnPace" min="40" max="200" step="10"></label></div>
+<div class="set-card"><h3>ตอนเปิดออโต้</h3><div class="two"><span>วงล่าบนพื้น</span><div class="pick three" data-pick="range" role="group" aria-label="ขนาดวงล่า"><button type="button" data-v="near">เล็ก</button><button type="button" data-v="mid">กลาง</button><button type="button" data-v="far">ใหญ่</button></div></div><div class="two"><span>สู้ตัวใหญ่ที่สู้ไหว</span><div class="pick" data-pick="great" role="group" aria-label="ออโต้สู้เจ้าถิ่นและผู้ล่าที่สู้ไหว"><button type="button" data-v="on">สู้</button><button type="button" data-v="off">ไม่สู้</button></div></div><div class="two"><span>ใช้วิชาบนปุ่ม</span><div class="pick" data-pick="arts" role="group" aria-label="ออโต้ใช้วิชา"><button type="button" data-v="on">ใช้</button><button type="button" data-v="off">ไม่ใช้</button></div></div><label class="slide"><span>ดื่มโอสถเลือด <b></b></span><input type="range" id="sipRed" min="0" max="80" step="5"></label><label class="slide"><span>ดื่มโอสถปราณ <b></b></span><input type="range" id="sipBlue" min="0" max="80" step="5"></label><p class="vhelp">ตัวที่คุณแตะเลือก เขาสู้จนจบก่อนเสมอ แล้วจึงใครที่ตีเรา ตัวใหญ่ในวง ตัวในภารกิจ และตัวที่ใกล้สุด วงอยู่ตรงที่กาง เดินออกไปแล้วเขากลับมาเอง</p></div>
 </div>
-<div class="set-card">
-<h3>กฎฝึกตนอัตโนมัติ</h3>
-<div class="auto-grid">
-<div class="auto-tile"><span>เป้าหมายอสูร</span><b>ใกล้สุด + ภารกิจก่อน</b></div>
-<div class="auto-tile"><span>ดื่มโอสถโลหิต</span><b>ต่ำกว่า 40%</b></div>
-<div class="auto-tile"><span>ดื่มโอสถปราณ</span><b>ต่ำกว่า 30%</b></div>
-<div class="auto-tile"><span>เก็บสมบัติ</span><b>เข้าถุงอัตโนมัติ</b></div>
+<div class="set-leaf" data-sl="kept" hidden>
+<div class="set-card"><h3>บันทึกของคุณ</h3><p id="keptNow"></p><p class="vhelp">เก็บในเครื่องนี้เท่านั้น เกมบันทึกให้เองทุก 10 วินาที</p><ul class="kept" id="keptCopies" aria-label="สำเนาบันทึก"></ul></div>
+<div class="set-card"><h3>ย้ายไปเครื่องอื่น</h3><textarea id="keptText" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="รหัสบันทึก" placeholder="วางรหัสจากเครื่องเก่าที่นี่"></textarea><div class="two"><button type="button" id="keptOut">คัดลอกรหัส</button><button type="button" id="keptIn">ใช้รหัสนี้</button></div><p class="vhelp" id="keptNote" aria-live="polite"></p></div>
+<div class="set-card" id="appCard"><h3>เล่นแบบแอป</h3><p class="vhelp" id="appSay"></p><div class="two"><button type="button" id="appFull" aria-pressed="false">เต็มจอ</button><button type="button" id="appAdd">ติดตั้ง</button></div></div>
+<div class="set-card"><h3>เกี่ยวกับเกม</h3><p class="vhelp">TiTanTh โดย Jame · ภาพ โมเดล และเสียงทำขึ้นเพื่อเกมนี้ · ตัวอักษร IBM Plex Sans Thai ของ IBM (SIL OFL 1.1) · วาดด้วย three.js (MIT)</p><p class="vhelp">เกมไม่เก็บชื่อจริง เบอร์ หรือที่อยู่ของคุณ และไม่มีโฆษณา</p></div>
 </div>
-</div>
-<p class="set-sum" id="sum">รอบนี้ปราบอสูร 0 ตัว</p>
 </div>
 
-<div class="set stat p" id="stat" aria-label="ลงแต้มปราณค่าพลัง">
-<header><h2>ค่าพลัง <span class="stat-free-pill">เหลือ <b id="free">0</b> แต้ม</span></h2><button type="button" class="x" id="statX" aria-label="ปิด">✕</button></header>
-<div class="stat-dantian"><img src="a/ui/dantian-diagram.png?v=xian4" alt="แผนภาพชีพจรปราณตันเถียน"></div>
-<div class="stat-rows">
-<div class="stat-row" data-s="str"><img class="stat-ic" src="a/ui/meridian-str.png?v=xian4" alt=""><div class="stat-txt"><strong>พลังกายา</strong><small>เพิ่มพลังโจมตีปราณ</small></div><b>10</b><button type="button">+1</button></div>
-<div class="stat-row" data-s="sta"><img class="stat-ic" src="a/ui/meridian-sta.png?v=xian4" alt=""><div class="stat-txt"><strong>ธาตุโลหิต</strong><small>เพิ่มโลหิตและกายาป้องกัน</small></div><b>10</b><button type="button">+1</button></div>
-<div class="stat-row" data-s="dex"><img class="stat-ic" src="a/ui/meridian-dex.png?v=xian4" alt=""><div class="stat-txt"><strong>ก้าวพริ้ว</strong><small>เพิ่มความแม่นยำและจุดตาย</small></div><b>10</b><button type="button">+1</button></div>
-<div class="stat-row" data-s="int"><img class="stat-ic" src="a/ui/meridian-int.png?v=xian4" alt=""><div class="stat-txt"><strong>จิตวิญญาณ</strong><small>เพิ่มปราณสูงสุดและฟื้นปราณ</small></div><b>10</b><button type="button">+1</button></div>
-</div>
-<div class="der-grid" id="der"></div>
+<div class="set stat p" id="stat" role="dialog" aria-label="ค่าพลัง">
+<header><h2>ค่าพลัง</h2><button type="button" class="x" id="statX" aria-label="ปิด">✕</button></header>
+<div class="sw" id="statBody"></div>
+<footer class="sw-go" id="statGo" hidden><button type="button" class="sw-no">ล้าง</button><button type="button" class="sw-yes">ยืนยัน</button></footer>
 </div>
 
-<div class="joyHint" id="joyHint" aria-hidden="true"><i></i></div><div class="joy" id="joy" aria-hidden="true"><i></i></div><div class="edge" id="edge" aria-hidden="true"></div>
+<div class="joyHint" id="joyHint" aria-hidden="true"><i></i><s>ขึ้น</s><s>ลง</s><s>ซ้าย</s><s>ขวา</s></div><div class="joy" id="joy" aria-hidden="true"><i></i><s>ขึ้น</s><s>ลง</s><s>ซ้าย</s><s>ขวา</s></div><div class="edge" id="edge" aria-hidden="true"></div>
 <div class="act" id="act">
-<button type="button" class="dodge" id="dodgeBtn" data-b="2" aria-label="หลบ (3 เม็ดปราณ)"><img class="btn-art" src="a/icons/ui/act_dodge.png" alt=""><span class="d-lbl">หลบ</span><span class="dpips" aria-hidden="true"><i></i><i></i><i></i></span></button>
-<button type="button" class="borrow" id="borrowBtn" aria-label="ยืมแรง"><img class="btn-art" src="a/icons/ui/act_borrow.png" alt=""><span class="d-lbl">ยืมแรง</span></button>
-<button type="button" class="hit" id="hitBtn" aria-label="ตี"><img class="btn-art" src="a/icons/ui/act_attack.png" alt=""><svg class="ic-sword" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M33 4h3v3L19 24l-3-3Z" fill="#FFF6DF"/></svg><svg class="ic-talk" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M16 7a4 4 0 0 1 8 0h2l2 4H12l2-4h2Z" fill="#2a1d0c"/></svg><span>ตี</span></button>
+<button type="button" class="dodge" id="dodgeBtn" data-b="2" aria-label="หลบ"><img class="btn-art" src="a/icons/ui/act_dodge.webp?v=ink1" alt=""><span class="d-lbl">หลบ</span><span class="dpips" aria-hidden="true"><i></i><i></i></span></button>
+<button type="button" class="borrow kuen" id="borrowBtn" aria-label="วิชาคืน"><img class="btn-art" src="a/icons/ui/act_borrow.webp?v=ink1" alt=""><em class="way"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H10a5.5 5.5 0 0 0 0 11h9M14.5 12.5 19 17l-4.5 4.5"/></svg></em><span class="d-lbl">คืน</span><b aria-hidden="true">3</b></button>
+<button type="button" class="hit" id="hitBtn" aria-label="ตี"><img class="btn-art" src="a/icons/ui/act_attack.webp?v=ink1" alt=""><svg class="ic-sword" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M33 4h3v3L19 24l-3-3Z" fill="#FFF6DF"/></svg><svg class="ic-talk" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M16 7a4 4 0 0 1 8 0h2l2 4H12l2-4h2Z" fill="#2a1d0c"/></svg><span>ตี</span></button>
 </div>
 <div class="skills" id="skills" aria-hidden="true"></div>
+<button type="button" class="set-btn" id="setBtn" hidden aria-label="สลับเพลง"><i aria-hidden="true">⇄</i><span></span></button>
 
 <div class="exp"><u id="expU" style="width:0%"></u><i>ตบะบำเพ็ญ</i><span id="expT">0.00%</span></div>
 </div>
-<div id="turn"><div><b>หมุนโทรศัพท์เป็นแนวนอน</b><p>เกมนี้ออกแบบให้เล่นจอนอน</p><button type="button" onclick="this.closest('#turn').remove()">เล่นแนวตั้งต่อ</button></div></div>
-<script src="bundle.js"></script></body></html>
+
+<script src="bundle.js?v=0181fbda"></script></body></html>
