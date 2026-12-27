@@ -25,6 +25,8 @@
 html,body{margin:0;height:100%;background:#f3e7de;overflow:hidden}
 /* Safari on an iPhone that lies makes the words of a wide line larger by itself: the owner's picture of 27 Dec 2026 shows a line of 13.5 points as 20, and the rows under it pushed off the glass. The sizes written here are the sizes meant */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* the glass has one size (client/src/onesize.js): whatever lies on the page may be drawn along, never drawn larger. A page that is larger already may be closed again with two fingers, everywhere */
+html{touch-action:pan-x pan-y}html.grown,html.grown *{touch-action:pan-x pan-y pinch-zoom!important}
 body{font:14px/1.45 "IBM Plex Sans Thai","Sukhumvit Set",sans-serif;color:var(--text)}
 .view{position:fixed;inset:0;user-select:none;-webkit-user-select:none}
 canvas#c{background:#f6ebe2;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
@@ -62,6 +64,8 @@ button img{pointer-events:none}
 #pops{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .pop{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:20px;line-height:1.1;color:#2a2424;text-shadow:0 0 2px #fff9f4,0 0 3px #fff9f4,0 0 6px #fff9f4;white-space:nowrap;animation:popUp .8s ease-out forwards}
 .pop.crit{font-size:30px;color:#c23c1c}.pop.ctr{font-size:26px;color:#3e4672}.pop.skill{font-size:23px;color:#8a531a}.pop.miss{font-size:17px;color:var(--soft)}.pop.hurt{color:#b5230f}
+/* what the blow was stands under its number, over the one who was struck: the strip of messages is for what stays true afterwards (client/src/hitword.js) */
+.pop.says{text-align:center;animation-duration:1.15s}.pop small{display:block;font-size:13px;font-weight:700;line-height:1.4;margin-top:-1px}.pop.crit small{font-size:14px}.pop.tell{font-size:15px;color:#2d3a66}
 .pop.emoji{animation:emojiPop 1.9s ease-out forwards}.pop.emoji img{width:46px;height:46px}
 @keyframes emojiPop{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}14%{opacity:1;transform:translate(-50%,-105%) scale(1.12)}24%,82%{opacity:1;transform:translate(-50%,-105%) scale(1)}100%{opacity:0;transform:translate(-50%,-145%) scale(.92)}}
 .got{display:inline-flex;gap:1px;vertical-align:-6px;margin:-3px 4px -3px -5px}.got img{width:24px;height:24px;object-fit:contain}
@@ -79,81 +83,96 @@ button img{pointer-events:none}
 .me .bar.mp{display:none}   /* qi stands in ten beads round the strike, there where it is spent */
 .bar span{position:relative;display:block;text-align:right;padding-right:7px;font-size:12px;line-height:14px;font-weight:700;color:#fffaf5;text-shadow:0 0 2px rgba(42,36,36,.9),0 1px 1px rgba(42,36,36,.9)}
 .bar span i{display:none}
+/* ---------- the order of the play screen (docs/design-all/SCREEN-ORDER.md) ----------
+   The right hand fights (.act .skills .slots .set-btn). The left hand travels (.joyHint, and .trip over it). Above lies what one looks at:
+     left: he himself, his errand, and in one column under it what has just come to him (.told)     middle: the one he has his eye on     right: the map, and three doors: the menu, the bag, the arts
+   On a small glass the errand draws itself together to a round mark while he has somebody before him (body.engaged, game.js), and that one's plate takes its place. Turned, everything keeps its corner.
+   --qw: how wide the errand's card is; --qb: how far down it reaches (game.js underQuest) */
+:root{--qw:236px}
 .me{position:absolute;left:var(--sl);top:8px;width:214px;height:52px;display:flex;align-items:center;gap:9px;z-index:3}
 .face{position:relative;width:50px;height:50px;flex:none;border-radius:50%;background:var(--lac) url(a/icons/ui/hud_hero_portrait.webp?v=ink1) center/cover;box-shadow:0 0 0 1.5px var(--gold),var(--drop)}
 .face b{z-index:3;position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);padding:0 6px;border-radius:7px;background:var(--lac);border:1px solid var(--gold);font-size:12px;line-height:15px;color:var(--gold2);white-space:nowrap}
 .me .w{flex:1;display:flex;flex-direction:column;gap:3px}
 .me .n{font-size:12px;font-weight:700;line-height:19px;margin-bottom:-2px;text-shadow:var(--halo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pts{position:absolute;left:calc(var(--sl) + 224px);top:11px;width:var(--tap);padding:0;border-radius:50%;z-index:3;background:var(--lac);border:1.5px solid var(--gold)}
-.pop.heal{color:#2f7a4a}.pts:not(.has){display:none}.pts img{width:38px;height:38px;object-fit:contain}
-.pts b{position:absolute;right:-5px;top:-4px;min-width:20px;padding:0 5px;border-radius:10px;background:var(--goldplate);color:var(--ink);font-size:12px;line-height:19px}
-.pts.first{animation:breathe 1.6s ease-in-out 8}@keyframes breathe{50%{box-shadow:0 0 0 4px rgba(200,81,47,.45)}}
-.quest{position:absolute;left:var(--sl);top:68px;width:236px;min-height:var(--tap);display:flex;flex-direction:column;justify-content:center;padding:3px 22px 3px 46px;z-index:3;cursor:pointer;border:solid transparent;border-width:0;background:var(--plate);border:1px solid var(--line);border-radius:22px 8px 8px 22px;box-shadow:var(--drop)}
+/* his picture is the door to his powers; the points that wait stand beside his name */
+#me{cursor:pointer}#me .n{display:flex;align-items:center;gap:5px;padding-right:1px}#who{overflow:hidden;text-overflow:ellipsis;padding-top:.32em;margin-top:-.32em}
+.pts{flex:none;margin-left:auto;padding:0 5px;border-radius:9px;background:var(--goldplate);box-shadow:0 0 0 1px var(--gold);color:var(--ink);font-size:12.5px;line-height:17px;text-shadow:none}.pts:not(.has){display:none}.pts.first{animation:breathe 1.6s ease-in-out 8}@keyframes breathe{50%{box-shadow:0 0 0 4px rgba(200,81,47,.45)}}.pop.heal{color:#2f7a4a}
+.quest{position:absolute;left:var(--sl);top:68px;width:var(--qw);min-height:var(--tap);display:flex;flex-direction:column;justify-content:center;padding:3px 22px 3px 46px;z-index:3;cursor:pointer;background:var(--plate);border:1px solid var(--line);border-radius:22px 8px 8px 22px;box-shadow:var(--drop)}
 .quest::before{content:"";position:absolute;left:3px;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:url(a/icons/ui/hud_quest.webp?v=ink1) center/cover;box-shadow:0 0 0 1px var(--gold)}
 .quest h3{font-size:12px;line-height:16px;font-weight:700;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .quest p{display:flex;gap:6px;font-size:12px;line-height:17px;color:var(--text)}.quest p span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.quest p b{flex:none;color:var(--jade)}
 .quest p.done b{color:var(--jade)}.quest #qSide p{color:var(--soft)}.quest #qSide p:nth-child(n+2){display:none}
-.quest .qgo{position:absolute;right:9px;top:50%;transform:translateY(-52%);font-size:18px;font-weight:700;color:var(--gold)}
+.quest .qgo{position:absolute;right:9px;top:50%;transform:translateY(-52%);font-size:18px;font-weight:700;color:var(--gold2)}
+.quest.ready::after{content:"";position:absolute;inset:-3px;border-radius:24px 10px 10px 24px;box-shadow:0 0 0 2.5px #d6a975,0 3px 14px rgba(200,81,47,.38);pointer-events:none;animation:qready 1s ease-in-out 8 alternate}   /* it calls a few times and then only shines: what moves for ever on an iPhone keeps the whole glass being put together anew 60 to 120 times a second (27 Dec 2026) */@keyframes qready{from{opacity:.2}to{opacity:1}}
 
-/* ---------- top centre: target, helper line, height, area name ---------- */
+/* the one he has his eye on */
 .tgt{position:absolute;left:50%;top:8px;transform:translateX(-50%);display:none;align-items:center;gap:4px;z-index:3}
-.tgt .body{width:180px;height:40px;padding:3px 12px 0;border:solid transparent;border-width:0 20px;border-image:url(a/ink/ui/p-red.webp) 0 96 fill/0 30px stretch;color:var(--silk)}
+.tgt .body{width:min(212px,calc(100vw - 2*(var(--sr) + 246px)));height:40px;padding:3px 12px 0;border:solid transparent;border-width:0 20px;border-image:url(a/ink/ui/p-red.webp) 0 96 fill/0 30px stretch;color:var(--silk)}
 .tgt .n{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;line-height:17px;white-space:nowrap}.tgt .n span{overflow:hidden;text-overflow:ellipsis}.tgt .n small{font-size:12.5px;color:#ffdfc6}
 .tgt .bar{height:12px;margin-top:2px}.tgt .bar span{line-height:12px;font-size:12px}
 .tgt button{display:none;width:var(--tap);padding:0;border-radius:50%;font-size:14px;color:var(--red);background:var(--plate)}
-.tgt.big .body{width:min(264px,calc(100vw - 146px))!important;height:48px;padding-top:5px}.tgt.big .n{font-size:14.5px;line-height:19px}.tgt.big .bar{height:14px}.tgt.big .bar span{line-height:14px}.tgt.none .body .bar{visibility:hidden}.tgt.none #tgtX,.tgt.none #tgtBack{display:none}
-.autobar,.alt-badge{position:absolute;left:50%;top:60px;transform:translateX(-50%);padding:2px 14px;border-radius:12px;background:var(--plate);border:1px solid var(--hair);font-size:12px;font-weight:600;line-height:18px;white-space:nowrap;pointer-events:none;z-index:3}
-.autobar:not(.on){display:none}
-.alt-badge{display:none;top:86px;color:var(--gold2)}body.flying .alt-badge{display:block}
-.zban{position:absolute;left:50%;top:104px;transform:translateX(-50%) translateY(-8px);opacity:0;min-width:250px;padding:7px 34px 9px;text-align:center;pointer-events:none;z-index:4;transition:opacity .3s,transform .3s;border:solid transparent;border-width:0 46px;border-image:url(a/ink/ui/p-cloud.webp) 0 150 fill/0 68px stretch}
-.zban.on{opacity:1;transform:translateX(-50%)}
-.zban b{display:block;font-size:19px;line-height:26px;color:var(--text)}.zban small{display:block;font-size:12px;line-height:16px;color:var(--jade)}
+.tgt.big .body{width:min(264px,calc(100vw - 2*(var(--sr) + 246px)));height:48px;padding-top:5px}.tgt.big .n{font-size:14.5px;line-height:19px}.tgt.big .bar{height:14px}.tgt.big .bar span{line-height:14px}.tgt.none .body .bar{visibility:hidden}.tgt.none #tgtX,.tgt.none #tgtBack{display:none}
 
-/* ---------- top right: map, helper, menu, fly ---------- */
-.mapbox{position:absolute;right:var(--sr);top:8px;width:196px;height:112px;z-index:4;pointer-events:none}.mapbox>*{pointer-events:auto}
+/* what has just come to him: pills that still work, one card to touch, and the lines. One under the other, so none can lie on another */
+.told{position:absolute;left:var(--sl);top:calc(var(--qb,114px) + 7px);width:min(300px,calc(100vw - var(--sl) - var(--sr) - 70px));display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none;z-index:5}.coaching .told{width:min(300px,calc(100vw - var(--sl) - var(--sr) - 192px))}
+.buffs{display:flex;flex-wrap:wrap;gap:5px}.buffs:empty{display:none}.buffs span{display:flex;align-items:center;gap:4px;height:24px;padding:0 8px 0 3px;border-radius:12px;background:rgba(253,246,240,.93);box-shadow:0 0 0 1px var(--hair);font-size:12px;font-weight:700;color:var(--text)}.buffs img{width:22px;height:22px;object-fit:contain}
+.fit-tip{display:flex;align-items:center;gap:8px;max-width:100%;min-height:46px;padding:5px 8px 5px 12px;font-size:13px;font-weight:600;line-height:1.3;text-align:left;white-space:normal;pointer-events:auto}.fit-tip img{flex:none;width:34px;height:34px;margin-left:-4px;object-fit:contain}.fit-tip small{display:block;font-size:12.5px;font-weight:600;color:var(--gold2)}.fit-tip .go{flex:none;margin-left:auto;padding:0 11px;border-radius:10px;background:var(--goldplate);box-shadow:0 0 0 1px var(--gold);font-weight:700;line-height:28px;color:var(--ink);white-space:nowrap}
+.log{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;pointer-events:none}
+.log div,.hint{max-width:100%;padding:3px 12px 0;border-radius:9px;background:rgba(253,246,240,.90);box-shadow:0 0 0 1px var(--hair);font-size:12px;font-weight:600;line-height:18px;transition:opacity .6s}.log div{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.log div:nth-last-child(n+3){display:none}.log .m{color:var(--soft)}.log .c,.log .g{color:var(--gold2)}.log .q{color:var(--jade)}
+
+/* the name of a land is told when he comes into it */
+.zban{position:absolute;left:50%;top:104px;transform:translateX(-50%) translateY(-8px);opacity:0;width:max-content;min-width:250px;max-width:340px;padding:7px 20px 9px;text-align:center;pointer-events:none;z-index:4;transition:opacity .3s,transform .3s;border:solid transparent;border-width:0 46px;border-image:url(a/ink/ui/p-cloud.webp) 0 150 fill/0 68px stretch}
+.zban.on{opacity:1;transform:translateX(-50%)}
+.zban b{display:block;font-size:19px;line-height:26px;color:var(--text)}.zban small{display:block;font-size:12px;line-height:16px;color:var(--jade);text-wrap:balance}
+
+/* where he is: the map; on its rim how many are here with him, or in the air how high he is: one of the two, or the plate runs into the foe's on a narrow glass. Beside it the three doors one opens again and again */
+.mapbox{position:absolute;right:var(--sr);top:8px;width:250px;height:112px;z-index:4;pointer-events:none}.mapbox>.mini,.menu>button{pointer-events:auto}
 .mini{position:absolute;right:0;top:0;width:76px;height:76px;border-radius:50%;overflow:hidden;cursor:pointer;background:#f3e7de;box-shadow:0 0 0 1.5px var(--gold),0 0 0 3px var(--lac),var(--drop)}
 .mapbox>.mini-ring{pointer-events:none!important;inset:auto;right:-5px;top:-5px;width:86px;height:86px}
 .mini canvas{width:100%;height:100%;display:block}
-.area{position:absolute;right:0;top:84px;width:max-content;max-width:300px;overflow:hidden;text-overflow:ellipsis;padding:0 10px;border-radius:9px;background:var(--plate);border:1px solid var(--hair);font-size:12.5px;font-weight:600;line-height:19px;white-space:nowrap}
+.where{position:absolute;right:0;top:68px;z-index:3;min-width:76px;padding:0 7px;border-radius:9px;background:var(--plate);border:1px solid var(--hair);font-size:12px;font-weight:600;line-height:17px;text-align:center;white-space:nowrap}.where:not(:has(span:not(:empty))){display:none}.where:has(#altVal:not(:empty)) #hereN{display:none}
 .menu{position:absolute;right:88px;top:0;display:flex;gap:10px}
-.menu button::before,.fly-btn::before,.round::before{content:"";position:absolute;inset:-4px;border-radius:50%}   /* the finger may miss the picture by a little */
-.menu button,.fly-btn,.round{position:relative;width:44px;height:44px;min-width:0;min-height:0;padding:0;border-radius:50%;border:0;background:var(--lac);box-shadow:0 0 0 1.5px var(--gold),var(--drop)}
-.menu button img,.fly-btn .btn-art,.round img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.menu .lb,.fly-btn span,.round .lb{position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);padding:0 5px;border-radius:6px;background:rgba(253,246,240,.95);box-shadow:0 0 0 1px var(--hair);font-size:12px;font-weight:600;line-height:14px;white-space:nowrap}
-.menu small{display:none}
-#auto[aria-pressed=true]{box-shadow:0 0 0 3px var(--red2),0 0 10px rgba(200,81,47,.55)}
-#moreBtn[data-dot]::after,.more [data-dot]::after{content:"";position:absolute;right:-1px;top:-1px;width:12px;height:12px;border-radius:50%;background:var(--red2);border:2px solid var(--lac)}
-.fly-btn{position:absolute;right:calc(var(--sr) + 198px);top:8px;z-index:4}
-.fly-btn.air{box-shadow:0 0 0 3px var(--red2),0 0 10px rgba(200,81,47,.55)}
+.menu button::before,.trip button::before,.round::before{content:"";position:absolute;inset:-4px;border-radius:50%}   /* the finger may miss the picture by a little */
+.menu button,.trip button,.round{position:relative;width:44px;height:44px;min-width:0;min-height:0;padding:0;border-radius:50%;border:0;background:var(--lac);box-shadow:0 0 0 1.5px var(--gold),var(--drop)}
+.menu button img,.trip button img,.round img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.menu .lb,.trip .lb,.quest>.lb,.round .lb{position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);padding:0 5px;border-radius:6px;background:rgba(253,246,240,.95);box-shadow:0 0 0 1px var(--hair);font-size:12.5px;font-weight:600;line-height:14px;white-space:nowrap}.quest>.lb{display:none;z-index:2}
+:is(.menu,.more) [data-dot]::after{content:"";position:absolute;right:-1px;top:-1px;width:12px;height:12px;border-radius:50%;background:var(--red2);border:2px solid var(--lac)}
 
-/* ---------- menu sheet ---------- */
-/* the notch of a phone that lies takes its points besides: inside a fixed width it cut the fifth picture of every row (27 Dec 2026) */.more{position:absolute;right:0;top:0;bottom:0;width:calc(392px + var(--sr));padding:10px calc(var(--sr) + 4px) 10px 16px;z-index:36;display:flex;flex-direction:column;gap:6px;background:#fcf3ec url(a/ink/ui/paper.webp);border-left:7px solid #565b78;box-shadow:-1.5px 0 0 var(--gold),inset 1.5px 0 0 var(--gold),0 0 0 100vmax rgba(240,227,217,.66)}
+/* the left hand travels: up into the air, and the helper; in the air, what carries him. They stand at the stick (--tx --ty: fit.js trip) and a thumb that slides off them has the stick */
+.trip{position:absolute;left:calc(var(--sl) + var(--tx));bottom:calc(var(--sb) + var(--ty));display:flex;gap:16px;z-index:5;pointer-events:none}.trip button{width:46px;height:46px;pointer-events:auto;touch-action:none}
+.trip em{position:absolute;right:-8px;top:-5px;min-width:20px;padding:0 5px;border-radius:9px;background:var(--lac);border:1px solid var(--gold);font-size:12px;font-weight:700;line-height:16px;text-align:center;color:var(--ink)}
+#auto[aria-pressed=true]{box-shadow:0 0 0 3px var(--red2),0 0 10px rgba(200,81,47,.55)}
+/* in the air the great button of the right hand lands him, so the left has only what carries him; in the sect there is nobody to hunt */body:not(.flying) #flyStyleBtn,body.flying :is(#flyBtn,#auto),body.in-town #auto[aria-pressed=false]{display:none}
+
+/* ---------- everything: four groups, the words at the side or above ---------- */
+/* the notch of a phone that lies takes its points besides: inside a fixed width it cut the last picture of every row (27 Dec 2026) */.more{position:absolute;right:0;top:0;bottom:0;width:calc(406px + var(--sr));padding:10px calc(var(--sr) + 6px) 10px 14px;z-index:36;display:flex;flex-direction:column;gap:4px;background:#fcf3ec url(a/ink/ui/paper.webp);border-left:7px solid #565b78;box-shadow:-1.5px 0 0 var(--gold),inset 1.5px 0 0 var(--gold),0 0 0 100vmax rgba(240,227,217,.66)}
 .more header{display:flex;align-items:center;justify-content:space-between}.more h2{font-size:18px}
-.more-grid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:4px 2px;align-items:center;justify-items:center;overflow:auto}
-.more-grid button{position:relative;flex-direction:column;gap:4px;width:70px;height:auto;min-height:80px;padding:0;border:0;background:none;font-size:12px}
-.more-grid button img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--lac);box-shadow:0 0 0 1.5px var(--gold)}
-.more-grid .lb{white-space:nowrap}.more-grid [data-dot]::after{right:8px;top:1px}
+.more-grid{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0;overflow:auto;overscroll-behavior:contain}
+.more-grid section{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center}.more-grid section+section{border-top:1px solid var(--hair)}.more-grid section>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center}
+.more-grid h3{font-size:13.5px;line-height:1.5;font-weight:700;color:var(--gold2)}
+.more-grid button{position:relative;flex-direction:column;gap:3px;width:78px;max-width:100%;height:auto;min-height:76px;padding:0;border:0;background:none;font-size:13px}
+.more-grid button img{width:50px;height:50px;border-radius:50%;object-fit:cover;background:var(--lac);box-shadow:0 0 0 1.5px var(--gold)}
+.more-grid .lb{white-space:nowrap}.more-grid [data-dot]::after{right:12px;top:2px}
 
 /* ---------- the right hand: six buttons, always there and always in the same place ----------
    The strike lies where the thumb comes to rest; the others stand round it on one ring, each in a direction of its own and all equally near, so that a thumb learns directions and need not look down.
      left: evade      up left: return      up: edge      up right: formation      further up: the great art      down left: the remedy (fields only)
    One sees 50 px and touches 60 px: 9.6 mm of glass on a phone 390 wide, what a thumb needs to hit again and again (the studies: docs/design-all/PLAY-SCREEN.md).
    --hx --hy: the strike, from the corner of the hand; --ox --oy: how far a button stands from the strike; --k: how large. These are only where a new hand begins: every player may measure them with his own thumbs, change sides, or move any button (fit.js). The contest ground and the fields read these same lines */
-:root{--k:1;--hx:80px;--hy:120px;--jx:66px;--jy:128px;--above:calc(var(--hy) + 177px*var(--k) + 34px)}@media (max-height:480px){:root{--hx:84px;--hy:86px;--jy:94px}}
+:root{--k:1;--hx:80px;--hy:120px;--jx:66px;--jy:128px;--tx:12px;--ty:204px;--above:calc(var(--hy) + 177px*var(--k) + 34px)}@media (max-height:480px){:root{--hx:84px;--hy:86px;--jy:94px;--ty:158px}}
 .act,.skills{position:absolute;right:var(--sr);bottom:calc(8px + var(--sb));width:0;height:0;z-index:5}
 .act button,.skills .gr-sk,.slots #useRed{position:absolute;right:calc(var(--hx) + (var(--ox) - var(--d) / 2) * var(--k));bottom:calc(var(--hy) + (var(--oy) - var(--d) / 2) * var(--k));width:calc(var(--d) * var(--k));height:calc(var(--d) * var(--k));min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:var(--lac);box-shadow:0 0 0 1.5px var(--gold),var(--drop);touch-action:none}
 .act .hit{--d:72px;--ox:0px;--oy:0px}.act .dodge{--d:50px;--ox:var(--dodge-x,78px);--oy:var(--dodge-y,0px)}.act .borrow{--d:50px;--ox:var(--back-x,55px);--oy:var(--back-y,55px)}
 .act .dodge::before,.act .borrow::before,.gr-sk::before,.slots #useRed::before{content:"";position:absolute;inset:-5px;border-radius:50%}
 /* the other hand presses: everything of the two hands changes sides */
-.lefty :is(.act,.skills,.slots,.flight-arc){right:auto;left:var(--sl)}.lefty .act button,.lefty .skills .gr-sk,.lefty .slots #useRed{right:auto;left:calc(var(--hx) + (var(--ox) - var(--d) / 2) * var(--k))}.lefty .beads{right:auto;left:var(--hx)}.lefty .flight-arc button{right:auto;left:calc(var(--hx) - 26px)}.lefty .joyHint{left:auto;right:calc(var(--sr) + var(--jx) - 52px)}.lefty .aim-cancel-zone{right:auto;left:calc(var(--sl) + var(--hx) + var(--ox)*var(--k) - 30px)}
+.lefty :is(.act,.skills,.slots){right:auto;left:var(--sl)}.lefty .act button,.lefty .skills .gr-sk,.lefty .slots #useRed{right:auto;left:calc(var(--hx) + (var(--ox) - var(--d) / 2) * var(--k))}.lefty .beads{right:auto;left:var(--hx)}.lefty .trip{left:auto;right:calc(var(--sr) + var(--tx));flex-direction:row-reverse}.lefty .joyHint{left:auto;right:calc(var(--sr) + var(--jx) - 52px)}.lefty .aim-cancel-zone{right:auto;left:calc(var(--sl) + var(--hx) + var(--ox)*var(--k) - 30px)}
 /* the workshop (fit.js): the world behind is veiled, the real buttons stand in their real places in full colour, and a small sheet says what to do */
 .fit{position:absolute;inset:0;z-index:70;touch-action:none;background:rgba(246,234,225,.66)}.fit.measuring{background:rgba(246,234,225,.82)}
-.fitting :is(.act,.skills,.slots,.joyHint){display:block!important;visibility:visible!important;z-index:71!important;pointer-events:none}.fitting .joyHint{display:grid!important;opacity:1}.fitting :is(.act,.skills,.slots,.joyHint) *{visibility:visible!important;pointer-events:none!important}.fitting :is(.flight-arc,.tray,#slotsMore,.pan,.set,.death,.fit-tip){display:none!important}
-.fitting :is(.act button,.skills .gr-sk,.slots #useRed,.joyHint)::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:none;border:1.5px dashed var(--jade)}
+.fitting :is(.act,.skills,.slots,.joyHint,.trip){display:block!important;visibility:visible!important;z-index:71!important;pointer-events:none}.fitting .joyHint{display:grid!important;opacity:1}.fitting .trip{display:flex!important}.fitting .trip #auto{display:block!important}.fitting :is(.act,.skills,.slots,.joyHint,.trip) *{visibility:visible!important;pointer-events:none!important}.fitting :is(.tray,#slotsMore,.pan,.set,.death,.told){display:none!important}
+.fitting :is(.act button,.skills .gr-sk,.slots #useRed,.trip button,.joyHint)::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:none;border:1.5px dashed var(--jade)}
 .fit-pan{position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);width:min(340px,100vw - 24px);padding:14px 18px 16px;display:flex;flex-direction:column;gap:9px;text-align:center;border:0 solid transparent;border-radius:5px;background:#fcf3ec url(a/ink/ui/paper.webp);border-image:url(a/ink/ui/frame.webp) 116/22px round}.fit-pan h2{font-size:17px;line-height:24px}.fit-pan p{font-size:13.5px;line-height:1.5;min-height:41px;color:var(--text)}.fit-row{display:flex;gap:8px}.fit-row button{flex:1;padding:0 6px;font-size:13.5px}.fit-row button[aria-pressed=true]{border-color:var(--jade);background:#fffaf5;box-shadow:0 0 0 1.5px var(--jade);font-weight:700}
 @media (max-height:480px){.fit-pan{gap:5px;padding:9px 16px 11px}.fit-pan p{min-height:0}}
-/* once, on the first visit: the offer to make the buttons fit, just above them */
-/* a note stands over the stick, at the hand that has no other buttons: over the arts it lay on the great one and under the button that changes the songs (the owner's two pictures, 27 Dec 2026) */.fit-tip{position:absolute;left:var(--sl);bottom:calc(var(--jy) + 66px + var(--sb));z-index:5;min-height:44px;max-width:min(300px,46vw);padding:0 14px;font-size:13px;font-weight:600;white-space:nowrap}.lefty .fit-tip{left:auto;right:var(--sr)}@media (max-height:480px){.fit-tip{left:auto;right:calc(var(--sr) + 210px);bottom:calc(8px + var(--sb))}.lefty .fit-tip{right:auto;left:calc(var(--sl) + 210px)}}
 /* a press is answered at once: the button gives way, a drop of ink spreads from it (onehand.js feel) */
 .act button,.skills .gr-sk,.slots #useRed{transition:transform .13s cubic-bezier(.3,1.7,.5,1)}.act button.dn,.skills .gr-sk.dn,.slots #useRed.dn{transform:scale(.88);transition:transform .03s}
 .rip{position:absolute;inset:-2px;border-radius:50%;border:3px solid var(--w,var(--gold));pointer-events:none;z-index:1;animation:rip .32s ease-out forwards}@keyframes rip{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.5)}}
@@ -219,16 +238,8 @@ body.in-town:not(.flying) :is(.skills,.beads){display:none}
 .joyHint i{width:42px;height:42px;border-radius:50%;background:rgba(253,246,240,.86);border:2px solid rgba(42,36,36,.52);box-shadow:var(--drop)}.joyHint.off{opacity:0}
 .joy{position:absolute;display:none;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid rgba(42,36,36,.55);background:radial-gradient(closest-side,rgba(253,246,240,.62),rgba(253,246,240,.24));pointer-events:none;z-index:4}
 .joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(253,246,240,.95);border:2px solid var(--jade);box-shadow:var(--drop)}
-.flight-arc{position:absolute;right:var(--sr);bottom:calc(8px + var(--sb));width:0;height:0;display:none;z-index:6}body.flying .flight-arc{display:block}body.flying :is(.skills,.slots,.beads){display:none}
-.flight-arc button{position:absolute;right:calc(var(--hx) - 26px);bottom:calc(var(--hy) + var(--oy)*var(--k) - 26px);width:52px;height:52px;min-width:0;min-height:0;padding:0;flex-direction:column;gap:0;border-radius:50%;font-size:12px;line-height:14px;background:var(--lac);border:0;box-shadow:0 0 0 1.5px var(--gold),var(--drop);touch-action:none}.flight-arc button.held{box-shadow:0 0 0 3px var(--jade),var(--drop);color:var(--jade)}
-#flyLand{display:none}.fmode{position:absolute;left:var(--sl);top:calc(var(--qb,116px) + 7px);display:none;height:32px;min-height:0;padding:0 12px;border-radius:16px;font-size:12px;z-index:4}.fmode::before{content:"";position:absolute;inset:-6px}body.flying .fmode{display:inline-flex}body.flying .log{top:calc(var(--qb,116px) + 58px)}   /* --qb: how far down the errand's card reaches (game.js paintQuest). What hangs below it hangs below it, however many lines it has (the owner's picture, 27 Dec 2026) */
+body.flying :is(.skills,.slots,.beads){display:none}
 .wind-lines{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;z-index:1;background:radial-gradient(ellipse at center,transparent 58%,rgba(42,36,36,.08) 86%,rgba(42,36,36,.20) 100%)}body.flying-fast .wind-lines{opacity:1}
-.log{position:absolute;left:var(--sl);top:max(124px,calc(var(--qb,116px) + 7px));display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:236px;pointer-events:none;z-index:3}
-.log div{max-width:100%;padding:1px 12px;border-radius:9px;background:rgba(253,246,240,.90);box-shadow:0 0 0 1px var(--hair);font-size:12px;font-weight:600;line-height:18px;text-align:center;transition:opacity .6s;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-/* in a fight nothing is written over the fighters: the words stand at the left edge, under the quest */
-body.fighting .log{left:var(--sl);transform:none;bottom:auto;top:max(124px,calc(var(--qb,116px) + 7px));width:206px;align-items:flex-start}body.fighting .log div{text-align:left}
-.log div:nth-last-child(n+3){display:none}.log .m{color:var(--soft)}.log .c,.log .g{color:var(--gold2)}.log .q{color:var(--jade)}
-.hint{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .8s}
 .coach{position:absolute;z-index:37;width:0;height:0;pointer-events:none}
 .coach i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid var(--red2);animation:coach 1.2s ease-in-out 12}@keyframes coach{50%{transform:scale(1.12);opacity:.7}}
 .coach.over p{top:auto;bottom:32px;right:auto;left:50%;transform:translateX(-50%)}.coach p{position:absolute;right:-22px;top:36px;padding:3px 12px;white-space:nowrap;font-size:13px;font-weight:600;border-radius:9px;background:var(--lac);border:1px solid var(--gold)}
@@ -236,8 +247,6 @@ body.fighting .log{left:var(--sl);transform:none;bottom:auto;top:max(124px,calc(
 .map-ov{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,76vh);height:min(300px,76vh);pointer-events:none;z-index:1;display:none;opacity:.85}.map-ov.on{display:block}.map-ov canvas{width:100%;height:100%;display:block}
 
 /* ---------- arena ---------- */
-body:has(.pan.open,.set.open,.death.open) .coach{visibility:hidden}
-body:has(.death.open) :is(.zban,.log,.act,.skills,.slots,.quest,.autobar,#tags){visibility:hidden}body:has(.death.open) .skills *{visibility:hidden}
 
 /* ---------- windows: one shell ---------- */
 .pan,.set{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(960px,100vw - var(--sl) - var(--sr) - 8px);height:min(540px,100% - 12px);display:none;z-index:35;grid-template-rows:var(--tap) minmax(0,1fr);gap:8px;padding:15px 25px 23px;
@@ -246,9 +255,6 @@ body:has(.death.open) :is(.zban,.log,.act,.skills,.slots,.quest,.autobar,#tags){
 .pan::before,.set::before{content:"";position:absolute;left:50%;top:-5px;width:172px;height:25px;margin-left:-86px;background:url(a/ink/ui/head.webp) center/contain no-repeat;z-index:1;pointer-events:none}
 .pan>header,.set>header{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:0 4px 0 12px}
 .pan h2,.set h2{flex:1;font-size:18px;line-height:24px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pan h2 small{margin-left:8px;font-size:12.5px;font-weight:600;color:var(--soft)}
-body:has(.pan.open,.set.open) :is(.fit-tip,.me,.pts,.quest,.tgt,.autobar,.alt-badge,.zban,.mapbox,.fly-btn,.fmode,.slots,.act,.skills,.exp,.joyHint,.joy,.flight-arc,.log,.hint,.map-ov,#tags,#pops){visibility:hidden}
-body:has(.pan.open,.set.open) :is(.act,.skills) *{visibility:hidden}
-body:has(.more:not([hidden])) :is(.act,.skills,.slots,.mapbox,.fly-btn,.tgt,.log){visibility:hidden}
 .tabs,.bag-tabs,.map-stabs,.sect-tabs{display:flex;gap:6px;flex:none}
 :is(.tabs,.bag-tabs,.map-stabs,.sect-tabs) button,.views button{padding:0 2px;font-size:13px;border:solid transparent;border-width:0 16px;border-radius:0;background:none;border-image:var(--p-paper);color:var(--soft)}
 :is(.tabs,.bag-tabs,.map-stabs,.sect-tabs) button[aria-selected=true],.views button[aria-pressed=true]{border-image:var(--p-indigo);color:var(--silk);font-weight:700}
@@ -310,7 +316,7 @@ body:has(.more:not([hidden])) :is(.act,.skills,.slots,.mapbox,.fly-btn,.tgt,.log
 .qcta{margin-top:auto;flex:none}
 
 /* guide */
-.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:8px}
+.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:8px}
 .gcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 12px;text-align:center}.gcard img{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 1.5px var(--gold)}.gcard h3{font-size:14.5px;color:var(--gold2)}.gcard p{font-size:12.5px;line-height:1.45;color:var(--text)}
 
 /* choosing a class */
@@ -355,7 +361,6 @@ body:has(.more:not([hidden])) :is(.act,.skills,.slots,.mapbox,.fly-btn,.tgt,.log
 .emote-bar{position:absolute;left:50%;bottom:calc(8px + var(--sb));transform:translateX(-50%);display:none;align-items:center;gap:6px;max-width:calc(100vw - 24px);padding:6px 10px;border-radius:14px;background:#fcf3ec url(a/ink/ui/paper.webp);border:1.5px solid var(--gold);box-shadow:var(--drop);z-index:35}.emote-bar.open{display:flex}
 .emote-hd{order:3;display:flex}.emote-hd-t{display:none}.emote-grid,.emoji-row{display:flex;gap:4px}.emoji-row{padding-left:8px;border-left:1px solid var(--hair)}
 .emote-bar button:not(.x){flex-direction:column;gap:0;padding:0;border:0;background:none;font-size:12px}.emote-grid button{width:56px;height:58px}.emote-grid .on{color:var(--jade)}.em-ic{width:42px;height:42px;object-fit:contain}.rx-ic{width:36px;height:36px;object-fit:contain}
-body:has(.emote-bar.open) :is(.act,.skills,.slots,.joyHint,.log,.exp,.flight-arc){visibility:hidden}body:has(.emote-bar.open) :is(.act,.skills) *{visibility:hidden}
 
 /* fallen, loading */
 .death{position:absolute;inset:0;display:none;place-items:center;z-index:38;background:radial-gradient(circle,rgba(250,238,230,.55),rgba(214,178,160,.90))}.death.open{display:grid}
@@ -366,30 +371,75 @@ body:has(.emote-bar.open) :is(.act,.skills,.slots,.joyHint,.log,.exp,.flight-arc
 
 /* bigger screens: the same screen, larger */
 @media (min-height:640px) and (min-width:1000px){
-  :is(.me,.pts,.quest,.tgt,.autobar,.alt-badge,.zban,.mapbox,.fly-btn,.fmode,.act,.skills,.slots,.log,.hint,.flight-arc,.emote-bar,.more-grid,.aim-cancel-zone){zoom:1.22}.more{width:calc(480px + var(--sr))}
+  :is(.me,.quest,.tgt,.told,.zban,.mapbox,.trip,.act,.skills,.slots,.set-btn,.emote-bar,.more-grid,.aim-cancel-zone){zoom:1.22}.more{width:calc(480px + var(--sr))}
   .pan,.set{zoom:1.25;width:min(960px,80vw - 32px);height:min(540px,80vh - 24px);box-shadow:0 0 0 100vmax rgba(240,227,217,.74)}.wardp{width:min(470px,44vw);box-shadow:none}
 }
 /* small phones: the target drops under the top row, windows give the middle more room */
 @media (max-width:790px){
-  .me{width:190px}.pts{left:var(--sl);top:max(122px,calc(var(--qb,116px) + 6px))}body:has(.pts.has) .log{left:calc(var(--sl) + 62px);max-width:200px}.quest{width:206px}
-  .tgt{top:60px;left:calc(50% + 40px)}.tgt .body{width:150px}.tgt #tgtBack{display:none}.autobar{top:108px}.alt-badge{top:132px}.zban{top:112px}
-  .log{width:220px}
   .bagp{grid-template-columns:138px minmax(0,1fr) 168px}.wrow{grid-template-columns:repeat(2,54px)}.worn-hero{width:62px;height:62px}.wsum{display:none}.grid{grid-template-columns:repeat(5,1fr)}.bag-tabs{gap:3px}
   .skillp{grid-template-columns:56px 178px minmax(0,1fr)}
   .stat{grid-template-columns:128px minmax(0,1.5fr) minmax(0,1fr)}.shopp,.smith{grid-template-columns:128px minmax(0,1fr)}
   .emote-bar{gap:3px;padding:6px 7px}.emote-grid button{width:46px}.emote-grid,.emoji-row{gap:1px}.emoji-row{padding-left:4px}.ward-ic{width:36px;height:36px}
 }
-@media (max-width:560px){.pan,.set{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-auto-rows:auto;overflow:auto}.pan>header{flex-wrap:wrap}.npc-side{display:none}.mapbody,#shopList,.rows,.sect-pane[data-sp=rank]{grid-template-columns:1fr}.mapstage{height:260px}.guide-grid,.awk-cards{grid-template-columns:1fr 1fr}.tier-grid,.sfx-grid{grid-template-columns:1fr 1fr}.wardp{left:50%;right:auto;top:auto;bottom:6px;transform:translateX(-50%);width:calc(100vw - 16px);height:55%}.more{width:100%}.tgt{top:122px}.autobar{top:170px}.zban{top:176px}.emote-bar{flex-wrap:wrap}.gr-cls-tabs{flex-direction:row}}
-/* held upright: the three round buttons hang under the map, so the bars are free; in a window the name, the purse and the close button share the first line and the tabs take the second */
-@media (orientation:portrait) and (max-width:600px){.area .sky{display:none}.mapbox{height:236px;width:92px}.area{max-width:calc(100vw - 236px)}.menu{right:0;top:170px;flex-direction:column;gap:16px}.fly-btn{right:var(--sr);top:118px}.pts{left:auto!important;right:var(--sr);top:298px!important}body:has(#pts.has) .tgt{left:var(--sl)!important;transform:none!important;top:122px}body .log,body.fighting .log{top:max(174px,calc(var(--qb,116px) + 7px));left:var(--sl)!important;max-width:calc(100vw - 92px)!important}.zban{left:calc(50% - 30px);min-width:0;max-width:calc(100vw - 82px);padding:7px 0 9px;border-width:0 42px;top:max(31%,258px)!important}.zban small{white-space:nowrap}.autobar{top:174px;left:var(--sl);transform:none;max-width:calc(100vw - 92px);overflow:hidden;text-overflow:ellipsis}body:has(.autobar.on) .log{top:202px}.pan>header,.set>header{row-gap:8px}.pan>header h2{order:1;flex:1 1 40%}.pan>header .purse,.pan>header .slot-p{order:2}.pan>header .x{order:3}.pan>header :is(.tabs,.bag-tabs,.map-stabs,.sect-tabs){order:4;flex:1 1 100%;justify-content:center}}
-/* the round buttons stand one under the other here: under the menu the word lay on the next of them (27 Dec 2026), so it stands beside it */
-@media (orientation:portrait) and (max-width:600px){.coach:not(.over) p{top:-14px;right:36px}}
-/* upright: the lowest third belongs to the hands, he stands above it; what is told about the fight stands between him and the hands */
-@media (orientation:portrait) and (max-width:900px){#tags{clip-path:inset(0 0 290px 0)}.hint{left:16px;transform:none;bottom:calc(var(--jy) + 72px + var(--sb))}.lefty .hint{left:auto;right:16px}.fit-tip{right:auto;left:var(--sl);bottom:calc(var(--jy) + 62px + var(--sb))}.lefty .fit-tip{left:auto;right:var(--sr)}}
+@media (max-width:560px){.pan,.set{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-auto-rows:auto;overflow:auto}.pan>header{flex-wrap:wrap}.npc-side{display:none}.mapbody,#shopList,.rows,.sect-pane[data-sp=rank]{grid-template-columns:1fr}.mapstage{height:260px}.guide-grid,.awk-cards{grid-template-columns:1fr 1fr}.tier-grid,.sfx-grid{grid-template-columns:1fr 1fr}.wardp{left:50%;right:auto;top:auto;bottom:6px;transform:translateX(-50%);width:calc(100vw - 16px);height:55%}.emote-bar{flex-wrap:wrap}.gr-cls-tabs{flex-direction:row}}
+/* held upright: in a window the name, the purse and the close button share the first line and the tabs take the second */
+@media (orientation:portrait) and (max-width:600px){.pan>header,.set>header{row-gap:8px}.pan>header h2{order:1;flex:1 1 40%}.pan>header .purse,.pan>header .slot-p{order:2}.pan>header .x{order:3}.pan>header :is(.tabs,.bag-tabs,.map-stabs,.sect-tabs){order:4;flex:1 1 100%;justify-content:center}}
+/* ---------- the same order on every glass ----------
+   held upright: the bag and the arts hang under the map, and in a fight the plate of the foe stands beside the round mark of the errand */
+@media (max-width:790px){:root{--qw:206px}.me{width:190px}}
+@media (orientation:portrait) and (max-width:900px),(max-height:480px){
+  body.engaged .quest{width:44px;height:44px;min-height:0;padding:0;border-radius:50%}body.engaged .quest>*{display:none}body.engaged .quest::before{left:1px;width:40px;height:40px;margin-top:-20px}body.engaged .quest>.lb{display:block}body.engaged .quest.ready::after{border-radius:50%}
+}
+/* low, but not lying: with a card up there is room for one line under it */
+@media (min-height:481px) and (max-height:639px){.fit-tip~.log div:nth-last-child(n+2){display:none}}
+@media (orientation:portrait) and (max-width:900px){
+  :root{--qw:236px}.me{width:198px}
+  .menu{right:0;width:76px}.menu button{position:absolute;right:16px}#moreBtn{right:88px;top:0}#bagQ{top:112px}#skillQ{top:172px}
+  .tgt{left:calc(var(--sl) + 52px);top:68px;transform:none;width:min(268px,calc(100vw - var(--sl) - var(--sr) - 142px))}.tgt .body,.tgt.big .body{width:100%;padding-left:0;padding-right:0}
+  .zban{left:calc(50% - 30px);min-width:0;max-width:calc(100vw - 82px);padding:7px 0 9px;border-width:0 42px;top:max(31%,258px)}.zban small{white-space:normal;text-wrap:balance}
+  .lefty .zban{left:calc(50% + 30px)}
+  .coach:not(.over) p{top:-14px;right:36px}
+  #tags{clip-path:inset(0 0 290px 0)}   /* the lowest third belongs to the hands, he stands above it */
+}
+/* the name of a land keeps clear of the hand: on a low upright glass it stands beside the great art, on one that lies in the row of the errand */
+@media (orientation:portrait) and (max-height:700px){.zban{left:calc(50% - 56px);max-width:calc(100vw - 134px);top:229px;padding:4px 0 6px}.lefty .zban{left:calc(50% + 56px)}}
+@media (max-height:480px){.zban{left:calc(var(--sl) + var(--qw) + 10px);top:58px;min-width:0;max-width:calc(100vw - var(--sl) - var(--sr) - var(--qw) - 92px);padding:4px 0 6px;border-width:0 42px;transform:translateY(-8px)}.zban.on{transform:none}.zban small{text-wrap:balance}body:has(.zban.on) .told>.fit-tip{visibility:hidden}}
+@media (max-height:320px){.zban{max-width:calc(100vw - var(--sl) - var(--sr) - var(--qw) - 276px)}}
+@media (max-height:396px){.lefty .zban{left:calc(var(--sl) + 330px);top:92px;max-width:calc(100vw - var(--sl) - var(--sr) - 330px)}.lefty.coaching .told{top:96px}}
+/* the menu of a phone held upright comes up under the thumbs; where the glass is high enough the words stand over their row */
+@media (orientation:portrait) and (max-width:600px){
+  .more{left:0;right:0;top:auto;bottom:0;width:auto;max-height:86%;padding:10px calc(var(--sr) + 6px) calc(12px + var(--sb)) calc(var(--sl) + 6px);border-left:0;border-top:7px solid #565b78;box-shadow:0 -1.5px 0 var(--gold),inset 0 1.5px 0 var(--gold),0 0 0 100vmax rgba(240,227,217,.66)}.more:not([hidden]){animation:sheetUp .16s ease-out}@keyframes sheetUp{from{opacity:.4}}
+  .more-grid{flex:none}.more-grid button{width:82px;min-height:80px}.more-grid button img{width:54px;height:54px}
+}
+@media (orientation:portrait) and (max-width:600px) and (min-height:690px){.more-grid section{display:block;padding:3px 0 6px}.more-grid h3{padding:0 10px;line-height:26px}}
+@media (min-height:600px) and (min-width:601px){.more-grid{justify-content:flex-start}.more-grid section{padding:12px 0}}
+/* a phone that lies has no height: pills and words stand in one row, and a card to touch beside the errand, which draws itself together for it (order.js) */
+@media (max-height:480px){.told{flex-direction:row;width:min(560px,56vw)}.buffs{flex:none;flex-wrap:nowrap}.log{flex:1 1 0}.quest #qSide{display:none}
+  .told>.fit-tip{position:absolute;left:52px;bottom:calc(100% + 7px);width:max-content;max-width:min(350px,60vw);white-space:nowrap}.fit-tip span,.fit-tip small{overflow:hidden;text-overflow:ellipsis;padding-top:.32em;margin-top:-.32em}}
+@media (max-height:396px){.log div{-webkit-line-clamp:1}.log div:nth-last-child(n+2){display:none}}
+@media (max-height:480px) and (orientation:landscape){.more{padding-top:5px;padding-bottom:calc(4px + var(--sb));gap:0}.more header{position:absolute;right:calc(var(--sr) + 4px);top:7px;z-index:1}.more h2{display:none}.more{width:calc(434px + var(--sr))}.more-grid{padding-right:44px}.more-grid button{min-height:min(76px,calc((100dvh - var(--sb) - 16px)/4));gap:1px}.more-grid button img{width:min(50px,calc((100dvh - var(--sb) - 100px)/4));height:auto;aspect-ratio:1}}
+@media (max-height:345px){.coach:not(.over) p{top:-14px;right:84px}.mini{width:64px;height:64px}.mapbox>.mini-ring{width:74px;height:74px}.menu{right:76px}.where{top:54px;min-width:64px}}
+/* the narrowest that lies: the plate of the foe stands between him and the three doors */
+@media (orientation:landscape) and (max-width:720px){.tgt{left:calc(50% - 25px)}.tgt .body,.tgt.big .body{width:200px}}
+@media (orientation:landscape) and (max-width:640px){#skillQ{display:none}.tgt{left:calc(50% + 8px)}.tgt .body,.tgt.big .body{width:168px}.told{width:calc(100vw - var(--sl) - var(--sr) - 290px)}}
+/* the other hand on a low glass that lies: its buttons reach up to where the errand stands. So the errand, always a round mark there (order.js), stands beside him, and what has come to him beyond the hand */
+@media (max-height:396px){.lefty .quest{left:calc(var(--sl) + 222px);top:12px}.lefty .told{left:calc(var(--sl) + 330px);top:66px;width:calc(100vw - var(--sl) - var(--sr) - 406px)}.lefty .told>.fit-tip{position:static}.lefty .fit-tip~.log{display:none}.lefty .tgt.big .body{width:212px}}
+@media (max-height:396px) and (max-width:790px){.lefty .quest{left:calc(var(--sl) + 198px)}}
+@media (max-height:396px) and (max-width:720px){.lefty .tgt{left:calc(50% + 3px)}.lefty .tgt .body,.lefty .tgt.big .body{width:148px}}
+
+/* what steps back while something else has the glass */
+body:has(.pan.open,.set.open) :is(.me,.quest,.tgt,.told,.zban,.mapbox,.trip,.slots,.act,.skills,.exp,.joyHint,.joy,.map-ov,#tags,#pops){visibility:hidden}body:has(.pan.open,.set.open) :is(.act,.skills) *{visibility:hidden}
+body:has(.more:not([hidden])) :is(.act,.skills,.slots,.set-btn,.mapbox,.trip,.tgt,.told){visibility:hidden}
+body:has(.emote-bar.open) :is(.act,.skills,.slots,.set-btn,.joyHint,.trip,.told,.exp){visibility:hidden}body:has(.emote-bar.open) :is(.act,.skills) *{visibility:hidden}
+body:has(.death.open) :is(.zban,.told,.act,.skills,.slots,.quest,.trip,#tags){visibility:hidden}body:has(.death.open) .skills *{visibility:hidden}
+body:has(.lying.open) :is(.act,.skills,.slots,.trip,.set-btn){visibility:hidden}body:has(.lying.open) :is(.act,.skills) *{visibility:hidden}
+body:has(.pan.open,.set.open,.death.open,.zban.on,.fit-tip) .coach{visibility:hidden}
+body.flying .fit-tip{display:none}
 @media (orientation:portrait) and (min-height:721px) and (max-width:900px){.aim-cancel-zone{--ox:-46px;--oy:271px}}   /* upright and tall: up along the edge of the glass, where the thumb runs anyway */
-@media (max-height:350px){.area{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 
+/* what the map says of the land one stands in lies under its name */
+#mapSub{display:block;margin:0;line-height:17px;font-weight:600}.mapp>header h2{line-height:22px}
 /* the spirit stone is a small round picture, not a western coin */
 .purse img{border-radius:50%}
 
@@ -418,7 +468,6 @@ body.in-trial :is(#tags,.zban,.quest,.slots,.mapbox,.tgt){visibility:hidden}
 .bed>img{position:absolute;left:50%;bottom:calc(16px + 30%);height:62%;transform:translateX(-50%);z-index:1}.bed>i{position:absolute;left:4px;top:4px;z-index:2}.bed>i img{width:34px;height:34px}.bed>span{position:absolute;left:4px;right:4px;bottom:-2px;font-size:13px;font-weight:700;line-height:1.3;text-shadow:var(--halo);z-index:2}.bed>u{position:absolute;left:0;bottom:-5px;height:4px;border-radius:2px;background:var(--jade)}.bed.ripe>i{filter:drop-shadow(0 0 6px #d8603a)}.bed.bare span,.bed.shut span{bottom:calc(16px + 34%)}.bed.shut::after{filter:grayscale(1) opacity(.4)}.bed.shut{opacity:1}.bed.shut span{color:var(--soft);font-weight:600}.bed.on::after{filter:drop-shadow(0 0 0 #a83a22) drop-shadow(0 0 5px #c8512f)}
 .seeds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;min-height:66px;align-items:center}.seeds .note{grid-column:1/-1;text-align:center;text-shadow:var(--halo);color:var(--text)}.seeds button{display:grid;grid-template-columns:42px 1fr;gap:0 7px;align-items:center;min-height:62px;padding:5px 7px;text-align:left;border-radius:10px;border:1.5px solid var(--line);background:rgba(253,246,240,.94);color:var(--text)}.seeds button i{grid-row:1/3}.seeds button i img{width:42px;height:42px}.seeds b{font-size:13px;line-height:1.25}.seeds small{line-height:1.25}.seeds button:disabled{opacity:.5}
 .cave .card{align-self:center;margin:auto;width:min(560px,96%);padding:16px 20px;border-radius:14px;background:rgba(253,246,240,.93);box-shadow:inset 0 0 0 1.5px var(--line);display:flex;flex-direction:column;gap:10px}.cave .big{font-size:26px;font-weight:700;color:var(--gold2)}.cave .soul{width:min(680px,98%);display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:18px}.relic{height:210px;display:grid;place-items:center}.relic img{max-width:180px;max-height:206px;filter:drop-shadow(0 6px 10px rgba(74,54,44,.35))}.soul .r{display:flex;flex-direction:column;gap:8px}.bar.qi{position:relative;height:22px;border-radius:11px;background:var(--wash);overflow:hidden;box-shadow:0 0 0 1.5px var(--line)}.bar.qi u{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#4b5277,#8f96b8)}.bar.qi span{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#fffaf5;text-shadow:0 0 2px #2a2424,0 1px 2px #2a2424}
-.buffs{position:absolute;left:calc(var(--sl) + 12px);top:132px;display:flex;gap:5px;pointer-events:none;z-index:3}.buffs span{display:flex;align-items:center;gap:4px;height:24px;padding:0 8px 0 3px;border-radius:12px;background:rgba(253,246,240,.93);box-shadow:0 0 0 1px var(--hair);font-size:12px;font-weight:700;color:var(--text)}.buffs img{width:22px;height:22px;object-fit:contain}
 @media (max-height:420px){.life{grid-template-columns:176px minmax(0,1fr) 208px}.life .btns button{min-height:44px}.relic{height:150px}.relic img{max-height:148px;max-width:130px}.cave .soul{grid-template-columns:136px minmax(0,1fr);padding:10px 14px}.bed{height:min(100%,150px)}}
 
 /* the first sight of the sect (game.js opening): the picture stands alone for a breath, then the instruments come up */
@@ -496,8 +545,6 @@ body.in-trial :is(#tags,.zban,.quest,.slots,.mapbox,.tgt){visibility:hidden}
 .ways button,.death .ways button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;width:100%;min-height:46px;padding:4px 26px 5px 12px;border:1px solid var(--hair);border-image:none;border-radius:10px;background:rgba(255,251,248,.72);color:var(--ink);text-align:left;font-weight:400}
 .ways button b{font-size:14px;line-height:1.35;font-weight:700}.ways button small{font-size:12px;line-height:1.35;color:var(--soft)}.ways button::after{content:"›";position:absolute;right:11px;top:50%;transform:translateY(-54%);font-size:19px;font-weight:700;color:var(--gold)}
 .rows li small.from{color:var(--soft);font-size:12px;margin-top:3px}
-/* upright, the bar of the one he aims at is as wide as the strip above it: a whole name fits */
-@media (orientation:portrait) and (max-width:600px){.tgt:not(.big) .body{width:236px;padding:3px 0 0}}
 
 /* ---- among others (together.js, others.js): names over heads, ready words, lying and being lifted */
 #names{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
@@ -520,10 +567,9 @@ body.in-trial :is(#tags,.zban,.quest,.slots,.mapbox,.tgt){visibility:hidden}
 .sg-how{font-size:13.5px;line-height:1.5;color:var(--ink);text-align:left}.sg-how i{font-style:normal;font-size:12.5px;color:var(--w);font-weight:700}
 .sg-deep{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--soft);min-height:44px}.sg-deep u{display:flex;gap:5px;text-decoration:none}.sg-deep u i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--w)}.sg-deep u i.on{background:var(--w)}.sg-deep button{margin-left:auto;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--w);color:#fffaf4;font-size:14px;font-weight:700;white-space:nowrap}.sg-deep button:disabled{background:none;color:var(--soft);box-shadow:inset 0 0 0 1.5px var(--hair);font-weight:500}
 .sg-new{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:8px;padding:2px 6px}.sg-new h3{font-size:25px;line-height:1.45;color:var(--w);text-align:center}.sg-new .sg-how{text-align:center;font-size:15px}.sg-new ul{display:flex;flex-direction:column;gap:4px;list-style:none;margin:4px 0 0;padding:0}.sg-new li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:13px;align-items:center;padding:8px 2px;border-top:1px solid var(--hair)}.sg-new li img{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 2px var(--w)}.sg-new li p{line-height:1.55;font-size:14px;text-align:left}.sg-new li b{font-size:16px}.sg-new li i{font-style:normal;font-size:12.5px;color:var(--w);font-weight:700}.sg-new li span{display:block}
-.set-btn{position:absolute;right:calc(10px + env(safe-area-inset-right));bottom:330px;width:56px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;border:1.5px solid var(--gold);border-radius:14px;background:var(--plate);box-shadow:var(--drop);color:var(--ink);font-size:12px;font-weight:700;line-height:1.3;white-space:nowrap;z-index:20;touch-action:none}.set-btn i{font-style:normal;font-size:16px;line-height:1}.set-btn[hidden],body.in-town:not(.flying) .set-btn,body.flying .set-btn{display:none}.set-btn:active{transform:scale(.94)}body:has(.pan.open,.set.open,.death.open) .set-btn,.opening .set-btn{visibility:hidden}.lefty .set-btn{right:auto;left:calc(10px + env(safe-area-inset-left))}
-@media (max-height:560px){.skillp{height:calc(100dvh - 20px)!important}.set-btn{bottom:auto;top:96px;right:calc(96px + env(safe-area-inset-right))}}
-/* upright and lower than 728 points (most iPhones while Safari shows its bars): the button that changes the songs lay on the one that makes him stronger, and at 659 one could not touch that at all (27 Dec 2026). It goes down beside the great art; lower still, the other steps beside the menu */@media (orientation:portrait) and (max-width:600px) and (max-height:727px){body:not(.lefty) .set-btn{bottom:259px;right:calc(3px + env(safe-area-inset-right));width:52px}}@media (orientation:portrait) and (max-width:600px) and (max-height:656px){.pts{top:226px!important;right:calc(var(--sr) + 62px)!important}.coach:not(.over) p{right:100px}}@media (orientation:portrait) and (max-width:600px) and (min-height:561px) and (max-height:600px){body:not(.lefty) .set-btn{right:calc(130px + env(safe-area-inset-right));bottom:252px}}
-/* a phone that lies: the great art at the end of the thumb's row (fit.js at()), the button that changes the songs above it, clear of the map and of the other arts */@media (max-height:480px){.skills .ult{--ox:var(--great-x,146px);--oy:var(--great-y,0px)}.set-btn{top:auto;bottom:calc(8px + var(--sb) + var(--hy) + 52px);right:calc(var(--sr) + var(--hx) + 118px)}.lefty .set-btn{right:auto;left:calc(var(--sl) + var(--hx) + 118px)}}
+.set-btn{position:absolute;right:max(3px,calc(var(--sr) + var(--hx) - 89px*var(--k)));bottom:calc(8px + var(--sb) + var(--hy) + 131px*var(--k));width:52px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;border:1.5px solid var(--gold);border-radius:14px;background:var(--plate);box-shadow:var(--drop);color:var(--ink);font-size:12px;font-weight:700;line-height:1.3;white-space:nowrap;z-index:20;touch-action:none}.set-btn i{font-style:normal;font-size:16px;line-height:1}.set-btn[hidden],body.in-town:not(.flying) .set-btn,body.flying .set-btn{display:none}.set-btn:active{transform:scale(.94)}body:has(.pan.open,.set.open,.death.open) .set-btn,.opening .set-btn{visibility:hidden}.lefty .set-btn{right:auto;left:max(3px,calc(var(--sl) + var(--hx) - 89px*var(--k)))}
+@media (max-height:560px){.skillp{height:calc(100dvh - 20px)!important}}
+/* a phone that lies: the great art at the end of the thumb's row (fit.js at()), the button that changes the songs above it, clear of the map and of the other arts */@media (max-height:480px){.skills .ult{--ox:var(--great-x,146px);--oy:var(--great-y,0px)}.set-btn{bottom:calc(8px + var(--sb) + var(--hy) + 52px);right:calc(var(--sr) + var(--hx) + 118px);width:56px}.lefty .set-btn{right:auto;left:calc(var(--sl) + var(--hx) + 118px)}}
 
 /* ---- the settings (settings.js): three leaves; what one chooses from lies in a row, how much of a thing is a line one drags */
 #set.set{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--tap) auto minmax(0,1fr);width:min(620px,100vw - var(--sl) - var(--sr) - 8px)}
@@ -533,53 +579,34 @@ body.in-trial :is(#tags,.zban,.quest,.slots,.mapbox,.tgt){visibility:hidden}
 .slide{display:grid;gap:0;font-size:13.5px}.slide span{display:flex;justify-content:space-between;color:var(--text)}.slide b{color:var(--gold2)}
 .slide input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}.slide input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#4b4f6e var(--at,50%),rgba(42,36,36,.18) var(--at,50%))}.slide input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#4b4f6e var(--at,50%),rgba(42,36,36,.18) var(--at,50%))}
 .slide input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;border:2px solid var(--gold);background:#fffaf4;box-shadow:0 1px 4px rgba(42,36,36,.28)}.slide input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;border:2px solid var(--gold);background:#fffaf4}.slide input:focus-visible{outline:2px solid #4b4f6e;outline-offset:-6px;border-radius:12px}
-.kept{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.kept li{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;min-height:44px}.kept button{min-height:44px;min-width:88px}#keptNow{font-size:14px;font-weight:600}/* sixteen points, or an iPhone enlarges the whole page when one touches the field, and the button beside it runs off the glass (27 Dec 2026) */#keptText{width:100%;box-sizing:border-box;min-height:58px;padding:10px;border:1px solid var(--hair);border-radius:10px;background:#fffdfa;color:var(--text);font-size:16px;font-family:inherit;resize:none;user-select:text;-webkit-user-select:text}#appSay{white-space:pre-line}#keptNote.bad{color:#a3311b;font-weight:600}
+.kept{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.kept li{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;min-height:44px}.kept button{min-height:44px;min-width:88px}#keptNow{font-size:14px;font-weight:600}#myName{width:100%;box-sizing:border-box;min-height:44px;padding:0 12px;border:1px solid var(--hair);border-radius:10px;background:#fffdfa;color:var(--text);font-size:16px;font-weight:600;font-family:inherit;user-select:text;-webkit-user-select:text}/* sixteen points, or an iPhone enlarges the whole page when one touches the field, and the button beside it runs off the glass (27 Dec 2026) */#keptText{width:100%;box-sizing:border-box;min-height:58px;padding:10px;border:1px solid var(--hair);border-radius:10px;background:#fffdfa;color:var(--text);font-size:16px;font-family:inherit;resize:none;user-select:text;-webkit-user-select:text}#appSay{white-space:pre-line}#keptNote.bad{color:#a3311b;font-weight:600}
 /* the other page plays */
 .away{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgba(240,227,217,.86);text-align:center;color:var(--text)}.away>div{display:grid;gap:12px;padding:24px;max-width:320px}.away h2{margin:0;font-size:20px}.away p{margin:0;line-height:1.6}.away button{min-height:52px}
 /* the words of the opening leave before the picture comes through them; nothing says "touch to skip" before there is something to skip */
 #loading.gone>*{opacity:0;transition:opacity .18s}#loading:not(.gone)~#skipFly{opacity:0}
-/* held upright: the menu is a sheet that comes up under the thumbs, not a tall page with thirteen things scattered over it; the frame of the foe and the word about the helper keep clear of the buttons on the right */
-@media (orientation:portrait) and (max-width:600px){
-.more{left:0;right:0;top:auto;bottom:0;width:auto;max-height:78%;padding:14px calc(var(--sr) + 6px) calc(16px + var(--sb)) calc(var(--sl) + 6px);border-left:0;border-top:7px solid #565b78;box-shadow:0 -1.5px 0 var(--gold),inset 0 1.5px 0 var(--gold),0 0 0 100vmax rgba(240,227,217,.66)}.more:not([hidden]){animation:sheetUp .16s ease-out}@keyframes sheetUp{from{opacity:.4}}
-.more-grid{flex:none;grid-template-columns:repeat(4,1fr);grid-auto-rows:auto;gap:14px 2px;padding-top:6px}.more-grid button{width:82px;min-height:84px;font-size:13px}.more-grid button img{width:56px;height:56px}
-.tgt:not(.big){left:calc(50% - 36px)}.tgt:not(.big) .body{width:222px}
-
-}
-body:has(.more:not([hidden]),.emote-bar.open) .fit-tip{visibility:hidden}.fmode{height:44px!important;border-radius:22px!important;padding:0 16px!important}
 .act .btn-art.held{inset:7%;width:86%;height:86%;border-radius:0;object-fit:contain}
-.quest.ready::after{content:"";position:absolute;inset:-3px;border-radius:24px 10px 10px 24px;box-shadow:0 0 0 2.5px #d6a975,0 3px 14px rgba(200,81,47,.38);pointer-events:none;animation:qready 1s ease-in-out 8 alternate}   /* it calls a few times and then only shines: what moves for ever on an iPhone keeps the whole glass being put together anew 60 to 120 times a second (27 Dec 2026) */@keyframes qready{from{opacity:.2}to{opacity:1}}
-.fit-tip.dry{display:flex;align-items:center;gap:8px;text-align:left;padding:6px 14px 6px 8px}.fit-tip.dry img{width:34px;height:34px}.fit-tip.dry small{display:block;font-size:12.5px;font-weight:600;color:var(--gold2)}
 #loading.failed u{display:none}#loading.failed span{max-width:300px;white-space:normal;text-align:center;font-size:15px;line-height:1.5;color:var(--text)}
 /* the names under the round buttons are read at arm's length, by the young and the old */
-.menu .lb,.fly-btn span,.round .lb,.act .hit>span,.act .d-lbl,.gr-sk>.lb,.slots .lb,.pts .lb{font-size:12.5px}
+.act .hit>span,.act .d-lbl,.gr-sk>.lb,.slots .lb{font-size:12.5px}
 /* the numbers on the bars: white with its own dark edge, so it is read on the full red as on the empty paper */
-.bar span{font-size:12.5px;text-shadow:0 0 2px #6d2214,0 0 3px #6d2214,0 1px 2px #6d2214}.quest .qgo{color:var(--gold2)}
+.bar span{font-size:12.5px;text-shadow:0 0 2px #6d2214,0 0 3px #6d2214,0 1px 2px #6d2214}
 /* the word that says the flight can be passed over goes with the flight */
 body:not(.opening) #skipFly{display:none}
-/* in the air: the choice of what carries him makes room for the one he has his eye on */
-body.flying.aimed .fmode{top:max(178px,calc(var(--qb,116px) + 62px))}   /* never ask for [style] here: every tag that moves would send the browser over the whole page again (a third of the work of a picture, until 26 Dec 2026) */
 /* the book of deeds */
 .deeds{margin-top:12px}.deeds h4 b{color:var(--jade)}
 /* a phone held lying, a tablet: the four paths stand beside each other, and the book has the room */
 @media (orientation:landscape),(min-width:561px){.skillp .gr-cls-tabs{flex-direction:row;justify-content:center;gap:26px}}
 .ward-ranks button{color:var(--text)}
 .sg-t p small{color:var(--text)!important;opacity:.86}
-/* the smallest phones (360 points): what is offered at the left never reaches the buttons of the right hand; the name of the place keeps all its letters */
-@media (orientation:portrait){.fit-tip.dry{max-width:calc(100vw - 190px);white-space:normal;line-height:1.3}}
-#hereN:not(:empty)::before{content:" · "}@media (orientation:portrait) and (max-width:600px){.area{max-width:calc(100vw - 228px);font-size:12px;padding:0 7px}#hereN:not(:empty)::before{content:""}.area:has(#hereN:not(:empty)) #cnt{display:none}}@media (max-width:380px){.area{max-width:none}}
 .ward-ot small{white-space:normal}
 /* what is still to come is pale, but its name can be read */
 .sg.far .sg-a b{color:#5f5552}
 /* a wide window: names whole, the list of lands as broad as its words */
-@media (min-width:561px){.tgt .body{width:212px}.mapbody{grid-template-columns:minmax(0,1.5fr) minmax(258px,1fr)}}
+@media (min-width:561px){.mapbody{grid-template-columns:minmax(0,1.5fr) minmax(258px,1fr)}}
 #mapAreas small,#mapPins small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal}
 .load small{font-size:12.5px}
 /* Thai marks stand above the line: a box that cuts words short leaves them their room */
-.me .n,.quest h3,.quest p span,.tgt .n span,.pan h2,.set h2,.mapside li b,.mapside li small,.ward-ot small,.sect-ladder small{padding-top:.32em;margin-top:-.32em}
-.log div{padding:3px 12px 0}
-/* one word at a time: the hint waits while the name of a land is shown */
-body:has(.zban.on) .coach{visibility:hidden}
-@media (orientation:portrait) and (max-width:600px){.zban small{white-space:normal;text-wrap:balance}}
+.court .me .n,.quest h3,.quest p span,.tgt .n span,.pan h2,.set h2,.mapside li b,.mapside li small,.ward-ot small,.sect-ladder small{padding-top:.32em;margin-top:-.32em}
 /* in the air the dodge is the drive: held down, its ring fills as he gathers speed (flight.js boost, --drive); the wind draws ink hairs at the rim of the picture (--rush) */
 .act .dodge.drive{--d:62px}.dodge.drive .dpips{display:none}
 .dodge.drive::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--red2) calc(var(--drive,0)*360deg),rgba(154,98,36,.28) 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));pointer-events:none}
@@ -641,13 +668,12 @@ body.flying-fast .wind-lines{opacity:calc(.35 + var(--rush,0)*.65)}
 .sg small,.sg .sg-from,.sg-few span,.sw small,.sw-now span,.qw small,.qw dt{color:#5d5046}.sg.on .sg-h small{color:var(--w)}.sw-ways small{color:#5b3a12}
 /* one thumb flies him: what up and down do stands in the ring, only while he is in the air */
 :is(.joyHint,.joy) s{display:none;position:absolute;left:50%;transform:translateX(-50%);text-decoration:none;font-size:12px;line-height:1.35;font-weight:700;color:rgba(42,36,36,.86)}:is(.joyHint,.joy) s:nth-of-type(1){top:3px}:is(.joyHint,.joy) s:nth-of-type(2){bottom:3px}:is(.joyHint,.joy) s:nth-of-type(n+3){left:6px;top:50%;transform:translateY(-50%)}:is(.joyHint,.joy) s:nth-of-type(4){left:auto;right:6px}body.flying :is(.joyHint,.joy) s{display:block}
-body.flying .fit-tip{display:none}
 
 /* ---- a phone that lies (the owner played it so on 27 Dec 2026 and sent pictures: "ผมว่าน่าจะต้องเช็คให้ละเอียดทุกจุด"). Safari leaves 290 to 405 points of height, so every row counts: what one came for lies on the glass without scrolling. tools/ui-shots.py --size 932x405 and 874x290, and then by eye */
 @media (orientation:landscape) and (max-height:480px){
   .pan,.set{height:calc(100% - 10px);padding-top:13px;padding-bottom:20px}
   .mapleg{gap:3px}.mapleg button{padding:0 6px;font-size:12.5px;flex:1 0 auto}.mapleg button i{margin-right:3px}
-  .alt-badge{top:62px}.emote-bar button{white-space:nowrap}body.flying .log div:nth-last-child(n+2){display:none}   /* under the button of the mount there is room for one note above the stick */
+  .emote-bar button{white-space:nowrap}
   /* how strong he is: a ready way is one line, the four rows lie two by two and all four are seen */
   .set.stat.open{height:auto;max-height:calc(100% - 10px);width:min(880px,calc(100vw - var(--sl) - var(--sr) - 8px));gap:5px;padding-top:12px;padding-bottom:18px;grid-template-rows:auto minmax(0,1fr)}.set.stat.open>header{grid-area:1/1}.set.stat.open>.sw{grid-row:2}.set.stat.open>.sw-go{grid-area:1/1;justify-self:end;align-self:center;margin-right:68px;width:min(380px,54%);margin-top:5px;z-index:1}.sw-go button{min-height:44px;font-size:15px}
   .sw{gap:6px;padding-top:3px}.sw-rows p span{display:inline-block;margin-right:9px}.sw-say{line-height:1.4}.sw-say u{margin-top:4px;height:5px}
@@ -662,12 +688,8 @@ body.flying .fit-tip{display:none}
 }
 /* and with all of Safari's bars on it: a smaller map; what is worn lies five to a row, and the button under a thing is seen */
 @media (orientation:landscape) and (max-height:345px){
-  .more{padding-top:5px;padding-bottom:calc(4px + var(--sb));gap:0}.more-grid{gap:0 2px}.more-grid button{min-height:70px;gap:1px}.more-grid button img{width:46px;height:46px}
-  .mini{width:64px;height:64px}.menu{right:76px}.fly-btn{right:calc(var(--sr) + 186px)}
-  /* one note, in one line, between the errand's card and the stick; the button of the mount beside the card */
-  body .log,body.fighting .log,body.flying .log{top:calc(var(--qb,116px) + 5px);width:min(430px,50vw);max-width:none}.log div{-webkit-line-clamp:1}.log div:nth-last-child(n+2){display:none}body.flying .fmode,body.flying.aimed .fmode{left:calc(var(--sl) + 246px);top:70px}.lefty.flying .fmode{left:calc(var(--sl) + 246px)}
   .bagp{grid-template-columns:252px minmax(0,1fr) 160px}.bagp .grid{grid-template-columns:repeat(auto-fill,minmax(max(45px,calc((100% - 34px)/6)),1fr));grid-auto-rows:46px;gap:6px}.bagp .wrow:not(.four)>button:first-child{grid-column:auto}.bagp .worn{padding:4px 6px}.bagp .wrow{grid-template-columns:repeat(5,minmax(0,1fr))}.bagp .wrow button,.bagp .wrow.four button{height:44px;min-width:0;font-size:12px}
   .bagp .info{padding:7px 10px;gap:4px}.bagp .info .info-art{width:62px;height:62px}
 }
 /* the smallest iPhone that lies (667 wide) */
-@media (orientation:landscape) and (max-height:345px) and (max-width:700px){.bagp{grid-template-columns:204px minmax(0,1fr) 150px}.bagp .wrow{grid-template-columns:repeat(4,minmax(0,1fr))}.alt-badge{left:63%}}
+@media (orientation:landscape) and (max-height:345px) and (max-width:700px){.bagp{grid-template-columns:204px minmax(0,1fr) 150px}.bagp .wrow{grid-template-columns:repeat(4,minmax(0,1fr))}}
