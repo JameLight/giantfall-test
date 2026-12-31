@@ -1,10 +1,34 @@
+# whoever looks things up for people: the pages with words on them, not the game's own files
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: YandexBot
+User-agent: Slurp
+Allow: /$
+Allow: /?
+Allow: /guide.html
+Allow: /press.html
+Allow: /privacy.html
+Allow: /guide/
+Allow: /a/app/
+Allow: /f/
+Allow: /sitemap.xml
+Disallow: /
+
+# whoever draws the picture under a link
 User-agent: facebookexternalhit
 User-agent: Facebot
 User-agent: line-poker
 User-agent: Twitterbot
 User-agent: TelegramBot
 User-agent: Discordbot
+User-agent: Slackbot
+User-agent: WhatsApp
 Allow: /
 
 User-agent: *
 Disallow: /
+
+Sitemap: https://titanth.com/sitemap.xml
