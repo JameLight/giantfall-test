@@ -171,7 +171,8 @@ body:not(.flying) #flyStyleBtn,body.flying :is(#flyBtn,#auto),body.in-town #auto
 @media (max-height:480px){:root{--hx:84px;--hy:86px;--jy:94px;--ty:158px}}
 .rise{position:absolute;right:calc(var(--sr) + var(--hx) + 36px*var(--k));bottom:calc(8px + var(--sb) + var(--hy) + 94px*var(--k));z-index:6;width:min(166px,calc(100vw - var(--sr) - var(--hx) - 36px*var(--k) - var(--sl) - 126px));padding:3px 0 0;font-size:17px;white-space:nowrap;touch-action:manipulation;animation:rise .9s ease-in-out 8 alternate}
 .lefty .rise{right:auto;left:calc(var(--sl) + var(--hx) + 36px*var(--k))}
-@media (max-width:400px){.rise{border-width:0 20px}}
+@media (orientation:portrait) and (max-width:600px){.rise{left:calc(var(--sl) + var(--tx) - 9px);right:auto;bottom:calc(var(--sb) + var(--ty) + 58px);width:126px;border-width:0 20px}.lefty .rise{left:auto;right:calc(var(--sr) + var(--tx) - 9px)}}
+@media (orientation:portrait) and (max-height:600px){body:has(.zban.on) .rise{visibility:hidden}}   
 body:is(.flying,.opening,.grand,.fitting) .rise{display:none}
 @keyframes rise{to{filter:brightness(1.07) drop-shadow(0 0 9px rgba(224,180,141,.95));transform:scale(1.035)}}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}}
