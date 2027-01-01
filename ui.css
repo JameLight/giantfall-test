@@ -17,6 +17,7 @@
 html,body{margin:0;height:100%;background:#f3e7de;overflow:hidden}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html{touch-action:pan-x pan-y}
+html{-webkit-tap-highlight-color:transparent}
 html.grown,html.grown *{touch-action:pan-x pan-y pinch-zoom!important}
 body{font:14px/1.45 "IBM Plex Sans Thai","Sukhumvit Set",sans-serif;color:var(--text)}
 .view{position:fixed;inset:0;user-select:none;-webkit-user-select:none}
@@ -63,7 +64,6 @@ button img{pointer-events:none}
 .pop.says{display:block;padding:0;text-align:center;animation-duration:1.15s}   
 .pop small{display:block;font-size:13px;font-weight:700;line-height:1.4;margin-top:-1px}
 .pop.crit small{font-size:14px}
-.pop.tell{font-size:15px;color:#2d3a66}
 .pop.emoji{animation:emojiPop 1.9s ease-out forwards}
 .pop.emoji img{width:46px;height:46px}
 @keyframes emojiPop{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}14%{opacity:1;transform:translate(-50%,-105%) scale(1.12)}24%,82%{opacity:1;transform:translate(-50%,-105%) scale(1)}100%{opacity:0;transform:translate(-50%,-145%) scale(.92)}}
